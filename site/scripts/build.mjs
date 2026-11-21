@@ -29,6 +29,7 @@ export function resolveNotFoundFeatured(slugs, entries) {
 }
 const GROK = 'https://x.ai/bot';
 const AA = 'https://agentanalytics.sh';
+const aaStart = (content) => `https://app.agentanalytics.sh/?onboarding=agent&utm_source=grokbotpages&utm_medium=referral&utm_campaign=analytics_page&utm_content=${content}`;
 const d = parse();
 const REPO = d.repo;
 
@@ -71,18 +72,15 @@ const copyButton = (slug, position, label, cls, extra) => {
 const md = (s, position) => esc(s)
   .replace(/`([^`]+)`/g, '<code>$1</code>')
   .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => {
-    if (u.startsWith('/') || u.startsWith('https://grokbotpages.com/')) {
-      const href = u.startsWith('/') ? u : u.slice('https://grokbotpages.com'.length);
-      return `<a href="${href}">${t}</a>`;
-    }
     const url = u.startsWith('#') ? `${REPO}${u}` : u;
     return position ? outbound(url, t, position) : ext(url, t);
   });
 const catSlug = (name) => slugify(name);
 const ghAnchor = (name) => '#' + name.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-');
-// Site analytics Pages only. Other Data Analytics entries (power prices, ship velocity)
-// are not Agent Analytics, so they do not get the analytics note.
-const analyticsPage = (e) => /Agent Analytics/.test(e.description);
+// The short credit line is only for a Page whose own description names Agent Analytics.
+// Other Data Analytics entries (power prices, ship velocity) are not Agent Analytics.
+const mentionsAA = (e) => /Agent Analytics/.test(e.description);
+const isAA = (e) => e.categories.includes('Data Analytics') || mentionsAA(e);
 
 const GH = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 
@@ -96,7 +94,7 @@ function creditLine(e) {
   return parts.join(' · ');
 }
 const tags = (e) => e.categories.map((c) => `<a class="tag" href="/#c=${catSlug(c)}" data-track="category_filtered" data-category="${catSlug(c)}" data-source="link">${esc(c)}</a>`).join(' ') + (e.exampleData ? '<span class="ex">Example data</span>' : '');
-const aaLine = (e) => (analyticsPage(e) ? `<p class="aa">Your Grok Bot can rebuild this Page from your ${outbound(AA, 'Agent Analytics', 'use_case')} data and refresh it, so you read one page instead of clicking through dashboards.</p>` : '');
+const aaLine = (e) => (mentionsAA(e) ? `<p class="aa">Data from ${outbound(AA, 'Agent Analytics', 'credit')}, recommended for dashboard data.</p>` : '');
 const shotImg = (e, cls = '', eager = false) => `<img src="/shots/${e.slug}.webp" width="960" height="600" alt="Screenshot of the ${esc(e.title)} Page"${eager ? '' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
 const actions = (e, sm, livePosition, copyPosition = 'card', extra) => `<div class="act">${liveLink(e, 'Open live Page <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>', livePosition, 'btn pri' + sm, extra)}${copyButton(e.slug, copyPosition, 'Copy prompt', 'btn' + sm, extra)}<a class="btn ghost${sm}" href="/t/${e.slug}/">View<span class="sr-only"> ${esc(e.title)} template</span></a></div>`;
 function entryCard(e, livePosition, copyPosition = 'card', extra) {
@@ -146,7 +144,7 @@ ${body}
 </main>
 <footer class="site-footer"><div class="in"><div><a class="wm" href="/">grokbotpages<span>.com</span></a><p>Templates for Grok Bot Pages, listed from the Awesome Grok Bot Pages repo.</p></div>
 <div class="fcols"><div><h2>Project</h2>${outbound(REPO, 'GitHub repo', 'footer')}${ext(REPO + '/blob/main/CONTRIBUTING.md', 'Contributing', '', 'get_listed_clicked', { target: 'contributing' })}${outbound(REPO + '#listing-rules', 'Listing rules', 'footer')}</div>
-<div><h2>Build</h2>${outbound(GROK, 'Grok Bot', 'footer')}${outbound(AA, 'Agent Analytics', 'footer')}<span class="sm">Your bot builds a Page from it and keeps the numbers fresh.</span></div></div>
+<div><h2>Build</h2>${outbound(GROK, 'Grok Bot', 'footer')}${outbound(AA, 'Agent Analytics', 'footer')}<span class="sm">Recommended for dashboard data</span></div></div>
 <div class="fb">Every Page listed is public and uses mock or public data. List content is CC0 1.0.</div></div></footer>
 <div id="live" class="sr-only" aria-live="polite"></div>
 ${dataBlob(data)}
@@ -184,19 +182,12 @@ function getListed() {
 <div class="code"><div class="codeh"><span>README entry</span>${copyButton('entry', 'code_header', 'Copy', 'btn sm')}</div><pre>${esc(d.entry)}</pre></div></div></section>`;
 }
 
-function analyticsUse() {
-  const scan = outbound(`${AA}/analysis/`, 'scan your site first', 'use_case');
-  const template = '<a href="/t/site-analytics-dashboard/">Site Analytics Dashboard</a>';
-  return `<section class="use" id="analytics-page" aria-labelledby="analytics-h"><div class="use-in">
-<h2 id="analytics-h">Let your Grok Bot keep the analytics Page current</h2>
-<p>If you are not sure what to measure yet, ${scan}.</p>
-<ol>
-<li>Choose the ${template} template, so you start from a working Page.</li>
-<li>Let your Grok Bot build it from your Agent Analytics data, so the setup is done for you.</li>
-<li>Read traffic, clicks, and signups on that one Page. The bot keeps those numbers fresh.</li>
-<li>Use what changed to pick the next thing you ship.</li>
-</ol>
-</div></section>`;
+const startFree = (content, cls) => outbound(aaStart(content), 'Start free <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>', content === 'banner' ? 'banner' : 'promo', cls);
+function analyticsBanner() {
+  return `<aside class="aa-banner" aria-label="Agent Analytics"><img class="aa-logo" src="/aa-logo.png" width="32" height="25" alt=""><span class="aa-copy"><strong>Agent Analytics</strong><span>Your analytics, as a Page your agent keeps fresh</span></span>${startFree('banner', 'btn pri sm aa-go')}</aside>`;
+}
+function analyticsPromo() {
+  return `<template id="aa-promo"><li class="card aa-card" data-aa-promo><div class="shot"><img src="/shots/site-analytics-dashboard.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span class="aa-mark" aria-hidden="true"><img src="/aa-logo.png" alt="" width="22" height="18"></span></div><div class="body"><h3>${outbound(aaStart('card'), 'Your analytics, as a Page', 'promo')}</h3><p>Your agent reads Agent Analytics and keeps this Page fresh, so you skip clicking through dashboards.</p><div class="act">${startFree('card', 'btn pri sm')}${copyButton('site-analytics-dashboard', 'promo', 'Copy prompt', 'btn sm')}</div><p class="aa-cap">100k events / month free</p></div></li></template>`;
 }
 
 function featuredPages() {
@@ -292,21 +283,18 @@ function home() {
   const feat = newest ? `<article class="feat" data-cats="${cats(newest)}"><a class="shot" href="/t/${newest.slug}/" tabindex="-1" aria-hidden="true">${shotImg(newest, '', true)}</a><div class="body"><div>${tags(newest)}</div>
 <h3><a href="/t/${newest.slug}/">${esc(newest.title)}</a></h3><p>${esc(newest.short)}</p><p class="cr">${creditLine(newest)}</p>${aaLine(newest)}
 <div class="pv" aria-hidden="true">${esc(newest.prompt)}</div>${actions(newest, '', 'featured')}</div></article>` : '';
-  const catNotes = d.categories.filter((c) => c.note).map((c) => `<p class="cat-note" data-cat-note="${c.slug}" hidden>${md(c.note, 'use_case')}</p>`).join('');
-  const heroAa = outbound(AA, 'Agent Analytics', 'use_case');
   const body = `<section class="hero" aria-labelledby="hero-h"><h1 id="hero-h">${HOME_H1_HTML}</h1>
 <p>Every template is a live public Page plus the exact prompt that built it.</p>
-<p class="hero-more">A Page for your analytics is one of the best uses: your Grok Bot builds it from ${heroAa} and keeps it fresh, so you save the time you would spend clicking through dashboards.</p>
 <div class="cta"><a class="btn pri" href="#templates">Browse templates</a><a class="btn" href="#get-listed">Get your Page listed</a></div></section>
-${analyticsUse()}
+${analyticsBanner()}
 ${featuredPages()}
 <section class="wrap" id="templates" aria-labelledby="tpl-h">
 <ul class="chips" aria-label="Filter templates by category">${chips}${(() => { const n = d.categories.filter((c) => c.count === 0).length; return n ? `<li hidden><button type="button" class="chip more" data-more-cats aria-expanded="false">Show ${n} empty ${n === 1 ? 'category' : 'categories'}</button></li>` : ''; })()}</ul>
 <p class="status" id="filter-status" aria-live="polite">Showing all ${d.entries.length} Pages</p>
-${catNotes}
 ${feat}
 <h2 id="tpl-h" class="tpl-h">All templates</h2>
 <ul class="grid">${rest.map(card).join('')}</ul>
+${analyticsPromo()}
 <div class="empty-state" id="empty" hidden><p>No Pages in <strong data-empty-name></strong> yet.</p><a class="btn pri" href="#get-listed">Add yours</a></div>
 </section>
 ${getListed()}`;
@@ -344,7 +332,7 @@ function detail(e) {
 <aside aria-label="About this template"><section class="box"><h2>Credit</h2>${people.map(([p, role]) => `<div class="per"><div class="av" aria-hidden="true">${initials(p.name)}</div><div><b>${esc(p.name)}</b><small>${role}</small>${p.handles.map((h) => outbound(h.url, `${esc(h.handle)} on ${h.platform}`, 'credit')).join('')}</div></div>`).join('')}
 ${e.inspired ? `<p>Inspired by ${outbound(e.inspired.source.url, esc(e.inspired.source.text), 'credit')}${e.inspired.handles.length ? ' (' + handles(e.inspired.handles) + ')' : ''}.</p>` : ''}</section>
 <section class="box"><h2>Links</h2><ul>${links.map((l) => `<li>${l}</li>`).join('')}</ul></section>
-${analyticsPage(e) ? `<section class="box"><h2>Data source</h2><p>${md(d.dashboardNote, 'use_case')}</p></section>` : ''}
+${isAA(e) ? `<section class="box"><h2>Data source</h2><p>${md(d.dashboardNote, 'how_to')}</p></section>` : ''}
 <section class="box"><h2>More in ${esc(cat)}</h2>${related.length ? `<ul>${related.map((o) => `<li><a class="rel" href="/t/${o.slug}/" data-track="related_clicked" data-page-slug="${e.slug}" data-target-slug="${o.slug}"><img src="/shots/${o.slug}.webp" alt="" width="96" height="60" loading="lazy"><span><b>${esc(o.title)}</b><small>${esc(o.inspired ? 'Inspired by ' + o.inspired.source.text.replace(/'s video$/, '') : 'By ' + o.by.map((p) => p.name).join(', '))}</small></span></a></li>`).join('')}</ul>` : `<p>No other Pages in ${esc(cat)} yet. <a href="/#get-listed">Add yours</a>.</p>`}</section></aside></div></div>`;
   return layout({ title: `${e.title}: Grok Bot Page template | grokbotpages.com`, description: e.short, pathName: `/t/${e.slug}/`, body,
     head: `<link rel="alternate" type="text/markdown" href="prompt.md">\n<script type="application/ld+json">${jsonLd(e)}</script>\n`,
@@ -368,6 +356,7 @@ fs.cpSync(path.join(root, 'public'), dist, { recursive: true });
 fs.copyFileSync(path.join(root, 'src/styles.css'), path.join(dist, 'assets/styles.css'));
 fs.copyFileSync(path.join(root, 'src/app.js'), path.join(dist, 'assets/app.js'));
 fs.copyFileSync(path.join(root, 'src/utm.js'), path.join(dist, 'assets/utm.js'));
+fs.copyFileSync(path.join(root, 'src/promo.js'), path.join(dist, 'assets/promo.js'));
 fs.copyFileSync(path.join(root, 'src/favicon.svg'), path.join(dist, 'favicon.svg'));
 const fonts = path.join(root, 'node_modules/geist/dist/fonts');
 fs.copyFileSync(path.join(fonts, 'geist-sans/Geist-Variable.woff2'), path.join(dist, 'assets/fonts/Geist-Variable.woff2'));

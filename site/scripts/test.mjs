@@ -8,6 +8,7 @@ import { parse, slugify } from './parse.mjs';
 import { launch } from './browser.mjs';
 import { targetType, FEATURED_SLUGS, NOT_FOUND_FEATURED, resolveNotFoundFeatured, HOME_TITLE, HOME_H1_HTML, OG_IMAGE_ALT, homeDescription } from './build.mjs';
 import { captureUtm, withUtm, UTM_STORAGE_KEY } from '../src/utm.js';
+import { promoSlots } from '../src/promo.js';
 
 const require = createRequire(import.meta.url);
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -223,11 +224,125 @@ await page.keyboard.press('Enter');
 await page.waitForTimeout(150);
 check('featured copy works from keyboard', featOutline !== 'none' && (await page.evaluate(() => navigator.clipboard.readText())) === newsPulse.prompt && (await page.textContent('#featured [data-copy="news-pulse"]')) === 'Copied', featOutline);
 check('no console or page errors', errors.length === 0, errors.join(' | '));
-await page.click('[data-filter="data-analytics"]');
-const daNote = page.locator('[data-cat-note="data-analytics"]');
-check('data analytics note shows with that filter', await daNote.isVisible() && (await daNote.textContent()).includes('scan your site first'));
+const AA_BANNER_URL = 'https://app.agentanalytics.sh/?onboarding=agent&utm_source=grokbotpages&utm_medium=referral&utm_campaign=analytics_page&utm_content=banner';
+const AA_CARD_URL = 'https://app.agentanalytics.sh/?onboarding=agent&utm_source=grokbotpages&utm_medium=referral&utm_campaign=analytics_page&utm_content=card';
+const dashPrompt = d.entries.find((e) => e.slug === 'site-analytics-dashboard').prompt;
+function gridPages(cat) {
+  const newestIsFeatured = FEATURED_SLUGS.includes(d.entries[0].slug);
+  return d.entries.filter((e, i) => {
+    if (!newestIsFeatured && i === 0) return false;
+    if (cat === 'all') return true;
+    return e.categories.some((c) => slugify(c) === cat);
+  });
+}
+const promoLayout = (pg) => pg.evaluate(() => {
+  const grid = document.querySelector('#templates .grid');
+  const kids = [...grid.children].filter((el) => !el.hidden && (el.hasAttribute('data-cats') || el.hasAttribute('data-aa-promo')));
+  const gaps = [];
+  let run = 0;
+  let promos = 0;
+  for (const el of kids) {
+    if (el.hasAttribute('data-aa-promo')) { gaps.push(run); run = 0; promos++; }
+    else run++;
+  }
+  const banner = document.querySelector('.aa-banner .aa-go');
+  const cardLink = document.querySelector('[data-aa-promo] .act a');
+  return {
+    gaps, tail: run, promos,
+    featured: document.querySelectorAll('#featured [data-aa-promo]').length,
+    feat: document.querySelectorAll('article.feat [data-aa-promo]').length,
+    status: document.getElementById('filter-status').textContent,
+    allCount: document.querySelector('[data-filter="all"] b').textContent,
+    bannerHref: banner ? banner.getAttribute('href') : '',
+    bannerPos: banner ? banner.getAttribute('data-position') : '',
+    bannerTrack: banner ? banner.getAttribute('data-track') : '',
+    cardHref: cardLink ? cardLink.getAttribute('href') : '',
+    cardTarget: cardLink ? cardLink.getAttribute('target') : '',
+  };
+});
+function expectCadence(layout, count, step, label) {
+  const spots = promoSlots(count, step);
+  let prev = 0;
+  const gaps = spots.map((s) => { const g = s - prev; prev = s; return g; });
+  check(label, layout.promos === spots.length && layout.tail === count - prev && JSON.stringify(layout.gaps) === JSON.stringify(gaps) && layout.featured === 0 && layout.feat === 0, `promos ${layout.promos} gaps ${layout.gaps.join(',')} tail ${layout.tail} count ${count}`);
+}
 await page.click('[data-filter="all"]');
-check('data analytics note hides on all', await daNote.isHidden());
+const desk = await promoLayout(page);
+expectCadence(desk, gridPages('all').length, 9, 'desktop promo every 9 Pages');
+const placed = await page.evaluate(() => {
+  const banner = document.querySelector('.aa-banner');
+  const heroCta = document.querySelector('.hero .cta');
+  const featured = document.querySelector('#featured');
+  const br = banner.getBoundingClientRect();
+  return {
+    belowCta: br.top >= heroCta.getBoundingClientRect().bottom - 1,
+    aboveFeatured: br.bottom <= featured.getBoundingClientRect().top + 1,
+    height: Math.round(br.height),
+    width: Math.round(br.width),
+    featuredWidth: Math.round(document.querySelector('.pick-grid').getBoundingClientRect().width),
+  };
+});
+check('banner sits under the hero buttons', placed.belowCta && placed.aboveFeatured && placed.height === 56 && Math.abs(placed.width - placed.featuredWidth) <= 2, JSON.stringify(placed));
+check('banner and card use the start free UTM links', desk.bannerHref === AA_BANNER_URL && desk.bannerPos === 'banner' && desk.bannerTrack === 'outbound_clicked' && desk.cardHref === AA_CARD_URL && desk.cardTarget === '_blank');
+check('promo is outside the page count', desk.allCount === String(d.entries.length) && desk.status === `Showing all ${d.entries.length} Pages`);
+await page.keyboard.press('Tab');
+await page.evaluate(() => {
+  document.querySelector('.aa-banner .aa-go').focus({ focusVisible: true });
+});
+const bannerOutline = await page.$eval('.aa-banner .aa-go', (e) => getComputedStyle(e).outlineStyle);
+await page.evaluate(() => {
+  document.querySelector('[data-aa-promo] .act a').focus({ focusVisible: true });
+});
+const cardOutline = await page.$eval('[data-aa-promo] .act a', (e) => getComputedStyle(e).outlineStyle);
+await page.evaluate(() => {
+  document.querySelector('[data-aa-promo] [data-copy]').focus({ focusVisible: true });
+});
+const promoOutline = await page.$eval('[data-aa-promo] [data-copy]', (e) => getComputedStyle(e).outlineStyle);
+check('banner link and promo controls show a focus ring', bannerOutline !== 'none' && cardOutline !== 'none' && promoOutline !== 'none', `${bannerOutline} ${cardOutline} ${promoOutline}`);
+await page.evaluate(() => navigator.clipboard.writeText(''));
+await page.click('[data-aa-promo] [data-copy="site-analytics-dashboard"]');
+await page.waitForTimeout(150);
+check('promo copies the Site Analytics Dashboard prompt', (await page.evaluate(() => navigator.clipboard.readText())) === dashPrompt);
+const shortCat = d.categories.find((c) => { const n = gridPages(c.slug).length; return n > 0 && n < 6; });
+const midCat = d.categories.find((c) => { const n = gridPages(c.slug).length; return n >= 6 && n < 9; });
+const longCat = d.categories.find((c) => gridPages(c.slug).length >= 9);
+if (shortCat) {
+  await page.click(`[data-filter="${shortCat.slug}"]`);
+  const lay = await promoLayout(page);
+  expectCadence(lay, gridPages(shortCat.slug).length, 9, `short list ${shortCat.slug} skips the promo`);
+  check('short list count ignores the promo', lay.status === `Showing ${shortCat.count} ${shortCat.count === 1 ? 'Page' : 'Pages'} in ${shortCat.name}`);
+}
+if (midCat) {
+  await page.click(`[data-filter="${midCat.slug}"]`);
+  expectCadence(await promoLayout(page), gridPages(midCat.slug).length, 9, `short list ${midCat.slug} gets one promo`);
+}
+if (longCat) {
+  await page.click(`[data-filter="${longCat.slug}"]`);
+  expectCadence(await promoLayout(page), gridPages(longCat.slug).length, 9, `filtered ${longCat.slug} keeps the desktop cadence`);
+}
+await page.click('[data-filter="all"]');
+const promoMobile = await b.newContext({ viewport: { width: 390, height: 844 } });
+const pm = await promoMobile.newPage();
+const pmErrors = [];
+pm.on('pageerror', (err) => pmErrors.push(String(err)));
+await pm.goto(base + '/', { waitUntil: 'domcontentloaded' });
+expectCadence(await promoLayout(pm), gridPages('all').length, 6, 'mobile promo every 6 cards');
+const mobileBanner = await pm.evaluate(() => {
+  const banner = document.querySelector('.aa-banner');
+  const btn = banner.querySelector('.aa-go');
+  const tag = banner.querySelector('.aa-copy span');
+  const br = banner.getBoundingClientRect();
+  const tr = btn.getBoundingClientRect();
+  const tagBox = tag.getBoundingClientRect();
+  return {
+    btnInside: tr.top >= br.top - 1 && tr.bottom <= br.bottom + 1 && tr.right <= br.right + 1 && tr.left >= br.left - 1,
+    tagVisible: tagBox.width > 0 && tag.scrollWidth <= tag.clientWidth + 2,
+    height: Math.round(br.height),
+  };
+});
+check('mobile banner stacks without clipping', mobileBanner.btnInside && mobileBanner.tagVisible && mobileBanner.height >= 56, JSON.stringify(mobileBanner));
+check('mobile promo has no page errors', pmErrors.length === 0, pmErrors.join(' | '));
+await promoMobile.close();
 
 // Primary domain: canonical, og:url, sitemap and robots point at grokbotpages.com, and no page
 // mentions grokpages.com except the Agent Analytics project id in the tracker snippet.
@@ -384,39 +499,44 @@ for (const slug of FEATURED_SLUGS) {
   if (!featHtml.includes(`/shots/${slug}.webp`)) featBad.push('shot ' + slug);
 }
 check('featured section markup', featBad.length === 0 && FEATURED_SLUGS.every((slug) => d.entries.some((e) => e.slug === slug)), featBad.join(' '));
-const useHtml = homeHtml.split('id="analytics-page"')[1]?.split('id="featured"')[0] || '';
-const useBad = [];
-if (!homeHtml.includes('id="analytics-page"') || !useHtml.includes('Let your Grok Bot keep the analytics Page current')) useBad.push('section');
-if (!homeHtml.includes('A Page for your analytics is one of the best uses')) useBad.push('hero');
-if (!useHtml.includes('https://agentanalytics.sh/analysis/') || !useHtml.includes('scan your site first')) useBad.push('scan');
-if (!useHtml.includes('href="/t/site-analytics-dashboard/"')) useBad.push('template');
-if ((useHtml.match(/<li>/g) || []).length !== 4) useBad.push('steps');
-if (useHtml.includes('\u2014') || useHtml.includes('\u2013') || useHtml.includes('!')) useBad.push('punctuation');
-const heroMore = homeHtml.split('class="hero-more"')[1]?.split('</p>')[0] || '';
-if (!heroMore.includes('data-position="use_case"') || heroMore.includes('\u2014') || heroMore.includes('\u2013')) useBad.push('hero link');
-if (!homeHtml.includes('Your bot builds a Page from it and keeps the numbers fresh.')) useBad.push('footer');
-const da = d.categories.find((c) => c.slug === 'data-analytics');
-const noted = d.categories.filter((c) => c.note);
-if (!da || noted.length !== 1 || !da.note.includes('scan your site first') || !da.note.includes('/t/site-analytics-dashboard/')) useBad.push('readme note');
-const noteTag = homeHtml.match(/<p class="cat-note"[^>]*>/)?.[0] || '';
-if (!noteTag.includes('data-cat-note="data-analytics"') || !noteTag.includes(' hidden')) useBad.push('cat note');
-check('analytics use case copy', useBad.length === 0, useBad.join(' '));
-const pitched = new Set(d.entries.filter((e) => /Agent Analytics/.test(e.description)).map((e) => e.slug));
-const pitchExpect = ['site-analytics-dashboard'];
-const pitchSkip = ['cheapest-power-hours', 'ship-velocity', 'search-console-weekly', 'bot-team-usage', 'weekly-usage-audit', 'side-project-mission-control', 'mentions-and-app-rank'];
+const bannerUrl = AA_BANNER_URL.replaceAll('&', '&amp;');
+const cardUrl = AA_CARD_URL.replaceAll('&', '&amp;');
+const promoBad = [];
+const bannerAt = homeHtml.indexOf('class="aa-banner"');
+const featuredAt = homeHtml.indexOf('id="featured"');
+const ctaAt = homeHtml.indexOf('Get your Page listed');
+if (bannerAt < 0 || !(ctaAt < bannerAt && bannerAt < featuredAt)) promoBad.push('placement');
+if (!homeHtml.includes(`href="${bannerUrl}"`) || !homeHtml.includes('data-position="banner"') || !homeHtml.includes('Your analytics, as a Page your agent keeps fresh')) promoBad.push('banner');
+if (!homeHtml.includes('id="aa-promo"') || !homeHtml.includes(`href="${cardUrl}"`) || !homeHtml.includes('data-position="promo"') || !homeHtml.includes('data-copy="site-analytics-dashboard"')) promoBad.push('card');
+if (!homeHtml.includes('100k events / month free') || !homeHtml.includes('/shots/site-analytics-dashboard.webp') || !homeHtml.includes('/aa-logo.png')) promoBad.push('card contents');
+if (homeHtml.includes('id="analytics-page"') || homeHtml.includes('hero-more') || homeHtml.includes('cat-note') || homeHtml.includes('one of the best uses') || homeHtml.includes('keeps the numbers fresh')) promoBad.push('old copy');
+if (!homeHtml.includes('Recommended for dashboard data')) promoBad.push('footer');
+const bannerHtml = homeHtml.slice(Math.max(bannerAt, 0), featuredAt);
+const promoHtml = homeHtml.split('id="aa-promo"')[1]?.split('</template>')[0] || '';
+if ([bannerHtml, promoHtml].some((part) => part.includes('\u2014') || part.includes('\u2013') || part.includes('!'))) promoBad.push('punctuation');
+const promoTitle = 'Your analytics, as a Page';
+if (d.entries.some((e) => e.title === promoTitle)) promoBad.push('catalog title');
+if (llms.includes(promoTitle) || llms.includes('app.agentanalytics.sh') || JSON.stringify(promptRows).includes(promoTitle) || sitemap.includes('app.agentanalytics.sh') || sitemap.includes('aa-promo')) promoBad.push('catalog files');
+for (const file of ['404.html', ...d.entries.map((e) => `t/${e.slug}/index.html`)]) {
+  const html = fs.readFileSync(path.join(dist, file), 'utf8');
+  if (html.includes('aa-banner') || html.includes('data-aa-promo') || html.includes('app.agentanalytics.sh')) promoBad.push('leak ' + file);
+}
+check('analytics banner and card', promoBad.length === 0, promoBad.join(' '));
+check('promo slot math', JSON.stringify(promoSlots(5, 9)) === '[]' && JSON.stringify(promoSlots(6, 9)) === '[6]' && JSON.stringify(promoSlots(8, 9)) === '[8]' && JSON.stringify(promoSlots(9, 9)) === '[9]' && JSON.stringify(promoSlots(10, 9)) === '[9]' && JSON.stringify(promoSlots(18, 9)) === '[9,18]' && JSON.stringify(promoSlots(5, 6)) === '[]' && JSON.stringify(promoSlots(12, 6)) === '[6,12]');
+const pitched = d.entries.filter((e) => /Agent Analytics/.test(e.description)).map((e) => e.slug);
 const pitchBad = [];
-if (JSON.stringify([...pitched].sort()) !== JSON.stringify(pitchExpect)) pitchBad.push('slugs ' + [...pitched].join(','));
-for (const slug of [...pitchExpect, ...pitchSkip]) {
+if (JSON.stringify(pitched) !== JSON.stringify(['site-analytics-dashboard'])) pitchBad.push('slugs ' + pitched.join(','));
+for (const slug of ['site-analytics-dashboard', 'cheapest-power-hours', 'ship-velocity']) {
   const html = fs.readFileSync(path.join(dist, 't', slug, 'index.html'), 'utf8');
   const has = html.includes('class="aa"');
-  if (pitchExpect.includes(slug) !== has) pitchBad.push(slug + (has ? ' has note' : ' missing note'));
-  if (pitchExpect.includes(slug) && !html.includes('rebuild this Page from your')) pitchBad.push(slug + ' copy');
-  if (!pitchExpect.includes(slug) && html.includes('>Data source<')) pitchBad.push(slug + ' data source');
+  if ((slug === 'site-analytics-dashboard') !== has) pitchBad.push(slug + (has ? ' has line' : ' missing line'));
+  if (slug === 'site-analytics-dashboard' && !html.includes('recommended for dashboard data')) pitchBad.push('copy');
+  if (slug !== 'site-analytics-dashboard' && html.includes('class="aa"')) pitchBad.push(slug + ' false line');
+  if (html.includes('rebuild this Page from your')) pitchBad.push(slug + ' old note');
 }
 const nfHtml = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
-if (nfHtml.includes('id="analytics-page"')) pitchBad.push('404 section');
-if (!nfHtml.includes('Your bot builds a Page from it and keeps the numbers fresh.')) pitchBad.push('404 footer');
-check('analytics note only on Agent Analytics pages', pitchBad.length === 0, pitchBad.join(' '));
+if (!nfHtml.includes('Recommended for dashboard data') || nfHtml.includes('keeps the numbers fresh')) pitchBad.push('404 footer');
+check('analytics credit line only on Agent Analytics pages', pitchBad.length === 0, pitchBad.join(' '));
 function ldNames(node) {
   return [].concat(node.author || [], node.creator || []).map((p) => (p && typeof p === 'object' ? p.name : p)).filter(Boolean);
 }
@@ -460,10 +580,10 @@ check('prompts.json is served', promptsRes.status === 200 && (promptsRes.headers
 const SNIPPET = '<script async src="https://api.agentanalytics.sh/tracker.js" data-project="grokpages.com" data-token="aat_7a16c5a08900e1aa55e2d7a97f26167b063a0d5d73a4477c"></script>';
 const POS = {
   template_opened: ['featured', 'grid', 'detail_top', 'caption', 'links_box', '404'],
-  prompt_copied: ['card', 'detail_top', 'prompt_block', 'home_featured', '404'],
+  prompt_copied: ['card', 'detail_top', 'prompt_block', 'home_featured', '404', 'promo'],
   snippet_copied: ['section_button', 'code_header'],
   entry_snippet_copied: ['section_button', 'code_header'],
-  outbound_clicked: ['header', 'footer', 'credit', 'links_box', 'how_to', 'use_case'],
+  outbound_clicked: ['header', 'footer', 'credit', 'links_box', 'how_to', 'banner', 'promo'],
 };
 const entryBySlug = Object.fromEntries(d.entries.map((e) => [e.slug, e]));
 const catSlugs = new Set(d.categories.map((c) => c.slug));
@@ -603,7 +723,7 @@ for (const pathName of paths) {
     }
     const related = tracks.filter((t) => t.event === 'related_clicked');
     if (related.length !== siblingsOf(entryBySlug[detailSlug]).length) problems.push('related count ' + related.length);
-    if (tracks.some((t) => t.event === 'snippet_copied' || t.event === 'entry_snippet_copied' || t.event === 'listing_instructions_viewed' || t.position === 'featured' || t.position === 'grid' || t.position === 'card' || t.position === 'home_featured')) problems.push('detail has home-only track');
+    if (tracks.some((t) => t.event === 'snippet_copied' || t.event === 'entry_snippet_copied' || t.event === 'listing_instructions_viewed' || t.position === 'featured' || t.position === 'grid' || t.position === 'card' || t.position === 'home_featured' || t.position === 'banner' || t.position === 'promo')) problems.push('detail has home-only track');
   } else {
     const opened = tracks.filter((t) => t.event === 'template_opened');
     const copied = tracks.filter((t) => t.event === 'prompt_copied');
@@ -613,12 +733,12 @@ for (const pathName of paths) {
       if (copied[i]?.page_slug !== slug || copied[i]?.position !== '404' || copied[i]?.source !== '404') problems.push('copy ' + slug);
     });
     if (tracks.some((t) => ['snippet_copied', 'entry_snippet_copied', 'listing_instructions_viewed', 'related_clicked'].includes(t.event))) problems.push('404 has home-only events');
-    if (tracks.some((t) => ['featured', 'grid', 'card', 'home_featured'].includes(t.position))) problems.push('404 uses a home position');
+    if (tracks.some((t) => ['featured', 'grid', 'card', 'home_featured', 'banner', 'promo'].includes(t.position))) problems.push('404 uses a home position');
   }
   check(`data-track wiring ${pathName}`, problems.length === 0, problems.join(' | '));
 }
 const expectFeat = !FEATURED_SLUGS.includes(d.entries[0].slug);
-const needPos = [expectFeat && 'template_opened:featured', 'template_opened:grid', 'template_opened:detail_top', 'template_opened:caption', 'template_opened:links_box', 'template_opened:404', 'prompt_copied:card', 'prompt_copied:detail_top', 'prompt_copied:prompt_block', 'prompt_copied:home_featured', 'prompt_copied:404', 'snippet_copied:section_button', 'snippet_copied:code_header', 'entry_snippet_copied:section_button', 'entry_snippet_copied:code_header', 'outbound_clicked:header', 'outbound_clicked:footer', 'outbound_clicked:credit', 'outbound_clicked:links_box', 'outbound_clicked:how_to', 'outbound_clicked:use_case'].filter(Boolean);
+const needPos = [expectFeat && 'template_opened:featured', 'template_opened:grid', 'template_opened:detail_top', 'template_opened:caption', 'template_opened:links_box', 'template_opened:404', 'prompt_copied:card', 'prompt_copied:detail_top', 'prompt_copied:prompt_block', 'prompt_copied:home_featured', 'prompt_copied:404', 'prompt_copied:promo', 'snippet_copied:section_button', 'snippet_copied:code_header', 'entry_snippet_copied:section_button', 'entry_snippet_copied:code_header', 'outbound_clicked:header', 'outbound_clicked:footer', 'outbound_clicked:credit', 'outbound_clicked:links_box', 'outbound_clicked:how_to', 'outbound_clicked:banner', 'outbound_clicked:promo'].filter(Boolean);
 check('every position is used', needPos.every((p) => seen.positions.has(p)), [...seen.positions].sort().join(' '));
 // A cited original Grok Page is type page. The listed example URL stays template_opened, so it is not an outbound page.
 const allowedOutbound = new Set(['repo', 'page', 'other']);
