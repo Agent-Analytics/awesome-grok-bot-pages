@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Costco Ledger](https://pending.invalid/costco-ledger/) - Your Grok Bot finds the Costco price drops you can still claim back and the card charges that do not match a receipt, so money you already spent comes back to you. This month's spend, trips and card matches, the items that dropped in price inside the adjustment window with what you can claim, the days left and a note to copy for the membership desk, charges and receipts that do not match with an answer to copy, spending by department with a month switch, and the unit price trend of repeat buys (example data). Inspired by [Anurag Agrawal's post on X](https://x.com/atldesipm/status/2123887204116177315) ([@atldesipm](https://x.com/atldesipm)). Anurag's free Costco Ledger bot reads Costco receipts item by item, matches them to card charges, flags price adjustments you can claim and keeps a private spending dashboard, strictly read-only. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/costco-ledger/](https://grokbotpages.com/t/costco-ledger/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Costco Ledger" and keep updating this same Page instead of making a new one. Read my Costco receipts from [my email or the receipts I upload] item by item and match each trip to the charge on [my card statement]. At the top show this month's spend, the number of trips, how many trips match a card charge and how much I can claim back. List every item that dropped in price after I bought it and is still inside the price adjustment window: what I paid, the price now, what I can claim and the days left, with a note I can copy for the membership desk. Show any charge with no receipt, or receipt with no charge, as a question with an answer I can copy. Add spending by department for the month with a switch between months, and the unit price trend of the things I buy again and again. This is read-only: never buy, return, file a claim or move money, and leave a price out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Costco Ledger" Page: every morning at 07:00, read any new Costco receipts and card charges, recheck the current price of everything I bought in the price adjustment window, and update the same Page. Message me one line only when there is a new adjustment to claim or a charge that does not match. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every morning, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data as of Sat Nov 21, 2026, 4:15 PM Israel time). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/gta-6-tips-and-tricks/](https://grokbotpages.com/t/gta-6-tips-and-tricks/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the Page)</summary>
@@ -1580,6 +1597,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Costco Ledger](https://pending.invalid/costco-ledger/) - Your Grok Bot finds the Costco price drops you can still claim back and the card charges that do not match a receipt, so money you already spent comes back to you. This month's spend, trips and card matches, the items that dropped in price inside the adjustment window with what you can claim, the days left and a note to copy for the membership desk, charges and receipts that do not match with an answer to copy, spending by department with a month switch, and the unit price trend of repeat buys (example data). Inspired by [Anurag Agrawal's post on X](https://x.com/atldesipm/status/2123887204116177315) ([@atldesipm](https://x.com/atldesipm)). Anurag's free Costco Ledger bot reads Costco receipts item by item, matches them to card charges, flags price adjustments you can claim and keeps a private spending dashboard, strictly read-only. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/costco-ledger/](https://grokbotpages.com/t/costco-ledger/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Costco Ledger" and keep updating this same Page instead of making a new one. Read my Costco receipts from [my email or the receipts I upload] item by item and match each trip to the charge on [my card statement]. At the top show this month's spend, the number of trips, how many trips match a card charge and how much I can claim back. List every item that dropped in price after I bought it and is still inside the price adjustment window: what I paid, the price now, what I can claim and the days left, with a note I can copy for the membership desk. Show any charge with no receipt, or receipt with no charge, as a question with an answer I can copy. Add spending by department for the month with a switch between months, and the unit price trend of the things I buy again and again. This is read-only: never buy, return, file a claim or move money, and leave a price out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Costco Ledger" Page: every morning at 07:00, read any new Costco receipts and card charges, recheck the current price of everything I bought in the price adjustment window, and update the same Page. Message me one line only when there is a new adjustment to claim or a charge that does not match. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Christmas Gift List](https://christmas-gift-list-example-3xed.pages.grok.bot/) - Your Grok Bot keeps every gift inside its person's budget and catches price drops on the gifts you saved, so you pay less for the same Christmas list. Every person's budget bar, top pick and status, the days left to Christmas, two or three ideas per person with price, store, rating and why it fits, and a price drops list for saved gifts with buy it or keep watching answers to copy (example data). Inspired by [TimDOES's post on X](https://x.com/TimDOES/status/2122905716000485722) ([@TimDOES](https://x.com/TimDOES)). TimDOES's free Elfie: The Christmas Helper bot builds a gift list per person with real, top-rated products and current prices from each person's name, age, interests and budget, and sends daily price drop alerts on saved gifts. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/christmas-gift-list/](https://grokbotpages.com/t/christmas-gift-list/).
