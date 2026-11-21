@@ -29,6 +29,7 @@ export function resolveNotFoundFeatured(slugs, entries) {
 }
 const GROK = 'https://x.ai/bot';
 const AA = 'https://agentanalytics.sh';
+const aaStart = (content) => `https://app.agentanalytics.sh/?onboarding=agent&utm_source=grokbotpages&utm_medium=referral&utm_campaign=analytics_page&utm_content=${content}`;
 const d = parse();
 const REPO = d.repo;
 
@@ -76,7 +77,10 @@ const md = (s, position) => esc(s)
   });
 const catSlug = (name) => slugify(name);
 const ghAnchor = (name) => '#' + name.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-');
-const isAA = (e) => e.categories.includes('Data Analytics') || /Agent Analytics/.test(e.description);
+// The short credit line is only for a Page whose own description names Agent Analytics.
+// Other Data Analytics entries (power prices, ship velocity) are not Agent Analytics.
+const mentionsAA = (e) => /Agent Analytics/.test(e.description);
+const isAA = (e) => e.categories.includes('Data Analytics') || mentionsAA(e);
 
 const GH = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 
@@ -90,7 +94,7 @@ function creditLine(e) {
   return parts.join(' · ');
 }
 const tags = (e) => e.categories.map((c) => `<a class="tag" href="/#c=${catSlug(c)}" data-track="category_filtered" data-category="${catSlug(c)}" data-source="link">${esc(c)}</a>`).join(' ') + (e.exampleData ? '<span class="ex">Example data</span>' : '');
-const aaLine = (e) => (isAA(e) ? `<p class="aa">Data from ${outbound(AA, 'Agent Analytics', 'credit')}, recommended for dashboard data.</p>` : '');
+const aaLine = (e) => (mentionsAA(e) ? `<p class="aa">Data from ${outbound(AA, 'Agent Analytics', 'credit')}, recommended for dashboard data.</p>` : '');
 const shotImg = (e, cls = '', eager = false) => `<img src="/shots/${e.slug}.webp" width="960" height="600" alt="Screenshot of the ${esc(e.title)} Page"${eager ? '' : ' loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
 const actions = (e, sm, livePosition, copyPosition = 'card', extra) => `<div class="act">${liveLink(e, 'Open live Page <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>', livePosition, 'btn pri' + sm, extra)}${copyButton(e.slug, copyPosition, 'Copy prompt', 'btn' + sm, extra)}<a class="btn ghost${sm}" href="/t/${e.slug}/">View<span class="sr-only"> ${esc(e.title)} template</span></a></div>`;
 function entryCard(e, livePosition, copyPosition = 'card', extra) {
@@ -176,6 +180,14 @@ function getListed() {
 <div class="dash"><h3>Need data for a dashboard?</h3><p>${md(d.dashboardNote, 'how_to')}</p></div></div>
 <div class="gl-codes"><div class="code"><div class="codeh"><span>Grok snippet</span>${copyButton('snippet', 'code_header', 'Copy', 'btn sm')}</div><pre>${esc(d.snippet)}</pre></div>
 <div class="code"><div class="codeh"><span>README entry</span>${copyButton('entry', 'code_header', 'Copy', 'btn sm')}</div><pre>${esc(d.entry)}</pre></div></div></section>`;
+}
+
+const startFree = (content, cls) => outbound(aaStart(content), 'Start free <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>', content === 'banner' ? 'banner' : 'promo', cls);
+function analyticsBanner() {
+  return `<aside class="aa-banner" aria-label="Agent Analytics"><img class="aa-logo" src="/aa-logo.png" width="32" height="25" alt=""><span class="aa-copy"><strong>Agent Analytics</strong><span>Your analytics, as a Page your agent keeps fresh</span></span>${startFree('banner', 'btn pri sm aa-go')}</aside>`;
+}
+function analyticsPromo() {
+  return `<template id="aa-promo"><li class="card aa-card" data-aa-promo><div class="shot"><img src="/shots/site-analytics-dashboard.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span class="aa-mark" aria-hidden="true"><img src="/aa-logo.png" alt="" width="22" height="18"></span></div><div class="body"><h3>${outbound(aaStart('card'), 'Your analytics, as a Page', 'promo')}</h3><p>Your agent reads Agent Analytics and keeps this Page fresh, so you skip clicking through dashboards.</p><div class="act">${startFree('card', 'btn pri sm')}${copyButton('site-analytics-dashboard', 'promo', 'Copy prompt', 'btn sm')}</div><p class="aa-cap">100k events / month free</p></div></li></template>`;
 }
 
 function featuredPages() {
@@ -274,6 +286,7 @@ function home() {
   const body = `<section class="hero" aria-labelledby="hero-h"><h1 id="hero-h">${HOME_H1_HTML}</h1>
 <p>Every template is a live public Page plus the exact prompt that built it.</p>
 <div class="cta"><a class="btn pri" href="#templates">Browse templates</a><a class="btn" href="#get-listed">Get your Page listed</a></div></section>
+${analyticsBanner()}
 ${featuredPages()}
 <section class="wrap" id="templates" aria-labelledby="tpl-h">
 <ul class="chips" aria-label="Filter templates by category">${chips}${(() => { const n = d.categories.filter((c) => c.count === 0).length; return n ? `<li hidden><button type="button" class="chip more" data-more-cats aria-expanded="false">Show ${n} empty ${n === 1 ? 'category' : 'categories'}</button></li>` : ''; })()}</ul>
@@ -281,6 +294,7 @@ ${featuredPages()}
 ${feat}
 <h2 id="tpl-h" class="tpl-h">All templates</h2>
 <ul class="grid">${rest.map(card).join('')}</ul>
+${analyticsPromo()}
 <div class="empty-state" id="empty" hidden><p>No Pages in <strong data-empty-name></strong> yet.</p><a class="btn pri" href="#get-listed">Add yours</a></div>
 </section>
 ${getListed()}`;
@@ -342,6 +356,7 @@ fs.cpSync(path.join(root, 'public'), dist, { recursive: true });
 fs.copyFileSync(path.join(root, 'src/styles.css'), path.join(dist, 'assets/styles.css'));
 fs.copyFileSync(path.join(root, 'src/app.js'), path.join(dist, 'assets/app.js'));
 fs.copyFileSync(path.join(root, 'src/utm.js'), path.join(dist, 'assets/utm.js'));
+fs.copyFileSync(path.join(root, 'src/promo.js'), path.join(dist, 'assets/promo.js'));
 fs.copyFileSync(path.join(root, 'src/favicon.svg'), path.join(dist, 'favicon.svg'));
 const fonts = path.join(root, 'node_modules/geist/dist/fonts');
 fs.copyFileSync(path.join(fonts, 'geist-sans/Geist-Variable.woff2'), path.join(dist, 'assets/fonts/Geist-Variable.woff2'));

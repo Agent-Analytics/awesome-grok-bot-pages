@@ -1,5 +1,6 @@
 // grokbotpages.com: category filter, copy buttons, and Agent Analytics clicks. No dependencies.
 import { captureUtm, withUtm } from './utm.js';
+import { promoSlots } from './promo.js';
 (function () {
   var utm = {};
   try { utm = captureUtm(location.search, window.sessionStorage) || {}; } catch (e) { utm = {}; }
@@ -231,6 +232,7 @@ import { captureUtm, withUtm } from './utm.js';
       card.hidden = !on; if (on) shown++;
     });
     labels.forEach(function (l) { l.hidden = cat !== 'all'; });
+    placePromos();
     var active = document.querySelector('[data-filter="' + cat + '"]');
     var name = cat === 'all' ? '' : active.getAttribute('data-name');
     setEmptyVisibility(active);
@@ -260,6 +262,24 @@ import { captureUtm, withUtm } from './utm.js';
       track('category_filtered', { category: m[1], results_count: visibleCount(), source: 'link' });
     }
   }
+  function placePromos() {
+    document.querySelectorAll('#templates .grid [data-aa-promo]').forEach(function (n) { n.remove(); });
+    var tpl = document.getElementById('aa-promo');
+    var src = tpl && tpl.content && tpl.content.firstElementChild;
+    if (!src) return;
+    var step = window.matchMedia('(max-width: 720px)').matches ? 6 : 9;
+    document.querySelectorAll('#templates .grid').forEach(function (grid) {
+      var pages = [];
+      grid.querySelectorAll('.card[data-cats]').forEach(function (card) {
+        if (!card.hidden) pages.push(card);
+      });
+      var spots = promoSlots(pages.length, step);
+      for (var i = spots.length - 1; i >= 0; i--) pages[spots[i] - 1].after(src.cloneNode(true));
+    });
+  }
   window.addEventListener('hashchange', fromHash);
+  var promoQuery = window.matchMedia('(max-width: 720px)');
+  if (promoQuery.addEventListener) promoQuery.addEventListener('change', function () { placePromos(); });
   fromHash();
+  placePromos();
 })();
