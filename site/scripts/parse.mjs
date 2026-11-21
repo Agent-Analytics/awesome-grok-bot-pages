@@ -32,6 +32,23 @@ function sections(md) {
   return out;
 }
 
+// The line under a category heading is the chip blurb. A following prose paragraph
+// is an optional note (Data Analytics). "No Pages yet" and entry lists are not notes.
+function categoryNote(body) {
+  const lines = body.trim().split('\n');
+  let i = 1;
+  while (i < lines.length && !lines[i].trim()) i++;
+  if (i >= lines.length) return '';
+  const first = lines[i].trim();
+  if (first.startsWith('-') || first.startsWith('No Pages yet')) return '';
+  const para = [];
+  while (i < lines.length && lines[i].trim() && !lines[i].startsWith('- ')) {
+    para.push(lines[i].trim());
+    i++;
+  }
+  return para.join(' ');
+}
+
 function parseEntries(body) {
   const entries = [];
   const re = /^- \[([^\]]+)\]\(([^)]+)\) - (.+)\n([\s\S]*?)(?=^- \[|(?![\s\S]))/gm;
@@ -93,7 +110,7 @@ export function parse() {
       if (prev) prev.categories.push(s.title);
       else bySlug.set(e.slug, { ...e, categories: [s.title] });
     }
-    return { name: s.title, slug: slugify(s.title), blurb, count: entries.length };
+    return { name: s.title, slug: slugify(s.title), blurb, note: categoryNote(s.body), count: entries.length };
   });
   // Order: Latest Additions first (newest first), then anything else in README order.
   const latest = parseEntries(latestSec.body).map((e) => e.slug);

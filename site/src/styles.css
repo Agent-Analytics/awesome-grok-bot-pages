@@ -34,7 +34,18 @@ h1,h2,h3,p,ol,figure{margin:0}
 .hero h1{font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.045em;font-weight:700;margin:0 0 18px}
 .hero h1 em{font-style:normal;color:#b4b4f0}
 .hero p{font-size:20px;color:var(--muted);max-width:640px;margin:0 auto;text-wrap:balance}
+.hero p.hero-more{font-size:16px;max-width:680px;margin:14px auto 0;text-wrap:pretty}
+.hero p.hero-more a{color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;position:relative}
+/* analytics use case, quiet block between the hero and featured pages */
+.use{padding:8px var(--pad) 36px;max-width:1440px;margin:0 auto}
+.use-in{max-width:72ch}
+.use h2{font-size:22px;letter-spacing:-.02em;line-height:1.25}
+.use p{font-size:15px;color:var(--muted);margin-top:8px}
+.use a{color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.use ol{margin:12px 0 0;padding-left:1.25rem}
+.use li{font-size:15px;line-height:1.55;color:var(--fg-2);margin-top:8px}
+.use li::marker{color:var(--dim)}
 /* featured pages, directly under the hero */
 .featured{padding:0 var(--pad) 40px;max-width:1440px;margin:0 auto}
 .featured-h{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 16px}
@@ -61,6 +72,8 @@ h1,h2,h3,p,ol,figure{margin:0}
 .chip.empty[aria-pressed=true]{color:var(--bg);border-style:solid}.chip.empty[aria-pressed=true] b{color:#525252}
 .chip.more{color:var(--accent);border-style:dashed;border-color:#3a3a55}.chip.more:hover{color:#fff}
 .status{text-align:center;font:13px var(--mono);color:var(--dim);margin:0 0 40px}
+.cat-note{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:72ch;margin:-16px 0 32px}
+.cat-note a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .tpl-h{font-size:22px;letter-spacing:-.02em;line-height:1.2;margin:0 0 16px}
 /* cards */
 .tag{display:inline-block;font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-weight:500}
@@ -165,6 +178,8 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font:14px/1.65 var(--mon
  .gh{padding:6px 10px;flex:none}
  .site-header nav a:not(.gh){padding:6px 4px}
  .hero{padding:40px var(--pad) 20px}.hero p{font-size:17px}
+ .hero p.hero-more{font-size:15px}
+ .use{padding:4px var(--pad) 24px}
  .featured{padding:0 var(--pad) 28px}
  .featured-h{margin-bottom:12px}
  .pick-grid{grid-template-columns:1fr;gap:12px}
@@ -176,6 +191,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font:14px/1.65 var(--mon
  .tag{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;font-size:13px}
  .chips{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 2px 12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}.chips::-webkit-scrollbar{display:none}.chip{flex:none}
  .status{text-align:left;margin-bottom:28px}
+ .cat-note{margin:-8px 0 24px}
  .grid{grid-template-columns:1fr}.feat .body{padding:24px}.feat h3{font-size:30px}
  .gl{padding:24px;margin:40px var(--pad) 64px;border-radius:20px}.gl h2{font-size:30px}
  .site-footer .in{grid-template-columns:1fr}.fb{grid-column:1}.fcols{gap:48px}

@@ -1316,7 +1316,7 @@ Planners, trackers and task boards.
 
 Dashboards and metrics.
 
-Maintainers' pick: dashboards pair well with [Agent Analytics](https://agentanalytics.sh), which has an MCP server (`https://mcp.agentanalytics.sh/mcp`) so Grok Bot can pull real site stats into a Page. [Setup guide](https://docs.agentanalytics.sh/installation/). Any analytics provider is welcome.
+A Page here can hold your analytics. Your Grok Bot builds it from [Agent Analytics](https://agentanalytics.sh) and keeps it fresh, so you save the time you would spend clicking through dashboards. If you are not sure what to measure yet, [scan your site first](https://agentanalytics.sh/analysis/). Start from the [Site Analytics Dashboard](https://grokbotpages.com/t/site-analytics-dashboard/) template. [Setup guide](https://docs.agentanalytics.sh/installation/). Any analytics provider is welcome.
 
 - [Site Analytics Dashboard](https://site-analytics-dashboard-example-xahy.pages.grok.bot/) - A one-page analytics report from Agent Analytics: headline visits, signups and conversion, daily visits per site with a 7-day average and a site switch, weekly signups, a landing to signup funnel and suggested next steps with Copy yes and Copy no buttons (example data). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/site-analytics-dashboard/](https://grokbotpages.com/t/site-analytics-dashboard/).
@@ -1900,9 +1900,11 @@ Get this Page ready to list on Awesome Grok Bot Pages. Remove any private detail
 
 ### Need data for a dashboard?
 
-[Agent Analytics](https://agentanalytics.sh) has an MCP server (`https://mcp.agentanalytics.sh/mcp`) so Grok Bot can pull real site stats into a Page. See the [setup guide](https://docs.agentanalytics.sh/installation/). Any analytics provider is welcome. Keep the private Page with real data for yourself and list a public copy with mock data.
+Your Grok Bot can build the Page from [Agent Analytics](https://agentanalytics.sh) and refresh it, so you read one Page instead of clicking through dashboards. It has an MCP server (`https://mcp.agentanalytics.sh/mcp`). See the [setup guide](https://docs.agentanalytics.sh/installation/). If you are not sure what to measure yet, [scan your site first](https://agentanalytics.sh/analysis/). Any analytics provider is welcome. Keep the private Page with real data for yourself and list a public copy with mock data.
 
 ### Example prompt: Site analytics dashboard
+
+This prompt asks your Grok Bot to build the Page from [Agent Analytics](https://agentanalytics.sh) and refresh it every morning, so the numbers stay current and you save the time you would spend opening a dashboard. The [Site Analytics Dashboard](https://grokbotpages.com/t/site-analytics-dashboard/) template is a fuller version of the same Page, with its own prompt and routine.
 
 ```text
 Build me a wide Page called "Site analytics dashboard". Use the Agent Analytics MCP (https://mcp.agentanalytics.sh/mcp) to pull the last 30 days for each of my sites. For each site, show a card with total visits for the last 7 days as a big number, a one-line note comparing this week to the 30-day daily average, and a daily visits line chart with a dashed 7-day average. Add a weekly signups columns card and a landing visitors to Start free clicks to signups funnel card. Label every card with its data source. Then create a routine that refreshes this Page with fresh data every day at 8:00 AM.

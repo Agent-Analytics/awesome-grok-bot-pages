@@ -231,6 +231,9 @@ import { captureUtm, withUtm } from './utm.js';
       card.hidden = !on; if (on) shown++;
     });
     labels.forEach(function (l) { l.hidden = cat !== 'all'; });
+    document.querySelectorAll('[data-cat-note]').forEach(function (n) {
+      n.hidden = n.getAttribute('data-cat-note') !== cat;
+    });
     var active = document.querySelector('[data-filter="' + cat + '"]');
     var name = cat === 'all' ? '' : active.getAttribute('data-name');
     setEmptyVisibility(active);

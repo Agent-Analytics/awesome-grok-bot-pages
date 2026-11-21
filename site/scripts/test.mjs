@@ -223,6 +223,11 @@ await page.keyboard.press('Enter');
 await page.waitForTimeout(150);
 check('featured copy works from keyboard', featOutline !== 'none' && (await page.evaluate(() => navigator.clipboard.readText())) === newsPulse.prompt && (await page.textContent('#featured [data-copy="news-pulse"]')) === 'Copied', featOutline);
 check('no console or page errors', errors.length === 0, errors.join(' | '));
+await page.click('[data-filter="data-analytics"]');
+const daNote = page.locator('[data-cat-note="data-analytics"]');
+check('data analytics note shows with that filter', await daNote.isVisible() && (await daNote.textContent()).includes('scan your site first'));
+await page.click('[data-filter="all"]');
+check('data analytics note hides on all', await daNote.isHidden());
 
 // Primary domain: canonical, og:url, sitemap and robots point at grokbotpages.com, and no page
 // mentions grokpages.com except the Agent Analytics project id in the tracker snippet.
@@ -379,6 +384,39 @@ for (const slug of FEATURED_SLUGS) {
   if (!featHtml.includes(`/shots/${slug}.webp`)) featBad.push('shot ' + slug);
 }
 check('featured section markup', featBad.length === 0 && FEATURED_SLUGS.every((slug) => d.entries.some((e) => e.slug === slug)), featBad.join(' '));
+const useHtml = homeHtml.split('id="analytics-page"')[1]?.split('id="featured"')[0] || '';
+const useBad = [];
+if (!homeHtml.includes('id="analytics-page"') || !useHtml.includes('Let your Grok Bot keep the analytics Page current')) useBad.push('section');
+if (!homeHtml.includes('A Page for your analytics is one of the best uses')) useBad.push('hero');
+if (!useHtml.includes('https://agentanalytics.sh/analysis/') || !useHtml.includes('scan your site first')) useBad.push('scan');
+if (!useHtml.includes('href="/t/site-analytics-dashboard/"')) useBad.push('template');
+if ((useHtml.match(/<li>/g) || []).length !== 4) useBad.push('steps');
+if (useHtml.includes('\u2014') || useHtml.includes('\u2013') || useHtml.includes('!')) useBad.push('punctuation');
+const heroMore = homeHtml.split('class="hero-more"')[1]?.split('</p>')[0] || '';
+if (!heroMore.includes('data-position="use_case"') || heroMore.includes('\u2014') || heroMore.includes('\u2013')) useBad.push('hero link');
+if (!homeHtml.includes('Your bot builds a Page from it and keeps the numbers fresh.')) useBad.push('footer');
+const da = d.categories.find((c) => c.slug === 'data-analytics');
+const noted = d.categories.filter((c) => c.note);
+if (!da || noted.length !== 1 || !da.note.includes('scan your site first') || !da.note.includes('/t/site-analytics-dashboard/')) useBad.push('readme note');
+const noteTag = homeHtml.match(/<p class="cat-note"[^>]*>/)?.[0] || '';
+if (!noteTag.includes('data-cat-note="data-analytics"') || !noteTag.includes(' hidden')) useBad.push('cat note');
+check('analytics use case copy', useBad.length === 0, useBad.join(' '));
+const pitched = new Set(d.entries.filter((e) => /Agent Analytics/.test(e.description)).map((e) => e.slug));
+const pitchExpect = ['site-analytics-dashboard'];
+const pitchSkip = ['cheapest-power-hours', 'ship-velocity', 'search-console-weekly', 'bot-team-usage', 'weekly-usage-audit', 'side-project-mission-control', 'mentions-and-app-rank'];
+const pitchBad = [];
+if (JSON.stringify([...pitched].sort()) !== JSON.stringify(pitchExpect)) pitchBad.push('slugs ' + [...pitched].join(','));
+for (const slug of [...pitchExpect, ...pitchSkip]) {
+  const html = fs.readFileSync(path.join(dist, 't', slug, 'index.html'), 'utf8');
+  const has = html.includes('class="aa"');
+  if (pitchExpect.includes(slug) !== has) pitchBad.push(slug + (has ? ' has note' : ' missing note'));
+  if (pitchExpect.includes(slug) && !html.includes('rebuild this Page from your')) pitchBad.push(slug + ' copy');
+  if (!pitchExpect.includes(slug) && html.includes('>Data source<')) pitchBad.push(slug + ' data source');
+}
+const nfHtml = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
+if (nfHtml.includes('id="analytics-page"')) pitchBad.push('404 section');
+if (!nfHtml.includes('Your bot builds a Page from it and keeps the numbers fresh.')) pitchBad.push('404 footer');
+check('analytics note only on Agent Analytics pages', pitchBad.length === 0, pitchBad.join(' '));
 function ldNames(node) {
   return [].concat(node.author || [], node.creator || []).map((p) => (p && typeof p === 'object' ? p.name : p)).filter(Boolean);
 }
@@ -425,7 +463,7 @@ const POS = {
   prompt_copied: ['card', 'detail_top', 'prompt_block', 'home_featured', '404'],
   snippet_copied: ['section_button', 'code_header'],
   entry_snippet_copied: ['section_button', 'code_header'],
-  outbound_clicked: ['header', 'footer', 'credit', 'links_box', 'how_to'],
+  outbound_clicked: ['header', 'footer', 'credit', 'links_box', 'how_to', 'use_case'],
 };
 const entryBySlug = Object.fromEntries(d.entries.map((e) => [e.slug, e]));
 const catSlugs = new Set(d.categories.map((c) => c.slug));
@@ -580,7 +618,7 @@ for (const pathName of paths) {
   check(`data-track wiring ${pathName}`, problems.length === 0, problems.join(' | '));
 }
 const expectFeat = !FEATURED_SLUGS.includes(d.entries[0].slug);
-const needPos = [expectFeat && 'template_opened:featured', 'template_opened:grid', 'template_opened:detail_top', 'template_opened:caption', 'template_opened:links_box', 'template_opened:404', 'prompt_copied:card', 'prompt_copied:detail_top', 'prompt_copied:prompt_block', 'prompt_copied:home_featured', 'prompt_copied:404', 'snippet_copied:section_button', 'snippet_copied:code_header', 'entry_snippet_copied:section_button', 'entry_snippet_copied:code_header', 'outbound_clicked:header', 'outbound_clicked:footer', 'outbound_clicked:credit', 'outbound_clicked:links_box', 'outbound_clicked:how_to'].filter(Boolean);
+const needPos = [expectFeat && 'template_opened:featured', 'template_opened:grid', 'template_opened:detail_top', 'template_opened:caption', 'template_opened:links_box', 'template_opened:404', 'prompt_copied:card', 'prompt_copied:detail_top', 'prompt_copied:prompt_block', 'prompt_copied:home_featured', 'prompt_copied:404', 'snippet_copied:section_button', 'snippet_copied:code_header', 'entry_snippet_copied:section_button', 'entry_snippet_copied:code_header', 'outbound_clicked:header', 'outbound_clicked:footer', 'outbound_clicked:credit', 'outbound_clicked:links_box', 'outbound_clicked:how_to', 'outbound_clicked:use_case'].filter(Boolean);
 check('every position is used', needPos.every((p) => seen.positions.has(p)), [...seen.positions].sort().join(' '));
 // A cited original Grok Page is type page. The listed example URL stays template_opened, so it is not an outbound page.
 const allowedOutbound = new Set(['repo', 'page', 'other']);
