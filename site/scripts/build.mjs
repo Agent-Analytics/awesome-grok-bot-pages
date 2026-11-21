@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { parse, slugify } from './parse.mjs';
+import { PROMO_STEP, PROMO_VARIANTS, promoSlots, promoVariant } from '../src/promo.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -55,7 +56,7 @@ const ext = (url, text, cls = '', event = '', params = null) => {
   const track = event ? ` ${trackAttrs(event, params)}` : '';
   return `<a href="${esc(url)}"${clsAttr}${track} target="_blank" rel="noopener">${text}</a>`;
 };
-const outbound = (url, text, position, cls = '') => ext(url, text, cls, 'outbound_clicked', { target_url: url, target_type: targetType(url), position });
+const outbound = (url, text, position, cls = '', extra) => ext(url, text, cls, 'outbound_clicked', { target_url: url, target_type: targetType(url), position, ...(extra || {}) });
 const liveLink = (e, text, position, cls = '', extra) => ext(e.url, text, cls, 'template_opened', { page_slug: e.slug, position, category: catSlug(e.categories[0]), ...(extra || {}) });
 const copyButton = (slug, position, label, cls, extra) => {
   const event = slug === 'snippet' ? 'snippet_copied' : slug === 'entry' ? 'entry_snippet_copied' : 'prompt_copied';
@@ -182,12 +183,25 @@ function getListed() {
 <div class="code"><div class="codeh"><span>README entry</span>${copyButton('entry', 'code_header', 'Copy', 'btn sm')}</div><pre>${esc(d.entry)}</pre></div></div></section>`;
 }
 
-const startFree = (content, cls) => outbound(aaStart(content), 'Start free <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>', content === 'banner' ? 'banner' : 'promo', cls);
+const startFree = (content, cls, extra) => outbound(aaStart(content), 'Start free <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>', content === 'banner' ? 'banner' : 'promo', cls, extra);
 function analyticsBanner() {
   return `<aside class="aa-banner" aria-label="Agent Analytics"><img class="aa-logo" src="/aa-logo.png" width="32" height="25" alt=""><span class="aa-copy"><strong>Agent Analytics</strong><span>Your analytics, as a Page your agent keeps fresh</span></span>${startFree('banner', 'btn pri sm aa-go')}</aside>`;
 }
-function analyticsPromo() {
-  return `<template id="aa-promo"><li class="card aa-card" data-aa-promo><div class="shot"><img src="/shots/site-analytics-dashboard.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span class="aa-mark" aria-hidden="true"><img src="/aa-logo.png" alt="" width="22" height="18"></span></div><div class="body"><h3>${outbound(aaStart('card'), 'Your analytics, as a Page', 'promo')}</h3><p>Your agent reads Agent Analytics and keeps this Page fresh, so you skip clicking through dashboards.</p><div class="act">${startFree('card', 'btn pri sm')}${copyButton('site-analytics-dashboard', 'promo', 'Copy prompt', 'btn sm')}</div><p class="aa-cap">100k events / month free</p></div></li></template>`;
+function promoCard(variant) {
+  const track = { variant: variant.variant };
+  return `<li class="card aa-card" data-aa-promo="${variant.id}"><div class="shot"><img src="/shots/site-analytics-dashboard.webp" width="960" height="600" alt="" loading="lazy" decoding="async"><span class="aa-mark" aria-hidden="true"><img src="/aa-logo.png" alt="" width="22" height="18"></span></div><div class="body"><h3>${outbound(aaStart(variant.utm), esc(variant.title), 'promo', '', track)}</h3><p>${esc(variant.description)}</p><div class="act">${startFree(variant.utm, 'btn pri sm', track)}${copyButton('site-analytics-dashboard', 'promo', 'Copy prompt', 'btn sm')}</div><p class="aa-cap">100k events / month free</p></div></li>`;
+}
+// Real cards are written into the All grid. Templates let the filter rebuild the same variants.
+function analyticsPromoTemplates() {
+  return PROMO_VARIANTS.map((variant) => `<template id="aa-promo-${variant.id}">${promoCard(variant)}</template>`).join('');
+}
+function gridCards(entries) {
+  const slotAt = new Map(promoSlots(entries.length, PROMO_STEP).map((at, index) => [at, index]));
+  return entries.map((e, i) => {
+    const card = entryCard(e, 'grid');
+    const slot = slotAt.get(i + 1);
+    return slot === undefined ? card : card + promoCard(promoVariant(slot));
+  }).join('');
 }
 
 function featuredPages() {
@@ -279,7 +293,6 @@ function home() {
   const chips = [`<li><button type="button" class="chip" data-filter="all" data-name="All" data-track="category_filtered" data-category="all" data-source="click" aria-pressed="true">All <b>${d.entries.length}</b></button></li>`,
     ...d.categories.map((c) => `<li><button type="button" class="chip${c.count ? '' : ' empty'}" data-filter="${c.slug}" data-name="${esc(c.name)}" data-track="category_filtered" data-category="${c.slug}" data-source="click" aria-pressed="false" title="${esc(c.blurb)}">${esc(c.name)} <b>${c.count}</b><span class="sr-only"> ${c.count === 1 ? 'Page' : 'Pages'}</span></button></li>`)].join('');
   const cats = (e) => e.categories.map(catSlug).join(' ');
-  const card = (e) => entryCard(e, 'grid');
   const feat = newest ? `<article class="feat" data-cats="${cats(newest)}"><a class="shot" href="/t/${newest.slug}/" tabindex="-1" aria-hidden="true">${shotImg(newest, '', true)}</a><div class="body"><div>${tags(newest)}</div>
 <h3><a href="/t/${newest.slug}/">${esc(newest.title)}</a></h3><p>${esc(newest.short)}</p><p class="cr">${creditLine(newest)}</p>${aaLine(newest)}
 <div class="pv" aria-hidden="true">${esc(newest.prompt)}</div>${actions(newest, '', 'featured')}</div></article>` : '';
@@ -293,8 +306,8 @@ ${featuredPages()}
 <p class="status" id="filter-status" aria-live="polite">Showing all ${d.entries.length} Pages</p>
 ${feat}
 <h2 id="tpl-h" class="tpl-h">All templates</h2>
-<ul class="grid">${rest.map(card).join('')}</ul>
-${analyticsPromo()}
+<ul class="grid">${gridCards(rest)}</ul>
+${analyticsPromoTemplates()}
 <div class="empty-state" id="empty" hidden><p>No Pages in <strong data-empty-name></strong> yet.</p><a class="btn pri" href="#get-listed">Add yours</a></div>
 </section>
 ${getListed()}`;
