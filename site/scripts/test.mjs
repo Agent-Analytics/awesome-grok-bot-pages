@@ -8,7 +8,7 @@ import { parse, slugify } from './parse.mjs';
 import { launch } from './browser.mjs';
 import { targetType, FEATURED_SLUGS, NOT_FOUND_FEATURED, resolveNotFoundFeatured, HOME_TITLE, HOME_H1_HTML, OG_IMAGE_ALT, homeDescription } from './build.mjs';
 import { captureUtm, withUtm, UTM_STORAGE_KEY } from '../src/utm.js';
-import { promoSlots } from '../src/promo.js';
+import { promoSlots, promoVariant, PROMO_STEP, PROMO_VARIANTS } from '../src/promo.js';
 
 const require = createRequire(import.meta.url);
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -225,7 +225,7 @@ await page.waitForTimeout(150);
 check('featured copy works from keyboard', featOutline !== 'none' && (await page.evaluate(() => navigator.clipboard.readText())) === newsPulse.prompt && (await page.textContent('#featured [data-copy="news-pulse"]')) === 'Copied', featOutline);
 check('no console or page errors', errors.length === 0, errors.join(' | '));
 const AA_BANNER_URL = 'https://app.agentanalytics.sh/?onboarding=agent&utm_source=grokbotpages&utm_medium=referral&utm_campaign=analytics_page&utm_content=banner';
-const AA_CARD_URL = 'https://app.agentanalytics.sh/?onboarding=agent&utm_source=grokbotpages&utm_medium=referral&utm_campaign=analytics_page&utm_content=card';
+const aaCardUrl = (utm) => `https://app.agentanalytics.sh/?onboarding=agent&utm_source=grokbotpages&utm_medium=referral&utm_campaign=analytics_page&utm_content=${utm}`;
 const dashPrompt = d.entries.find((e) => e.slug === 'site-analytics-dashboard').prompt;
 function gridPages(cat) {
   const newestIsFeatured = FEATURED_SLUGS.includes(d.entries[0].slug);
@@ -247,8 +247,25 @@ const promoLayout = (pg) => pg.evaluate(() => {
   }
   const banner = document.querySelector('.aa-banner .aa-go');
   const cardLink = document.querySelector('[data-aa-promo] .act a');
+  const cards = [...document.querySelectorAll('#templates .grid [data-aa-promo]')].map((el) => {
+    const start = el.querySelector('.act a');
+    const title = el.querySelector('h3 a');
+    return {
+      id: el.getAttribute('data-aa-promo'),
+      title: el.querySelector('h3').textContent,
+      description: el.querySelector('.body > p').textContent,
+      caption: el.querySelector('.aa-cap').textContent,
+      copy: el.querySelector('[data-copy]') ? el.querySelector('[data-copy]').getAttribute('data-copy') : '',
+      startHref: start ? start.getAttribute('href') : '',
+      titleHref: title ? title.getAttribute('href') : '',
+      startVariant: start ? start.getAttribute('data-variant') : '',
+      titleVariant: title ? title.getAttribute('data-variant') : '',
+      startTarget: start ? start.getAttribute('target') : '',
+      titleTarget: title ? title.getAttribute('target') : '',
+    };
+  });
   return {
-    gaps, tail: run, promos,
+    gaps, tail: run, promos, cards,
     featured: document.querySelectorAll('#featured [data-aa-promo]').length,
     feat: document.querySelectorAll('article.feat [data-aa-promo]').length,
     status: document.getElementById('filter-status').textContent,
@@ -260,6 +277,23 @@ const promoLayout = (pg) => pg.evaluate(() => {
     cardTarget: cardLink ? cardLink.getAttribute('target') : '',
   };
 });
+function variantsMatch(cards) {
+  if (!cards || cards.length === 0) return cards && cards.length === 0;
+  return cards.every((card, i) => {
+    const variant = promoVariant(i);
+    return card.id === String(variant.id)
+      && card.title === variant.title
+      && card.description === variant.description
+      && card.caption === '100k events / month free'
+      && card.copy === 'site-analytics-dashboard'
+      && card.startHref === aaCardUrl(variant.utm)
+      && card.titleHref === aaCardUrl(variant.utm)
+      && card.startVariant === variant.variant
+      && card.titleVariant === variant.variant
+      && card.startTarget === '_blank'
+      && card.titleTarget === '_blank';
+  });
+}
 function expectCadence(layout, count, step, label) {
   const spots = promoSlots(count, step);
   let prev = 0;
@@ -268,7 +302,8 @@ function expectCadence(layout, count, step, label) {
 }
 await page.click('[data-filter="all"]');
 const desk = await promoLayout(page);
-expectCadence(desk, gridPages('all').length, 9, 'desktop promo every 9 Pages');
+expectCadence(desk, gridPages('all').length, PROMO_STEP, 'promo every 15 Pages');
+check('homepage promo variants cycle in order', variantsMatch(desk.cards) && desk.cards.length === promoSlots(gridPages('all').length, PROMO_STEP).length, JSON.stringify(desk.cards));
 const placed = await page.evaluate(() => {
   const banner = document.querySelector('.aa-banner');
   const heroCta = document.querySelector('.hero .cta');
@@ -283,7 +318,7 @@ const placed = await page.evaluate(() => {
   };
 });
 check('banner sits under the hero buttons', placed.belowCta && placed.aboveFeatured && placed.height === 56 && Math.abs(placed.width - placed.featuredWidth) <= 2, JSON.stringify(placed));
-check('banner and card use the start free UTM links', desk.bannerHref === AA_BANNER_URL && desk.bannerPos === 'banner' && desk.bannerTrack === 'outbound_clicked' && desk.cardHref === AA_CARD_URL && desk.cardTarget === '_blank');
+check('banner and card use the start free UTM links', desk.bannerHref === AA_BANNER_URL && desk.bannerPos === 'banner' && desk.bannerTrack === 'outbound_clicked' && desk.cardHref === aaCardUrl('card-1') && desk.cardTarget === '_blank');
 check('promo is outside the page count', desk.allCount === String(d.entries.length) && desk.status === `Showing all ${d.entries.length} Pages`);
 await page.keyboard.press('Tab');
 await page.evaluate(() => {
@@ -303,30 +338,50 @@ await page.evaluate(() => navigator.clipboard.writeText(''));
 await page.click('[data-aa-promo] [data-copy="site-analytics-dashboard"]');
 await page.waitForTimeout(150);
 check('promo copies the Site Analytics Dashboard prompt', (await page.evaluate(() => navigator.clipboard.readText())) === dashPrompt);
-const shortCat = d.categories.find((c) => { const n = gridPages(c.slug).length; return n > 0 && n < 6; });
-const midCat = d.categories.find((c) => { const n = gridPages(c.slug).length; return n >= 6 && n < 9; });
-const longCat = d.categories.find((c) => gridPages(c.slug).length >= 9);
+const shortCat = d.categories.find((c) => { const n = gridPages(c.slug).length; return n > 0 && n < PROMO_STEP; });
+const longCat = d.categories.find((c) => gridPages(c.slug).length >= PROMO_STEP);
 if (shortCat) {
   await page.click(`[data-filter="${shortCat.slug}"]`);
   const lay = await promoLayout(page);
-  expectCadence(lay, gridPages(shortCat.slug).length, 9, `short list ${shortCat.slug} skips the promo`);
+  expectCadence(lay, gridPages(shortCat.slug).length, PROMO_STEP, `short list ${shortCat.slug} skips the promo`);
   check('short list count ignores the promo', lay.status === `Showing ${shortCat.count} ${shortCat.count === 1 ? 'Page' : 'Pages'} in ${shortCat.name}`);
-}
-if (midCat) {
-  await page.click(`[data-filter="${midCat.slug}"]`);
-  expectCadence(await promoLayout(page), gridPages(midCat.slug).length, 9, `short list ${midCat.slug} gets one promo`);
 }
 if (longCat) {
   await page.click(`[data-filter="${longCat.slug}"]`);
-  expectCadence(await promoLayout(page), gridPages(longCat.slug).length, 9, `filtered ${longCat.slug} keeps the desktop cadence`);
+  const longLay = await promoLayout(page);
+  expectCadence(longLay, gridPages(longCat.slug).length, PROMO_STEP, `filtered ${longCat.slug} keeps the 15-card cadence`);
+  check(`filtered ${longCat.slug} starts at variant 1`, variantsMatch(longLay.cards), JSON.stringify(longLay.cards));
 }
 await page.click('[data-filter="all"]');
+const restored = await promoLayout(page);
+expectCadence(restored, gridPages('all').length, PROMO_STEP, 'All restores every promo');
+check('All restores the variant cycle', variantsMatch(restored.cards), JSON.stringify(restored.cards));
 const promoMobile = await b.newContext({ viewport: { width: 390, height: 844 } });
 const pm = await promoMobile.newPage();
 const pmErrors = [];
 pm.on('pageerror', (err) => pmErrors.push(String(err)));
 await pm.goto(base + '/', { waitUntil: 'domcontentloaded' });
-expectCadence(await promoLayout(pm), gridPages('all').length, 6, 'mobile promo every 6 cards');
+const mobileLay = await promoLayout(pm);
+expectCadence(mobileLay, gridPages('all').length, PROMO_STEP, 'mobile promo uses the same 15-card cadence');
+check('mobile promo uses the same variants', variantsMatch(mobileLay.cards), JSON.stringify(mobileLay.cards));
+const mobileFit = await pm.evaluate(() => [...document.querySelectorAll('#templates .grid [data-aa-promo]')].map((el) => {
+  const card = el.getBoundingClientRect();
+  const title = el.querySelector('h3');
+  const desc = el.querySelector('.body > p');
+  const controls = [...el.querySelectorAll('.act a, .act button')];
+  return {
+    id: el.getAttribute('data-aa-promo'),
+    title: title.textContent,
+    wide: card.right > window.innerWidth + 1 || card.left < -1,
+    titleClip: title.scrollWidth > title.clientWidth + 2 || title.scrollHeight > title.clientHeight + 2,
+    descClip: desc.scrollWidth > desc.clientWidth + 2,
+    controlClip: controls.some((node) => {
+      const r = node.getBoundingClientRect();
+      return r.right > card.right + 1 || r.left < card.left - 1 || r.width === 0;
+    }),
+  };
+}));
+check('mobile promo cards do not overflow', mobileFit.length === 3 && mobileFit.every((row) => !row.wide && !row.titleClip && !row.descClip && !row.controlClip), JSON.stringify(mobileFit));
 const mobileBanner = await pm.evaluate(() => {
   const banner = document.querySelector('.aa-banner');
   const btn = banner.querySelector('.aa-go');
@@ -343,6 +398,13 @@ const mobileBanner = await pm.evaluate(() => {
 check('mobile banner stacks without clipping', mobileBanner.btnInside && mobileBanner.tagVisible && mobileBanner.height >= 56, JSON.stringify(mobileBanner));
 check('mobile promo has no page errors', pmErrors.length === 0, pmErrors.join(' | '));
 await promoMobile.close();
+const noJs = await b.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+const nj = await noJs.newPage();
+await nj.goto(base + '/', { waitUntil: 'domcontentloaded' });
+const staticLay = await promoLayout(nj);
+expectCadence(staticLay, gridPages('all').length, PROMO_STEP, 'server HTML renders every promo without JS');
+check('server HTML includes every variant', variantsMatch(staticLay.cards), JSON.stringify(staticLay.cards));
+await noJs.close();
 
 // Primary domain: canonical, og:url, sitemap and robots point at grokbotpages.com, and no page
 // mentions grokpages.com except the Agent Analytics project id in the tracker snippet.
@@ -500,29 +562,72 @@ for (const slug of FEATURED_SLUGS) {
 }
 check('featured section markup', featBad.length === 0 && FEATURED_SLUGS.every((slug) => d.entries.some((e) => e.slug === slug)), featBad.join(' '));
 const bannerUrl = AA_BANNER_URL.replaceAll('&', '&amp;');
-const cardUrl = AA_CARD_URL.replaceAll('&', '&amp;');
 const promoBad = [];
 const bannerAt = homeHtml.indexOf('class="aa-banner"');
 const featuredAt = homeHtml.indexOf('id="featured"');
 const ctaAt = homeHtml.indexOf('Get your Page listed');
 if (bannerAt < 0 || !(ctaAt < bannerAt && bannerAt < featuredAt)) promoBad.push('placement');
 if (!homeHtml.includes(`href="${bannerUrl}"`) || !homeHtml.includes('data-position="banner"') || !homeHtml.includes('Your analytics, as a Page your agent keeps fresh')) promoBad.push('banner');
-if (!homeHtml.includes('id="aa-promo"') || !homeHtml.includes(`href="${cardUrl}"`) || !homeHtml.includes('data-position="promo"') || !homeHtml.includes('data-copy="site-analytics-dashboard"')) promoBad.push('card');
+if (homeHtml.slice(Math.max(bannerAt, 0), featuredAt).includes('data-variant') || homeHtml.slice(Math.max(bannerAt, 0), featuredAt).includes('utm_content=card')) promoBad.push('banner variant');
 if (!homeHtml.includes('100k events / month free') || !homeHtml.includes('/shots/site-analytics-dashboard.webp') || !homeHtml.includes('/aa-logo.png')) promoBad.push('card contents');
-if (homeHtml.includes('id="analytics-page"') || homeHtml.includes('hero-more') || homeHtml.includes('cat-note') || homeHtml.includes('one of the best uses') || homeHtml.includes('keeps the numbers fresh')) promoBad.push('old copy');
+if (homeHtml.includes('id="analytics-page"') || homeHtml.includes('hero-more') || homeHtml.includes('cat-note') || homeHtml.includes('one of the best uses') || homeHtml.includes('keeps the numbers fresh') || homeHtml.includes('utm_content=card"') || homeHtml.includes('utm_content=card&')) promoBad.push('old copy');
 if (!homeHtml.includes('Recommended for dashboard data')) promoBad.push('footer');
 const bannerHtml = homeHtml.slice(Math.max(bannerAt, 0), featuredAt);
-const promoHtml = homeHtml.split('id="aa-promo"')[1]?.split('</template>')[0] || '';
-if ([bannerHtml, promoHtml].some((part) => part.includes('\u2014') || part.includes('\u2013') || part.includes('!'))) promoBad.push('punctuation');
-const promoTitle = 'Your analytics, as a Page';
-if (d.entries.some((e) => e.title === promoTitle)) promoBad.push('catalog title');
-if (llms.includes(promoTitle) || llms.includes('app.agentanalytics.sh') || JSON.stringify(promptRows).includes(promoTitle) || sitemap.includes('app.agentanalytics.sh') || sitemap.includes('aa-promo')) promoBad.push('catalog files');
+if (bannerHtml.includes('\u2014') || bannerHtml.includes('\u2013') || bannerHtml.includes('!')) promoBad.push('punctuation');
+function listItems(html) {
+  const items = [];
+  let from = 0;
+  while (from < html.length) {
+    const start = html.indexOf('<li', from);
+    if (start === -1) break;
+    const end = html.indexOf('</li>', start);
+    if (end === -1) break;
+    items.push(html.slice(start, end + 5));
+    from = end + 5;
+  }
+  return items;
+}
+const gridHtml = homeHtml.split('<ul class="grid">')[1]?.split('</ul>')[0] || '';
+const gridItems = listItems(gridHtml);
+let templateCards = 0;
+const promoAt = [];
+for (const item of gridItems) {
+  if (item.includes('data-aa-promo')) promoAt.push({ after: templateCards, html: item });
+  else if (item.includes('data-cats')) templateCards++;
+  else promoBad.push('unknown grid item');
+}
+const wantSpots = promoSlots(templateCards, PROMO_STEP);
+if (templateCards !== gridPages('all').length) promoBad.push('grid count ' + templateCards);
+if (promoAt.length !== wantSpots.length) promoBad.push('promo count ' + promoAt.length);
+if (templateCards >= 45 && templateCards < 60 && JSON.stringify(wantSpots) !== '[15,30,45]') promoBad.push('spots ' + wantSpots.join(','));
+wantSpots.forEach((spot, i) => {
+  const variant = promoVariant(i);
+  const html = promoAt[i]?.html || '';
+  const url = aaCardUrl(variant.utm).replaceAll('&', '&amp;');
+  if (promoAt[i]?.after !== spot) promoBad.push('pos ' + (promoAt[i]?.after ?? 'missing'));
+  if (!html.includes(`data-aa-promo="${variant.id}"`) || !html.includes(variant.title) || !html.includes(variant.description)) promoBad.push('copy ' + variant.id);
+  if (!html.includes('100k events / month free') || !html.includes('data-copy="site-analytics-dashboard"') || !html.includes('data-position="promo"')) promoBad.push('controls ' + variant.id);
+  const copyTag = html.match(/<button[^>]*data-copy="site-analytics-dashboard"[^>]*>/)?.[0] || '';
+  if (copyTag.includes('data-variant')) promoBad.push('copy variant ' + variant.id);
+  const links = [...html.matchAll(/<a [^>]*>/g)].map((m) => m[0]);
+  if (links.length !== 2 || links.some((a) => !a.includes(`href="${url}"`) || !a.includes(`data-variant="${variant.variant}"`) || !a.includes('data-position="promo"'))) promoBad.push('links ' + variant.utm);
+  if (html.includes('\u2014') || html.includes('\u2013') || html.includes('!')) promoBad.push('punct ' + variant.id);
+});
+for (const variant of PROMO_VARIANTS) {
+  const chunk = homeHtml.split(`id="aa-promo-${variant.id}"`)[1]?.split('</template>')[0] || '';
+  if (!chunk.includes(`data-aa-promo="${variant.id}"`) || !chunk.includes(variant.title) || !chunk.includes(variant.description) || !chunk.includes(`utm_content=${variant.utm}`) || !chunk.includes(`data-variant="${variant.variant}"`)) promoBad.push('template ' + variant.id);
+}
+const catalog = `${llms}\n${JSON.stringify(promptRows)}\n${sitemap}`;
+for (const variant of PROMO_VARIANTS) {
+  if (d.entries.some((e) => e.title === variant.title || e.description === variant.description)) promoBad.push('catalog title ' + variant.id);
+  if (catalog.includes(variant.title) || catalog.includes(variant.description) || catalog.includes('app.agentanalytics.sh') || catalog.includes('aa-promo') || catalog.includes(variant.utm)) promoBad.push('catalog files ' + variant.id);
+}
 for (const file of ['404.html', ...d.entries.map((e) => `t/${e.slug}/index.html`)]) {
   const html = fs.readFileSync(path.join(dist, file), 'utf8');
   if (html.includes('aa-banner') || html.includes('data-aa-promo') || html.includes('app.agentanalytics.sh')) promoBad.push('leak ' + file);
 }
 check('analytics banner and card', promoBad.length === 0, promoBad.join(' '));
-check('promo slot math', JSON.stringify(promoSlots(5, 9)) === '[]' && JSON.stringify(promoSlots(6, 9)) === '[6]' && JSON.stringify(promoSlots(8, 9)) === '[8]' && JSON.stringify(promoSlots(9, 9)) === '[9]' && JSON.stringify(promoSlots(10, 9)) === '[9]' && JSON.stringify(promoSlots(18, 9)) === '[9,18]' && JSON.stringify(promoSlots(5, 6)) === '[]' && JSON.stringify(promoSlots(12, 6)) === '[6,12]');
+check('promo slot math', JSON.stringify(promoSlots(14)) === '[]' && JSON.stringify(promoSlots(15)) === '[15]' && JSON.stringify(promoSlots(16)) === '[15]' && JSON.stringify(promoSlots(30)) === '[15,30]' && JSON.stringify(promoSlots(45)) === '[15,30,45]' && JSON.stringify(promoSlots(53)) === '[15,30,45]' && JSON.stringify(promoSlots(54)) === '[15,30,45]' && JSON.stringify(promoSlots(60)) === '[15,30,45,60]' && promoVariant(0).id === 1 && promoVariant(1).id === 2 && promoVariant(2).id === 3 && promoVariant(3).id === 1 && promoVariant(3).utm === 'card-1');
 const pitched = d.entries.filter((e) => /Agent Analytics/.test(e.description)).map((e) => e.slug);
 const pitchBad = [];
 if (JSON.stringify(pitched) !== JSON.stringify(['site-analytics-dashboard'])) pitchBad.push('slugs ' + pitched.join(','));
@@ -856,6 +961,14 @@ await clearAa(ap);
 await ap.click('[data-filter="all"]');
 await expectEvents(ap, [{ name: 'category_filtered', props: { category: 'all', results_count: d.entries.length, source: 'click' } }], 'All chip fires category_filtered source click');
 await clearAa(ap);
+for (const variant of PROMO_VARIANTS) {
+  await fire(ap, `[data-aa-promo="${variant.id}"] .act a`);
+  await expectEvents(ap, [{ name: 'outbound_clicked', props: { target_url: aaCardUrl(variant.utm), target_type: 'other', position: 'promo', variant: variant.variant } }], `promo ${variant.variant} start free records the variant`);
+  await clearAa(ap);
+  await fire(ap, `[data-aa-promo="${variant.id}"] h3 a`);
+  await expectEvents(ap, [{ name: 'outbound_clicked', props: { target_url: aaCardUrl(variant.utm), target_type: 'other', position: 'promo', variant: variant.variant } }], `promo ${variant.variant} title records the variant`);
+  await clearAa(ap);
+}
 // A DOM click, not Playwright's click: Playwright follows the hash without firing hashchange.
 await ap.evaluate((slug) => document.querySelector(`a.tag[data-category="${slug}"]`).click(), some.slug);
 await expectEvents(ap, [{ name: 'category_filtered', props: { category: some.slug, results_count: some.count, source: 'link' } }], 'category tag fires one source=link event');

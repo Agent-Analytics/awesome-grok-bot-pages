@@ -1,6 +1,6 @@
 // grokbotpages.com: category filter, copy buttons, and Agent Analytics clicks. No dependencies.
 import { captureUtm, withUtm } from './utm.js';
-import { promoSlots } from './promo.js';
+import { promoSlots, PROMO_STEP } from './promo.js';
 (function () {
   var utm = {};
   try { utm = captureUtm(location.search, window.sessionStorage) || {}; } catch (e) { utm = {}; }
@@ -31,7 +31,7 @@ import { promoSlots } from './promo.js';
   // window.aa.track is the Agent Analytics snippet API (https://docs.agentanalytics.sh/reference/tracker-js/).
   // The tracker is async, so calls made before it arrives are queued and flushed in order.
   // A missing snippet, a tracker that never loads, and a throwing tracker are all ignored.
-  var TRACK_KEYS = ['page_slug', 'position', 'location', 'category', 'source', 'target', 'target_url', 'target_type', 'target_slug', 'snippet', 'instructions'];
+  var TRACK_KEYS = ['page_slug', 'position', 'location', 'category', 'source', 'target', 'target_url', 'target_type', 'target_slug', 'snippet', 'instructions', 'variant'];
   // schema_version is added here for new contributor actions only. Existing events keep their property set.
   var SCHEMA_VERSION = { entry_snippet_copied: 1, listing_instructions_viewed: 1 };
   function withSchema(name, props) {
@@ -262,24 +262,25 @@ import { promoSlots } from './promo.js';
       track('category_filtered', { category: m[1], results_count: visibleCount(), source: 'link' });
     }
   }
+  function promoSource(id) {
+    var tpl = document.getElementById('aa-promo-' + id);
+    return tpl && tpl.content && tpl.content.firstElementChild;
+  }
   function placePromos() {
+    var sources = [1, 2, 3].map(promoSource);
+    // Leave the server-rendered cards in place if a variant template is missing.
+    if (sources.some(function (src) { return !src; })) return;
     document.querySelectorAll('#templates .grid [data-aa-promo]').forEach(function (n) { n.remove(); });
-    var tpl = document.getElementById('aa-promo');
-    var src = tpl && tpl.content && tpl.content.firstElementChild;
-    if (!src) return;
-    var step = window.matchMedia('(max-width: 720px)').matches ? 6 : 9;
     document.querySelectorAll('#templates .grid').forEach(function (grid) {
       var pages = [];
       grid.querySelectorAll('.card[data-cats]').forEach(function (card) {
         if (!card.hidden) pages.push(card);
       });
-      var spots = promoSlots(pages.length, step);
-      for (var i = spots.length - 1; i >= 0; i--) pages[spots[i] - 1].after(src.cloneNode(true));
+      var spots = promoSlots(pages.length, PROMO_STEP);
+      for (var i = spots.length - 1; i >= 0; i--) pages[spots[i] - 1].after(sources[i % sources.length].cloneNode(true));
     });
   }
   window.addEventListener('hashchange', fromHash);
-  var promoQuery = window.matchMedia('(max-width: 720px)');
-  if (promoQuery.addEventListener) promoQuery.addEventListener('change', function () { placePromos(); });
   fromHash();
   placePromos();
 })();
