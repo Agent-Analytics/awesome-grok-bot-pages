@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Home Dashboard](https://home-dashboard-example-2ujo.pages.grok.bot/) - Your Grok Bot puts your spending jumps, the stock your side business is about to run out of and the vacation days you are about to lose on one Page, so you catch each one before it costs you. One headline number per tab, a Money tab with this month against last by category and the jumps called out, a Food tab with 7 days of calories against target, a Stock tab with low and out items, the orders that need them and a priced reorder list, a Vacation tab with days left, days that expire and a calendar of booked days, and a Needs you list with an answer to copy for each item (example data). Inspired by [AnotherHumanSoul's post on X](https://x.com/AnotherHumanSol/status/2124142143698505833) ([@AnotherHumanSol](https://x.com/AnotherHumanSol)). AnotherHumanSoul asked Grok Bot for a home dashboard and got one Page with a tab each for monthly spending, the food log, the filament on hand for a 3D printing side business and the vacation days left. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/home-dashboard/](https://grokbotpages.com/t/home-dashboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Home Dashboard" and keep updating this same Page instead of making a new one. Give it one tab for each part of my home life: [Money: my bank or card exports], [Food: my food log], [a side business stock list, for example my 3D printing filament sheet] and [Vacation: my time off balance and booked days]. Money: this month against last month by category, with the share of spending and the change, and call out any category that jumped. Food: calories for the last 7 days against my target, protein and my weight against my goal. Stock: every item on hand, what is low or out, the open orders that need it and a reorder list with prices. Vacation: days earned, used, booked and left, the days that expire at year end and a calendar of booked days. At the top show one headline number per tab, and put anything that needs me in a Needs you list with an answer I can copy. Use only my own data, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Home Dashboard" Page: every morning at 08:00, pull my latest spending, food log, stock sheet and time off balance, update every tab and the headline numbers on the same Page, and mark what changed since yesterday. Message me one line only when a spending category jumps, a stock item runs out or vacation days are about to expire. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every morning, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data as of Sat Nov 21, 2026, 4:15 PM Israel time). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/gta-6-tips-and-tricks/](https://grokbotpages.com/t/gta-6-tips-and-tricks/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the Page)</summary>
@@ -1048,6 +1065,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Home Dashboard](https://home-dashboard-example-2ujo.pages.grok.bot/) - Your Grok Bot puts your spending jumps, the stock your side business is about to run out of and the vacation days you are about to lose on one Page, so you catch each one before it costs you. One headline number per tab, a Money tab with this month against last by category and the jumps called out, a Food tab with 7 days of calories against target, a Stock tab with low and out items, the orders that need them and a priced reorder list, a Vacation tab with days left, days that expire and a calendar of booked days, and a Needs you list with an answer to copy for each item (example data). Inspired by [AnotherHumanSoul's post on X](https://x.com/AnotherHumanSol/status/2124142143698505833) ([@AnotherHumanSol](https://x.com/AnotherHumanSol)). AnotherHumanSoul asked Grok Bot for a home dashboard and got one Page with a tab each for monthly spending, the food log, the filament on hand for a 3D printing side business and the vacation days left. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/home-dashboard/](https://grokbotpages.com/t/home-dashboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Home Dashboard" and keep updating this same Page instead of making a new one. Give it one tab for each part of my home life: [Money: my bank or card exports], [Food: my food log], [a side business stock list, for example my 3D printing filament sheet] and [Vacation: my time off balance and booked days]. Money: this month against last month by category, with the share of spending and the change, and call out any category that jumped. Food: calories for the last 7 days against my target, protein and my weight against my goal. Stock: every item on hand, what is low or out, the open orders that need it and a reorder list with prices. Vacation: days earned, used, booked and left, the days that expire at year end and a calendar of booked days. At the top show one headline number per tab, and put anything that needs me in a Needs you list with an answer I can copy. Use only my own data, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Home Dashboard" Page: every morning at 08:00, pull my latest spending, food log, stock sheet and time off balance, update every tab and the headline numbers on the same Page, and mark what changed since yesterday. Message me one line only when a spending category jumps, a stock item runs out or vacation days are about to expire. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Burndown and Gantt](https://burndown-and-gantt-example-r5ux.pages.grok.bot/) - Your Grok Bot team builds you a live Gantt chart and sprint burndown and keeps them current, so you never hand-update a project chart again. A tab per repo, open issues and PRs against the ideal line, milestones with a progress line that bends left when work slips, and the calls that need you this week (example data). Inspired by [JJ's post on X](https://x.com/9mkI8MC1eP38339/status/2122379118792896835) ([@9mkI8MC1eP38339](https://x.com/9mkI8MC1eP38339)). His Grok Bot rebuilt his GitHub progress dashboard about an hour after he got back from dinner: a tab per product, an issue burndown curve, and a Gantt by week with a lightning progress line (inazuma line). No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/burndown-and-gantt/](https://grokbotpages.com/t/burndown-and-gantt/).

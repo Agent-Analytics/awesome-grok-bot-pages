@@ -846,5 +846,21 @@
       390,
       8000
     ]
+  },
+  "home-dashboard": {
+    "url": "https://home-dashboard-example-2ujo.pages.grok.bot/",
+    "captured": "2026-11-21T19:36:56.662Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      3494
+    ],
+    "mobile": [
+      390,
+      6501
+    ]
   }
 }
