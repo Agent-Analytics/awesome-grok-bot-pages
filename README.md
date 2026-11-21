@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Care Package Shipper](https://pending.invalid/care-package-shipper/) - Your Grok Bot catches the items that would get a care package sent back and picks the cheapest carrier that still arrives in time, so the box lands on the day without paying for rush shipping. The days left to the mail-by date, the box weight and declared value, every item checked against the destination and carrier rules with OK, not allowed or check first, the reason and a swap, an honest customs form with lines to copy, and a carrier comparison with price, mail-by date and tracking that marks the cheapest service that still arrives in time (example data). Inspired by [Ellodia Forrester's post on X](https://x.com/ElloForo8A/status/2124202574354288671) ([@ElloForo8A](https://x.com/ElloForo8A)). Ellodia's free Care Package Shipper bot plans care packages to anywhere, including APO, FPO and DPO addresses: it checks every item against the destination's current rules, drafts an honest customs form, compares carriers and works out the mail-by date. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/care-package-shipper/](https://grokbotpages.com/t/care-package-shipper/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Care Package Shipper" and keep updating this same Page until the box ships. I am sending a box to [who, the full destination address or APO/FPO/DPO, and the date it should arrive], packed with [the items I plan to send, with rough values]. Check every item against the destination's current official rules and the carrier's rules, and mark it OK, not allowed or check first, with the reason and the source. For anything not allowed, suggest a swap. Draft an honest customs form: description, quantity, value and weight for each line, with lines I can copy. Compare carriers and services for my box size and weight: price, the latest mail-by date to arrive in time and tracking, and mark the cheapest one that still arrives in time. At the top show the days left to the mail-by date, the box weight and the total declared value. This is guidance only: never buy postage or book a pickup, and leave a rule out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Care Package Shipper" Page: every morning at 08:00 until the box ships, recheck the destination rules and the carriers' mail-by dates and prices, update the same Page and mark what changed. Message me one line only if a rule changes for an item in my box or the mail-by date is 3 days away. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every morning, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data as of Sat Nov 21, 2026, 4:15 PM Israel time). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/gta-6-tips-and-tricks/](https://grokbotpages.com/t/gta-6-tips-and-tricks/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the Page)</summary>
@@ -1048,6 +1065,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Care Package Shipper](https://pending.invalid/care-package-shipper/) - Your Grok Bot catches the items that would get a care package sent back and picks the cheapest carrier that still arrives in time, so the box lands on the day without paying for rush shipping. The days left to the mail-by date, the box weight and declared value, every item checked against the destination and carrier rules with OK, not allowed or check first, the reason and a swap, an honest customs form with lines to copy, and a carrier comparison with price, mail-by date and tracking that marks the cheapest service that still arrives in time (example data). Inspired by [Ellodia Forrester's post on X](https://x.com/ElloForo8A/status/2124202574354288671) ([@ElloForo8A](https://x.com/ElloForo8A)). Ellodia's free Care Package Shipper bot plans care packages to anywhere, including APO, FPO and DPO addresses: it checks every item against the destination's current rules, drafts an honest customs form, compares carriers and works out the mail-by date. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/care-package-shipper/](https://grokbotpages.com/t/care-package-shipper/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Care Package Shipper" and keep updating this same Page until the box ships. I am sending a box to [who, the full destination address or APO/FPO/DPO, and the date it should arrive], packed with [the items I plan to send, with rough values]. Check every item against the destination's current official rules and the carrier's rules, and mark it OK, not allowed or check first, with the reason and the source. For anything not allowed, suggest a swap. Draft an honest customs form: description, quantity, value and weight for each line, with lines I can copy. Compare carriers and services for my box size and weight: price, the latest mail-by date to arrive in time and tracking, and mark the cheapest one that still arrives in time. At the top show the days left to the mail-by date, the box weight and the total declared value. This is guidance only: never buy postage or book a pickup, and leave a rule out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Care Package Shipper" Page: every morning at 08:00 until the box ships, recheck the destination rules and the carriers' mail-by dates and prices, update the same Page and mark what changed. Message me one line only if a rule changes for an item in my box or the mail-by date is 3 days away. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Burndown and Gantt](https://burndown-and-gantt-example-r5ux.pages.grok.bot/) - Your Grok Bot team builds you a live Gantt chart and sprint burndown and keeps them current, so you never hand-update a project chart again. A tab per repo, open issues and PRs against the ideal line, milestones with a progress line that bends left when work slips, and the calls that need you this week (example data). Inspired by [JJ's post on X](https://x.com/9mkI8MC1eP38339/status/2122379118792896835) ([@9mkI8MC1eP38339](https://x.com/9mkI8MC1eP38339)). His Grok Bot rebuilt his GitHub progress dashboard about an hour after he got back from dinner: a tab per product, an issue burndown curve, and a Gantt by week with a lightning progress line (inazuma line). No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/burndown-and-gantt/](https://grokbotpages.com/t/burndown-and-gantt/).
