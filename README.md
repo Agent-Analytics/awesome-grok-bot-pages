@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Where to Watch](https://pending.invalid/where-to-watch/) - Your Grok Bot shows where every title on your watch list streams today and which one service covers the most of it each month, so you pay for one streaming service at a time instead of four. How many titles on your list you can watch now without paying more and what one service a month would cost, every title with where to watch it today (free, included, another service, rent or buy, or not streaming) and a source link, a month by month plan that keeps one service at a time, and a keep or pause call for each service with a reminder to copy (example data). Inspired by [César Núñez Cuevas's post on X](https://x.com/cesarnunezc/status/2124538278351171636) ([@cesarnunezc](https://x.com/cesarnunezc)). César's free Dónde ver? CL bot tells you where any film or series streams in Chile today, by subscription, rent, buy or free, with a link to the source. No prompt was shared, so the prompt is written from the post and the bot's public description. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/where-to-watch/](https://grokbotpages.com/t/where-to-watch/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Where to Watch" and keep updating this same Page instead of making a new one. I live in [Chile] and pay for [the streaming services I have, with the monthly price]. My watch list is [the films and series I want to see]. For each title, check where I can legally watch it today in my country: free, included in a service I pay for, included in a service I do not have, rent or buy with the price, or not streaming yet, with a link to the source. At the top show how many titles I can watch right now without paying more, and what this month would cost if I kept only the one service that covers the most of my list. Add a month by month plan that keeps one service at a time and says which titles to watch in each month, and next to every service a keep or pause call with a reminder I can copy. This Page is read-only: never subscribe, cancel, rent or buy anything, and say "not checked" rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Where to Watch" Page: every Monday at 09:00, recheck every title on my watch list in my country, update the same Page and mark what changed, such as a title that moved to another service, became free or is leaving soon. Message me one line only when a title on my list is leaving a service I pay for within 7 days or the plan says to pause a service this week. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Home Dashboard](https://home-dashboard-example-2ujo.pages.grok.bot/) - Your Grok Bot puts your spending jumps, the stock your side business is about to run out of and the vacation days you are about to lose on one Page, so you catch each one before it costs you. One headline number per tab, a Money tab with this month against last by category and the jumps called out, a Food tab with 7 days of calories against target, a Stock tab with low and out items, the orders that need them and a priced reorder list, a Vacation tab with days left, days that expire and a calendar of booked days, and a Needs you list with an answer to copy for each item (example data). Inspired by [AnotherHumanSoul's post on X](https://x.com/AnotherHumanSol/status/2124142143698505833) ([@AnotherHumanSol](https://x.com/AnotherHumanSol)). AnotherHumanSoul asked Grok Bot for a home dashboard and got one Page with a tab each for monthly spending, the food log, the filament on hand for a 3D printing side business and the vacation days left. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/home-dashboard/](https://grokbotpages.com/t/home-dashboard/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1614,6 +1631,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Where to Watch](https://pending.invalid/where-to-watch/) - Your Grok Bot shows where every title on your watch list streams today and which one service covers the most of it each month, so you pay for one streaming service at a time instead of four. How many titles on your list you can watch now without paying more and what one service a month would cost, every title with where to watch it today (free, included, another service, rent or buy, or not streaming) and a source link, a month by month plan that keeps one service at a time, and a keep or pause call for each service with a reminder to copy (example data). Inspired by [César Núñez Cuevas's post on X](https://x.com/cesarnunezc/status/2124538278351171636) ([@cesarnunezc](https://x.com/cesarnunezc)). César's free Dónde ver? CL bot tells you where any film or series streams in Chile today, by subscription, rent, buy or free, with a link to the source. No prompt was shared, so the prompt is written from the post and the bot's public description. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/where-to-watch/](https://grokbotpages.com/t/where-to-watch/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Where to Watch" and keep updating this same Page instead of making a new one. I live in [Chile] and pay for [the streaming services I have, with the monthly price]. My watch list is [the films and series I want to see]. For each title, check where I can legally watch it today in my country: free, included in a service I pay for, included in a service I do not have, rent or buy with the price, or not streaming yet, with a link to the source. At the top show how many titles I can watch right now without paying more, and what this month would cost if I kept only the one service that covers the most of my list. Add a month by month plan that keeps one service at a time and says which titles to watch in each month, and next to every service a keep or pause call with a reminder I can copy. This Page is read-only: never subscribe, cancel, rent or buy anything, and say "not checked" rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Where to Watch" Page: every Monday at 09:00, recheck every title on my watch list in my country, update the same Page and mark what changed, such as a title that moved to another service, became free or is leaving soon. Message me one line only when a title on my list is leaving a service I pay for within 7 days or the plan says to pause a service this week. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Christmas Gift List](https://christmas-gift-list-example-3xed.pages.grok.bot/) - Your Grok Bot keeps every gift inside its person's budget and catches price drops on the gifts you saved, so you pay less for the same Christmas list. Every person's budget bar, top pick and status, the days left to Christmas, two or three ideas per person with price, store, rating and why it fits, and a price drops list for saved gifts with buy it or keep watching answers to copy (example data). Inspired by [TimDOES's post on X](https://x.com/TimDOES/status/2122905716000485722) ([@TimDOES](https://x.com/TimDOES)). TimDOES's free Elfie: The Christmas Helper bot builds a gift list per person with real, top-rated products and current prices from each person's name, age, interests and budget, and sends daily price drop alerts on saved gifts. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/christmas-gift-list/](https://grokbotpages.com/t/christmas-gift-list/).
