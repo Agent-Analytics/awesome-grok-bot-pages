@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Refund Desk](https://pending.invalid/refund-desk/) - Your Grok Bot finds the returns a store never refunded, the late deliveries and price drops you can still ask about and the member discounts that did not apply, so money you already spent comes back. What is still owed, what came back and the open claims at the top, every open claim (refund never paid, late delivery, price drop or missed member discount) with the order, the proof and a support message to copy, a watch list of recent buys with the price now and the days left to ask, and what came back by type and by week (example data). Inspired by [Arthur Sabintsev's post on X](https://x.com/ArtSabintsev/status/2124517333523730581) ([@ArtSabintsev](https://x.com/ArtSabintsev)). Arthur's refund desk bot went through every Amazon order since 2017 and got back $228 in 3 weeks: $123 in refunds never paid, $60 for 4 late deliveries, $43 in price drops and $3 for a missed member discount, all through polite support chats. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/refund-desk/](https://grokbotpages.com/t/refund-desk/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Refund Desk" and keep updating this same Page instead of making a new one. Go through my [Amazon] orders since [2017] and the order, delivery and refund emails in [my Gmail]. Find every return the store received but never refunded, every guaranteed delivery that arrived late, every item that dropped in price after I bought it while I can still ask for the difference, and every member discount that did not apply at checkout. At the top show what is still owed to me, what I have already got back, and how many claims are open. List each open claim with the order number, the date, the amount and the proof, and give me a short, polite support chat message I can copy. Keep a watch list of recent buys with what I paid, the price now and the days left to ask. Show what I got back by type and by week. This Page is read-only: never contact support, file a claim, accept store credit or move money unless I ask, and leave an amount out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Refund Desk" Page: every morning at 08:00, check new orders, delivery times, refund emails and the current price of everything still inside its price window, then update the same Page and mark what changed since yesterday. Message me one line only when a new claim opens or a price window closes in 2 days. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Home Dashboard](https://home-dashboard-example-2ujo.pages.grok.bot/) - Your Grok Bot puts your spending jumps, the stock your side business is about to run out of and the vacation days you are about to lose on one Page, so you catch each one before it costs you. One headline number per tab, a Money tab with this month against last by category and the jumps called out, a Food tab with 7 days of calories against target, a Stock tab with low and out items, the orders that need them and a priced reorder list, a Vacation tab with days left, days that expire and a calendar of booked days, and a Needs you list with an answer to copy for each item (example data). Inspired by [AnotherHumanSoul's post on X](https://x.com/AnotherHumanSol/status/2124142143698505833) ([@AnotherHumanSol](https://x.com/AnotherHumanSol)). AnotherHumanSoul asked Grok Bot for a home dashboard and got one Page with a tab each for monthly spending, the food log, the filament on hand for a 3D printing side business and the vacation days left. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/home-dashboard/](https://grokbotpages.com/t/home-dashboard/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1614,6 +1631,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Refund Desk](https://pending.invalid/refund-desk/) - Your Grok Bot finds the returns a store never refunded, the late deliveries and price drops you can still ask about and the member discounts that did not apply, so money you already spent comes back. What is still owed, what came back and the open claims at the top, every open claim (refund never paid, late delivery, price drop or missed member discount) with the order, the proof and a support message to copy, a watch list of recent buys with the price now and the days left to ask, and what came back by type and by week (example data). Inspired by [Arthur Sabintsev's post on X](https://x.com/ArtSabintsev/status/2124517333523730581) ([@ArtSabintsev](https://x.com/ArtSabintsev)). Arthur's refund desk bot went through every Amazon order since 2017 and got back $228 in 3 weeks: $123 in refunds never paid, $60 for 4 late deliveries, $43 in price drops and $3 for a missed member discount, all through polite support chats. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/refund-desk/](https://grokbotpages.com/t/refund-desk/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Refund Desk" and keep updating this same Page instead of making a new one. Go through my [Amazon] orders since [2017] and the order, delivery and refund emails in [my Gmail]. Find every return the store received but never refunded, every guaranteed delivery that arrived late, every item that dropped in price after I bought it while I can still ask for the difference, and every member discount that did not apply at checkout. At the top show what is still owed to me, what I have already got back, and how many claims are open. List each open claim with the order number, the date, the amount and the proof, and give me a short, polite support chat message I can copy. Keep a watch list of recent buys with what I paid, the price now and the days left to ask. Show what I got back by type and by week. This Page is read-only: never contact support, file a claim, accept store credit or move money unless I ask, and leave an amount out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Refund Desk" Page: every morning at 08:00, check new orders, delivery times, refund emails and the current price of everything still inside its price window, then update the same Page and mark what changed since yesterday. Message me one line only when a new claim opens or a price window closes in 2 days. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Christmas Gift List](https://christmas-gift-list-example-3xed.pages.grok.bot/) - Your Grok Bot keeps every gift inside its person's budget and catches price drops on the gifts you saved, so you pay less for the same Christmas list. Every person's budget bar, top pick and status, the days left to Christmas, two or three ideas per person with price, store, rating and why it fits, and a price drops list for saved gifts with buy it or keep watching answers to copy (example data). Inspired by [TimDOES's post on X](https://x.com/TimDOES/status/2122905716000485722) ([@TimDOES](https://x.com/TimDOES)). TimDOES's free Elfie: The Christmas Helper bot builds a gift list per person with real, top-rated products and current prices from each person's name, age, interests and budget, and sends daily price drop alerts on saved gifts. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/christmas-gift-list/](https://grokbotpages.com/t/christmas-gift-list/).
