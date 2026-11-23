@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
+  <details><summary>Prompt</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Card Spending" and keep updating this same Page instead of making a new one. Read my credit card charges from [my card statements or exports] for [the last three months]. Show everything as percentages, not money amounts: each month's share of spend and the change, category shares with a switch between periods, and the categories that jumped against the same days last month, with the rule you used. List every recurring charge and subscription with its cadence and share of monthly spend, and mark which to review. At the top show the share of monthly spend I could cut, then flag cards for any price increase, any possible duplicate charge and upcoming annual renewals. Give every flag and cut a prompt I can copy to dig in, ask for a refund, cancel the subscription or write to the company. Keep personal merchants generic and never show card numbers, account IDs or names. This is read-only: never cancel, dispute or pay anything without asking me.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Card Spending" Page: every Monday at 08:00, read my new card charges, update the same Page and mark what changed since last week. Message me one line only when a category jumps, a new subscription appears, a price goes up or a charge looks duplicated. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Home Dashboard](https://home-dashboard-example-2ujo.pages.grok.bot/) - Your Grok Bot puts your spending jumps, the stock your side business is about to run out of and the vacation days you are about to lose on one Page, so you catch each one before it costs you. One headline number per tab, a Money tab with this month against last by category and the jumps called out, a Food tab with 7 days of calories against target, a Stock tab with low and out items, the orders that need them and a priced reorder list, a Vacation tab with days left, days that expire and a calendar of booked days, and a Needs you list with an answer to copy for each item (example data). Inspired by [AnotherHumanSoul's post on X](https://x.com/AnotherHumanSol/status/2124142143698505833) ([@AnotherHumanSol](https://x.com/AnotherHumanSol)). AnotherHumanSoul asked Grok Bot for a home dashboard and got one Page with a tab each for monthly spending, the food log, the filament on hand for a 3D printing side business and the vacation days left. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/home-dashboard/](https://grokbotpages.com/t/home-dashboard/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1614,6 +1631,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
+  <details><summary>Prompt</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Card Spending" and keep updating this same Page instead of making a new one. Read my credit card charges from [my card statements or exports] for [the last three months]. Show everything as percentages, not money amounts: each month's share of spend and the change, category shares with a switch between periods, and the categories that jumped against the same days last month, with the rule you used. List every recurring charge and subscription with its cadence and share of monthly spend, and mark which to review. At the top show the share of monthly spend I could cut, then flag cards for any price increase, any possible duplicate charge and upcoming annual renewals. Give every flag and cut a prompt I can copy to dig in, ask for a refund, cancel the subscription or write to the company. Keep personal merchants generic and never show card numbers, account IDs or names. This is read-only: never cancel, dispute or pay anything without asking me.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Card Spending" Page: every Monday at 08:00, read my new card charges, update the same Page and mark what changed since last week. Message me one line only when a category jumps, a new subscription appears, a price goes up or a charge looks duplicated. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Christmas Gift List](https://christmas-gift-list-example-3xed.pages.grok.bot/) - Your Grok Bot keeps every gift inside its person's budget and catches price drops on the gifts you saved, so you pay less for the same Christmas list. Every person's budget bar, top pick and status, the days left to Christmas, two or three ideas per person with price, store, rating and why it fits, and a price drops list for saved gifts with buy it or keep watching answers to copy (example data). Inspired by [TimDOES's post on X](https://x.com/TimDOES/status/2122905716000485722) ([@TimDOES](https://x.com/TimDOES)). TimDOES's free Elfie: The Christmas Helper bot builds a gift list per person with real, top-rated products and current prices from each person's name, age, interests and budget, and sends daily price drop alerts on saved gifts. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/christmas-gift-list/](https://grokbotpages.com/t/christmas-gift-list/).
