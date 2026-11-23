@@ -862,5 +862,21 @@
       390,
       6501
     ]
+  },
+  "card-spending": {
+    "url": "https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/",
+    "captured": "2026-11-23T07:49:10.280Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      4786
+    ],
+    "mobile": [
+      390,
+      7873
+    ]
   }
 }
