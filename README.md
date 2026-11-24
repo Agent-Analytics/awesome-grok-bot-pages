@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [2027 Goals Panel](https://pending.invalid/2027-goals-panel/) - Your Grok Bot tracks your five yearly goals in one panel, so you see which one is slipping while there is still time to fix it and the year's revenue stays on target. Five yearly goals in one panel: an overview with a card per goal, commissions by month against target and clients against target, a tab per goal with tickable steps and due dates, and a Waiting on you list with a Copy yes and Copy not now button for each decision (example data). Inspired by [Alexandre Sampaio's post on X](https://x.com/alexandresamps/status/2125292644960219619) ([@alexandresamps](https://x.com/alexandresamps)). Alexandre's agent interviewed him and his partner by voice about their insurance brokerage's 2027 goals, ended with 5 priorities, and built a panel with an overview, a tab per goal and a calendar to track each one through the year. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/2027-goals-panel/](https://grokbotpages.com/t/2027-goals-panel/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "2027 Goals Panel" and keep updating this same Page instead of making a new one. First interview me about my [business] goals for [2027]: ask one question at a time, let me answer by voice or text, and end with my 5 priorities. Then build the panel: an Overview tab with one card per priority (status, steps done and a progress bar), commissions or revenue by month against target, and clients real against target; a tab for each priority with its steps and due dates; and a Waiting on you list where every decision has a Copy yes and a Copy not now button. Mark a priority At risk when it is behind its target pace. This Page is read-only: never contact a client, partner or carrier, spend money or change a policy, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "2027 Goals Panel" Page: every Friday at 16:00, update the steps done, recompute revenue and clients against target, mark which priorities moved to At risk or back On track, and update the same Page. Message me one line only when a priority slips to At risk or a decision has waited more than 3 days. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
   <details><summary>Prompt</summary>
@@ -968,6 +985,23 @@ Newest listings, also shown in their section.
 ## Mission Control
 
 One screen for what your bots and projects are doing and what waits on you.
+
+- [2027 Goals Panel](https://pending.invalid/2027-goals-panel/) - Your Grok Bot tracks your five yearly goals in one panel, so you see which one is slipping while there is still time to fix it and the year's revenue stays on target. Five yearly goals in one panel: an overview with a card per goal, commissions by month against target and clients against target, a tab per goal with tickable steps and due dates, and a Waiting on you list with a Copy yes and Copy not now button for each decision (example data). Inspired by [Alexandre Sampaio's post on X](https://x.com/alexandresamps/status/2125292644960219619) ([@alexandresamps](https://x.com/alexandresamps)). Alexandre's agent interviewed him and his partner by voice about their insurance brokerage's 2027 goals, ended with 5 priorities, and built a panel with an overview, a tab per goal and a calendar to track each one through the year. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/2027-goals-panel/](https://grokbotpages.com/t/2027-goals-panel/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "2027 Goals Panel" and keep updating this same Page instead of making a new one. First interview me about my [business] goals for [2027]: ask one question at a time, let me answer by voice or text, and end with my 5 priorities. Then build the panel: an Overview tab with one card per priority (status, steps done and a progress bar), commissions or revenue by month against target, and clients real against target; a tab for each priority with its steps and due dates; and a Waiting on you list where every decision has a Copy yes and a Copy not now button. Mark a priority At risk when it is behind its target pace. This Page is read-only: never contact a client, partner or carrier, spend money or change a policy, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "2027 Goals Panel" Page: every Friday at 16:00, update the steps done, recompute revenue and clients against target, mark which priorities moved to At risk or back On track, and update the same Page. Message me one line only when a priority slips to At risk or a decision has waited more than 3 days. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Morning Mission Control](https://morning-mission-control-example-3x24.pages.grok.bot/) - A morning command center with a live clock, a one-at-a-time headline ticker, ACTION, WATCH and FYI cards with Copy buttons, a 3-week calendar, what is waiting on you, a bot roster, what finished today and per-project status (example data). Inspired by [Wozmatic's post on X](https://x.com/Wozmatics/status/2117272603815502005) ([@Wozmatics](https://x.com/Wozmatics)). By Wozmatic ([@Wozmatics](https://x.com/Wozmatics), built on [@jameslayne](https://x.com/jameslayne)'s original prompt). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/morning-mission-control/](https://grokbotpages.com/t/morning-mission-control/).
