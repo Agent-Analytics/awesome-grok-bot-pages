@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Posting Hours Audit](https://pending.invalid/posting-hours-audit/) - Your Grok Bot reads your whole X history and shows the hour and format where your posts earn the most reach, so you post when it pays and gain followers faster for the same effort. Your posting history as engagement per 1,000 impressions: a day by hour heatmap with the best hour, a format comparison with thin data marked, your top 10 posts and follower growth over time, plus a slot to test with a reminder to copy (example data). Inspired by [The Wrong Pixel's post on X](https://x.com/thewrongpixel/status/2125301284508942801) ([@thewrongpixel](https://x.com/thewrongpixel)). The post describes an audit someone ran over all his X posts back to July 2025: his best hour was 3 AM and plain text beat every image and video, and it gives the exact prompt, which compares rates instead of totals and marks anything under 5 posts as not enough data. The prompt is the one shared in the post, word for word. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/posting-hours-audit/](https://grokbotpages.com/t/posting-hours-audit/).
+  <details><summary>Prompt (from the post, word for word)</summary>
+
+  ```text
+  Pull all my X posts since [date] with their metrics. Compare engagement per 1,000 impressions by hour (my timezone), weekday and format. Do the math in code. Build one page with my best hour, best format, top 10 posts, follower growth and a day × hour heatmap. Mark anything with fewer than 5 posts as not enough data.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Posting Hours Audit" Page: every Monday at 09:00, pull the posts and metrics since my last run, rerun the comparison in code, update the same Page and mark what changed, such as a new best hour or format. Message me one line only when my best hour or best format changed. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
   <details><summary>Prompt</summary>
@@ -1727,6 +1744,23 @@ Pipelines and CRM views.
 ## Marketing
 
 Campaigns and growth reports.
+
+- [Posting Hours Audit](https://pending.invalid/posting-hours-audit/) - Your Grok Bot reads your whole X history and shows the hour and format where your posts earn the most reach, so you post when it pays and gain followers faster for the same effort. Your posting history as engagement per 1,000 impressions: a day by hour heatmap with the best hour, a format comparison with thin data marked, your top 10 posts and follower growth over time, plus a slot to test with a reminder to copy (example data). Inspired by [The Wrong Pixel's post on X](https://x.com/thewrongpixel/status/2125301284508942801) ([@thewrongpixel](https://x.com/thewrongpixel)). The post describes an audit someone ran over all his X posts back to July 2025: his best hour was 3 AM and plain text beat every image and video, and it gives the exact prompt, which compares rates instead of totals and marks anything under 5 posts as not enough data. The prompt is the one shared in the post, word for word. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/posting-hours-audit/](https://grokbotpages.com/t/posting-hours-audit/).
+  <details><summary>Prompt (from the post, word for word)</summary>
+
+  ```text
+  Pull all my X posts since [date] with their metrics. Compare engagement per 1,000 impressions by hour (my timezone), weekday and format. Do the math in code. Build one page with my best hour, best format, top 10 posts, follower growth and a day × hour heatmap. Mark anything with fewer than 5 posts as not enough data.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Posting Hours Audit" Page: every Monday at 09:00, pull the posts and metrics since my last run, rerun the comparison in code, update the same Page and mark what changed, such as a new best hour or format. Message me one line only when my best hour or best format changed. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Search Console Weekly](https://search-console-weekly-example-hfnj.pages.grok.bot/) - Your Grok Bot puts the searches closest to page one and the titles that waste impressions in front of you every Monday, so pages you already have win more search clicks. Clicks for the last 28 days against the 28 days before, the 10 items to fix first with a filter by list, before and after clicks for pages that lost them, searches in positions 5 to 15 on a position scale with page one marked, current titles next to suggested ones, and a fix to copy for every item (example data). Inspired by [Tanuj Sharma's post on X](https://x.com/tanuj_xyz/status/2123425235890524336) ([@tanuj_xyz](https://x.com/tanuj_xyz)). Tanuj's X article shares six free SEO bots with every prompt; Bot 1, the Search Console Analyst, compares the last 28 days with the 28 days before every Monday and returns three lists with a reason and a fix for each item. The prompt is Tanuj's Search Console Analyst prompt, quoted word for word from his article, plus a last paragraph by Awesome Grok Bot Pages that puts the three lists on a Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/search-console-weekly/](https://grokbotpages.com/t/search-console-weekly/).
