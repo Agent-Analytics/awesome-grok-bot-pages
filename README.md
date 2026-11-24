@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Subscription Reset](https://pending.invalid/subscription-reset/) - Your Grok Bot lists every X subscription you pay for in one searchable, sortable Page with the monthly total and what renews next, so you can reset your budget in minutes instead of scrolling a tab nobody can sort. Every X subscription in one searchable, sortable Page, with the monthly total at the top, each row's price, renewal date and profile link, and a reminder to copy for each subscription renewing soon (example data). Inspired by [Lacey Presley's post on X](https://x.com/LaceyPresley/status/2125034241130139691) ([@LaceyPresley](https://x.com/LaceyPresley)). Lacey was subscribed to 58 people on X and had spent over $500 on subscriptions since August, and X's Subscriptions tab cannot be searched or sorted, so her Grok Bot built her a list. The prompt is Lacey's own, shared word for word in the post. The optional routine prompt adds the price and renewal columns. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/subscription-reset/](https://grokbotpages.com/t/subscription-reset/).
+  <details><summary>Prompt (from the post, word for word)</summary>
+
+  ```text
+  Open my X Subscriptions tab, scroll all the way to the bottom so nobody gets missed, and put every account I subscribe to into a searchable, sortable Page with their name, handle, and profile link.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Subscription Reset" Page: every Monday at 09:00, reopen my X Subscriptions tab, scroll to the bottom and update the same Page. Add the monthly price and the next renewal date to every row, show the monthly total at the top, and mark what is new, gone or renewing in the next 7 days. Message me one line only when a subscription renews in the next 3 days. Never cancel or subscribe to anything. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
   <details><summary>Prompt</summary>
@@ -1631,6 +1648,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Subscription Reset](https://pending.invalid/subscription-reset/) - Your Grok Bot lists every X subscription you pay for in one searchable, sortable Page with the monthly total and what renews next, so you can reset your budget in minutes instead of scrolling a tab nobody can sort. Every X subscription in one searchable, sortable Page, with the monthly total at the top, each row's price, renewal date and profile link, and a reminder to copy for each subscription renewing soon (example data). Inspired by [Lacey Presley's post on X](https://x.com/LaceyPresley/status/2125034241130139691) ([@LaceyPresley](https://x.com/LaceyPresley)). Lacey was subscribed to 58 people on X and had spent over $500 on subscriptions since August, and X's Subscriptions tab cannot be searched or sorted, so her Grok Bot built her a list. The prompt is Lacey's own, shared word for word in the post. The optional routine prompt adds the price and renewal columns. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/subscription-reset/](https://grokbotpages.com/t/subscription-reset/).
+  <details><summary>Prompt (from the post, word for word)</summary>
+
+  ```text
+  Open my X Subscriptions tab, scroll all the way to the bottom so nobody gets missed, and put every account I subscribe to into a searchable, sortable Page with their name, handle, and profile link.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Subscription Reset" Page: every Monday at 09:00, reopen my X Subscriptions tab, scroll to the bottom and update the same Page. Add the monthly price and the next renewal date to every row, show the monthly total at the top, and mark what is new, gone or renewing in the next 7 days. Message me one line only when a subscription renews in the next 3 days. Never cancel or subscribe to anything. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
