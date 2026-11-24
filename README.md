@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Plan Price Check](https://pending.invalid/plan-price-check/) - Your Grok Bot compares the Grok plans against your own heaviest week, so you pay for the tier you actually fill instead of guessing from the price on the pricing page. The Grok plans side by side with the price for each Premium's worth of usage, a picker that shows which plan fits a heaviest week and how much of it goes unused, and a list of clients with the plan their heaviest user needs and a note to copy (example data). Inspired by [LiveTechProof's post on X](https://x.com/LiveTechProof/status/2124601177224499423) ([@LiveTechProof](https://x.com/LiveTechProof)). LiveTechProof worked out that Ultra at $200 a month includes 12x the usage of the $30 Premium plan, about $16.67 for each Premium's worth against $30, while Super at $100 for 3.5x is about $28.57, and advised measuring one week of usage before picking a tier. No prompt was shared, so the prompt is written from the post. The plan figures come from the post and are example data, not checked. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/plan-price-check/](https://grokbotpages.com/t/plan-price-check/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Plan Price Check" and keep updating this same Page instead of making a new one. Read the official xAI pricing page and compare the Grok plans: the monthly price, how many times the Premium plan's usage each plan includes, and the price for each Premium's worth of usage. Read my usage export for the last 4 weeks and show my heaviest week, which plan fits it, how much of that plan I would leave unused, and what I would pay per Premium's worth I actually use. For a team, list each person's measured weekly usage and let the heaviest user decide the plan. Mark any figure you could not read as "not measured". This Page is read-only: never change a plan, buy credits or contact anyone, and never show the raw export, since every row has my email.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Plan Price Check" Page: every Monday at 09:00, reread the xAI pricing page and my usage export for the last 4 weeks, update the same Page and mark what changed, such as a new price or a heavier week. Message me one line only when the pricing page changed or my heaviest week no longer fits my plan. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
   <details><summary>Prompt</summary>
@@ -1488,6 +1505,23 @@ Decisions your bots are waiting on you for.
 ## Bot Management
 
 Org charts, roles and hand-offs between your bots.
+
+- [Plan Price Check](https://pending.invalid/plan-price-check/) - Your Grok Bot compares the Grok plans against your own heaviest week, so you pay for the tier you actually fill instead of guessing from the price on the pricing page. The Grok plans side by side with the price for each Premium's worth of usage, a picker that shows which plan fits a heaviest week and how much of it goes unused, and a list of clients with the plan their heaviest user needs and a note to copy (example data). Inspired by [LiveTechProof's post on X](https://x.com/LiveTechProof/status/2124601177224499423) ([@LiveTechProof](https://x.com/LiveTechProof)). LiveTechProof worked out that Ultra at $200 a month includes 12x the usage of the $30 Premium plan, about $16.67 for each Premium's worth against $30, while Super at $100 for 3.5x is about $28.57, and advised measuring one week of usage before picking a tier. No prompt was shared, so the prompt is written from the post. The plan figures come from the post and are example data, not checked. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/plan-price-check/](https://grokbotpages.com/t/plan-price-check/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Plan Price Check" and keep updating this same Page instead of making a new one. Read the official xAI pricing page and compare the Grok plans: the monthly price, how many times the Premium plan's usage each plan includes, and the price for each Premium's worth of usage. Read my usage export for the last 4 weeks and show my heaviest week, which plan fits it, how much of that plan I would leave unused, and what I would pay per Premium's worth I actually use. For a team, list each person's measured weekly usage and let the heaviest user decide the plan. Mark any figure you could not read as "not measured". This Page is read-only: never change a plan, buy credits or contact anyone, and never show the raw export, since every row has my email.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Plan Price Check" Page: every Monday at 09:00, reread the xAI pricing page and my usage export for the last 4 weeks, update the same Page and mark what changed, such as a new price or a heavier week. Message me one line only when the pricing page changed or my heaviest week no longer fits my plan. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Bot Team Usage](https://bot-team-usage-example-43kl.pages.grok.bot/) - Where a 7-bot team's usage goes: share by bot, by week and routines against chat, with period and activity switches and Copy prompt tips to cut waste (example data). Inspired by [Darryl Kay's post on X](https://x.com/SrCaptainThrawn/status/2117049279374065823) ([@SrCaptainThrawn](https://x.com/SrCaptainThrawn)). He shared a screenshot, not a prompt, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/bot-team-usage/](https://grokbotpages.com/t/bot-team-usage/).
