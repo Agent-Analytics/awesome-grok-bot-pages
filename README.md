@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Whale 13F Tracker](https://pending.invalid/whale-13f-tracker/) - Your Grok Bot reads the big funds' 13F filings and shows where institutional money moved last quarter, so you spot the stocks several whales bought together without reading a single filing. Four example funds' 13F holdings over 8 quarters: a stacked holdings chart per fund, a follow-one-stock chart of shares held, the biggest adds and trims in the latest quarter measured in shares, a grid of where the funds agree, a filing calendar with the next 13F deadline counting down, and a To check list with a note to copy (example data). Inspired by [Paul K's post on X](https://x.com/Turgurlas/status/2124292909805736308) ([@Turgurlas](https://x.com/Turgurlas)). Paul made a Grok Bot Page charting the big funds' 13F history and asked whether seeing when and where smart money goes could help you follow it. His Page no longer loads, so this example is rebuilt from the post. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/whale-13f-tracker/](https://grokbotpages.com/t/whale-13f-tracker/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Whale Tracker: 13F History" and keep updating this same Page instead of making a new one. Read the 13F-HR filings on SEC EDGAR for [these funds] for the last 8 quarters. Show: each fund's holdings by value over the 8 quarters as a stacked chart; a "follow one stock" chart of the shares each fund held, quarter by quarter; the biggest adds and trims in the latest quarter, measured in shares so price moves do not count as buying; a grid of where the funds agree, marking every stock that 3 or more of them added or cut; and a filing calendar with the next 13F deadline and the days left. Say plainly that 13F data is up to 45 days old and shows only long US positions. Put each stock worth a closer look in a To check list with a note I can copy. This Page is read-only: never place a trade or give buy or sell advice, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Whale Tracker: 13F History" Page: every Monday at 09:00, check SEC EDGAR for new 13F-HR filings from my funds, add any new quarter, recompute the adds, trims and agreement grid, and update the same Page, marking what is new since last week. Message me one line only when a fund files a new 13F or 3 or more funds added the same stock. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
   <details><summary>Prompt</summary>
@@ -1631,6 +1648,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Whale 13F Tracker](https://pending.invalid/whale-13f-tracker/) - Your Grok Bot reads the big funds' 13F filings and shows where institutional money moved last quarter, so you spot the stocks several whales bought together without reading a single filing. Four example funds' 13F holdings over 8 quarters: a stacked holdings chart per fund, a follow-one-stock chart of shares held, the biggest adds and trims in the latest quarter measured in shares, a grid of where the funds agree, a filing calendar with the next 13F deadline counting down, and a To check list with a note to copy (example data). Inspired by [Paul K's post on X](https://x.com/Turgurlas/status/2124292909805736308) ([@Turgurlas](https://x.com/Turgurlas)). Paul made a Grok Bot Page charting the big funds' 13F history and asked whether seeing when and where smart money goes could help you follow it. His Page no longer loads, so this example is rebuilt from the post. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/whale-13f-tracker/](https://grokbotpages.com/t/whale-13f-tracker/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Whale Tracker: 13F History" and keep updating this same Page instead of making a new one. Read the 13F-HR filings on SEC EDGAR for [these funds] for the last 8 quarters. Show: each fund's holdings by value over the 8 quarters as a stacked chart; a "follow one stock" chart of the shares each fund held, quarter by quarter; the biggest adds and trims in the latest quarter, measured in shares so price moves do not count as buying; a grid of where the funds agree, marking every stock that 3 or more of them added or cut; and a filing calendar with the next 13F deadline and the days left. Say plainly that 13F data is up to 45 days old and shows only long US positions. Put each stock worth a closer look in a To check list with a note I can copy. This Page is read-only: never place a trade or give buy or sell advice, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Whale Tracker: 13F History" Page: every Monday at 09:00, check SEC EDGAR for new 13F-HR filings from my funds, add any new quarter, recompute the adds, trims and agreement grid, and update the same Page, marking what is new since last week. Message me one line only when a fund files a new 13F or 3 or more funds added the same stock. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
