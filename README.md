@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [CDS Market Tracker](https://pending.invalid/cds-market-tracker/) - Your Grok Bot tracks credit default swap spreads for the banks and companies you depend on, so you see credit stress building before it reaches your deposits, bonds or stocks. Credit default swap spreads for example banks and companies as a credit-stress dashboard: a stress gauge with the basket now and 30 days ago, a board with each name's 5-year spread, 30-day change and sparkline, filters for banks, companies and names you hold, the biggest wideners and tighteners, and threshold alerts with a note to copy (example data). Inspired by [XnO's post on X](https://x.com/fundandtechy/status/2125593869291282562) ([@fundandtechy](https://x.com/fundandtechy)). XnO shared a CDS tracker Page his Grok Bot built. His Page no longer loads, so this example is rebuilt from the post, focused on banks and companies. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/cds-market-tracker/](https://grokbotpages.com/t/cds-market-tracker/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "CDS Market Tracker" and keep updating this same Page instead of making a new one. Track the 5-year credit default swap spreads, in basis points, for [the banks and companies I hold or depend on] from [my data source]. Show: a stress gauge with the basket's average spread now and 30 days ago, a board with every name's spread, its 30-day change and a 30-day sparkline, filters for banks, companies and the names I hold, the biggest wideners and tighteners, and an alerts list for every name above [150] bps (watch) or [250] bps (stress) or that moved [25] bps or more in 30 days, each with a note I can copy. Add one line that explains what a CDS spread means. Mark any spread you could not read as "no quote". This Page is read-only: never trade, move money or contact a bank, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "CDS Market Tracker" Page: every weekday at 18:00, pull the latest 5-year CDS spreads for my names, update the same Page, recompute the gauge, the 30-day changes and the alerts, and mark what is new since yesterday. Message me one line only when a name I hold crosses a threshold or moves 25 bps or more in a day. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
   <details><summary>Prompt</summary>
@@ -1631,6 +1648,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [CDS Market Tracker](https://pending.invalid/cds-market-tracker/) - Your Grok Bot tracks credit default swap spreads for the banks and companies you depend on, so you see credit stress building before it reaches your deposits, bonds or stocks. Credit default swap spreads for example banks and companies as a credit-stress dashboard: a stress gauge with the basket now and 30 days ago, a board with each name's 5-year spread, 30-day change and sparkline, filters for banks, companies and names you hold, the biggest wideners and tighteners, and threshold alerts with a note to copy (example data). Inspired by [XnO's post on X](https://x.com/fundandtechy/status/2125593869291282562) ([@fundandtechy](https://x.com/fundandtechy)). XnO shared a CDS tracker Page his Grok Bot built. His Page no longer loads, so this example is rebuilt from the post, focused on banks and companies. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/cds-market-tracker/](https://grokbotpages.com/t/cds-market-tracker/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "CDS Market Tracker" and keep updating this same Page instead of making a new one. Track the 5-year credit default swap spreads, in basis points, for [the banks and companies I hold or depend on] from [my data source]. Show: a stress gauge with the basket's average spread now and 30 days ago, a board with every name's spread, its 30-day change and a 30-day sparkline, filters for banks, companies and the names I hold, the biggest wideners and tighteners, and an alerts list for every name above [150] bps (watch) or [250] bps (stress) or that moved [25] bps or more in 30 days, each with a note I can copy. Add one line that explains what a CDS spread means. Mark any spread you could not read as "no quote". This Page is read-only: never trade, move money or contact a bank, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "CDS Market Tracker" Page: every weekday at 18:00, pull the latest 5-year CDS spreads for my names, update the same Page, recompute the gauge, the 30-day changes and the alerts, and mark what is new since yesterday. Message me one line only when a name I hold crosses a threshold or moves 25 bps or more in a day. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
