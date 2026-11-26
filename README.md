@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Browser Start Page](https://pending.invalid/browser-start-page/) - Your Grok Bot turns your browser's new tab into one start page, so the weather, your week and your daily sites are one glance instead of five tabs. A new-tab home page: a links bar with switchable sets of everyday sites, a live clock and date, a Today at a glance card with the weather now, the next event and a reminder to copy, a 5-day forecast with a temperature and rain chart, and the next 7 days of calendar events as a week timeline with a now line (example data). Inspired by [Agape Social's post on X](https://x.com/bill_sherley/status/2124704900252643689) ([@bill_sherley](https://x.com/bill_sherley)). He set out to have his Grok Bot build a dashboard and ended up with a new home page for his browser: a links bar, a clock and date, a 5-day forecast and the next 7 days of his calendar. This example is rebuilt from the post with invented events and weather. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/browser-start-page/](https://grokbotpages.com/t/browser-start-page/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Browser Start Page" that I can set as my browser home page, and keep updating this same Page instead of making a new one. Top: a links bar with the sites I use every day [X, YouTube, Reddit, LinkedIn, Facebook, Instagram, TikTok, Amazon KDP, my own sites], each opening in a new tab, with a switch between Every day, Work and Watch and read sets. Second row: a big clock and today's date that update every minute, and a Today at a glance card with the weather now, my next event and how long until it, and anything waiting on me with a reminder I can copy. Third row: the 5-day forecast for [my city] as day cards with highs, lows and chance of rain, a small chart of the week, and a switch between F and C. Last row: the events in my [Google] calendar for the next 7 days as a week timeline with a line for now, and a filter by calendar. Keep it calm and quick to scan. This Page is read-only: never accept, decline or change an event, and leave a value out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Browser Start Page" Page: every day at 06:00 and again at 13:00, pull the 5-day forecast for [my city] and my calendar events for the next 7 days, and update the same Page. Message me one line only when a new event lands in the next 24 hours or tomorrow's chance of rain passes 60%. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
   <details><summary>Prompt</summary>
@@ -1082,6 +1099,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Browser Start Page](https://pending.invalid/browser-start-page/) - Your Grok Bot turns your browser's new tab into one start page, so the weather, your week and your daily sites are one glance instead of five tabs. A new-tab home page: a links bar with switchable sets of everyday sites, a live clock and date, a Today at a glance card with the weather now, the next event and a reminder to copy, a 5-day forecast with a temperature and rain chart, and the next 7 days of calendar events as a week timeline with a now line (example data). Inspired by [Agape Social's post on X](https://x.com/bill_sherley/status/2124704900252643689) ([@bill_sherley](https://x.com/bill_sherley)). He set out to have his Grok Bot build a dashboard and ended up with a new home page for his browser: a links bar, a clock and date, a 5-day forecast and the next 7 days of his calendar. This example is rebuilt from the post with invented events and weather. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/browser-start-page/](https://grokbotpages.com/t/browser-start-page/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Browser Start Page" that I can set as my browser home page, and keep updating this same Page instead of making a new one. Top: a links bar with the sites I use every day [X, YouTube, Reddit, LinkedIn, Facebook, Instagram, TikTok, Amazon KDP, my own sites], each opening in a new tab, with a switch between Every day, Work and Watch and read sets. Second row: a big clock and today's date that update every minute, and a Today at a glance card with the weather now, my next event and how long until it, and anything waiting on me with a reminder I can copy. Third row: the 5-day forecast for [my city] as day cards with highs, lows and chance of rain, a small chart of the week, and a switch between F and C. Last row: the events in my [Google] calendar for the next 7 days as a week timeline with a line for now, and a filter by calendar. Keep it calm and quick to scan. This Page is read-only: never accept, decline or change an event, and leave a value out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Browser Start Page" Page: every day at 06:00 and again at 13:00, pull the 5-day forecast for [my city] and my calendar events for the next 7 days, and update the same Page. Message me one line only when a new event lands in the next 24 hours or tomorrow's chance of rain passes 60%. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Home Dashboard](https://home-dashboard-example-2ujo.pages.grok.bot/) - Your Grok Bot puts your spending jumps, the stock your side business is about to run out of and the vacation days you are about to lose on one Page, so you catch each one before it costs you. One headline number per tab, a Money tab with this month against last by category and the jumps called out, a Food tab with 7 days of calories against target, a Stock tab with low and out items, the orders that need them and a priced reorder list, a Vacation tab with days left, days that expire and a calendar of booked days, and a Needs you list with an answer to copy for each item (example data). Inspired by [AnotherHumanSoul's post on X](https://x.com/AnotherHumanSol/status/2124142143698505833) ([@AnotherHumanSol](https://x.com/AnotherHumanSol)). AnotherHumanSoul asked Grok Bot for a home dashboard and got one Page with a tab each for monthly spending, the food log, the filament on hand for a 3D printing side business and the vacation days left. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/home-dashboard/](https://grokbotpages.com/t/home-dashboard/).
