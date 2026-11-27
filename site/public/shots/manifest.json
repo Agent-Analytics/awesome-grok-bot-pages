@@ -878,5 +878,21 @@
       390,
       7873
     ]
+  },
+  "browser-start-page": {
+    "url": "https://browser-start-page-example-t6fu.pages.grok.bot/",
+    "captured": "2026-11-27T06:37:30.501Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      3900
+    ],
+    "mobile": [
+      390,
+      7087
+    ]
   }
 }
