@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Dealership Daily](https://dealership-daily-example-sp7b.pages.grok.bot/) - Your Grok Bot reads what your inventory, lender, CRM and rental bots report and puts the day on one Page, so you move the aging units and chase the unfunded deals before they cost you. A commander bot's morning dashboard for a small used-car dealership with a few rentals: units on the lot, aged units, deals funded and pending at lenders, follow-ups due, an inventory aging chart with the aged units and their floorplan cost, a lender pipeline with what each pending deal still needs, CRM follow-ups with a text to copy, rental occupancy and contractor jobs, and a Decide today list with notes to copy (example data). Inspired by [CyberNavigator's post on X](https://x.com/SpcxFund/status/2124575124368318774) ([@SpcxFund](https://x.com/SpcxFund)). He runs his dealership, rentals and personal ops with a team of 8 bots that he says save him about 4 hours a day; a commander bot builds his daily dashboard from what the others report. This example rebuilds that dashboard from the post with an invented dealership, leaving out the trade-ideas feed. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/dealership-daily/](https://grokbotpages.com/t/dealership-daily/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Dealership Daily" and keep updating this same Page instead of making a new one. You are my commander bot: read what my other bots report [inventory, lenders, CRM, email labels, internal data, rental manager] and build one daily dashboard. Top: units on the lot, units aged 60+ days, deals funded vs pending at lenders with dollar totals, and follow-ups due today. Then: an inventory aging chart by age bucket with a filter for cars, trucks and SUVs, and the aged units with days on lot, price and floorplan interest paid so far; a lender pipeline from submitted to funded, with every pending deal, days waiting and what the lender still needs; CRM follow-ups due today with a text I can copy for each, plus overdue follow-ups by salesperson; my rental properties with occupancy, rent collected and open contractor jobs; and a Decide today list of 3 to 5 calls only I can make, each with a note I can copy. Round money to the nearest $100. This Page is read-only: never text a customer, contact a lender, change a price or book a contractor, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Dealership Daily" Page: every day at 07:00, collect the latest reports from my inventory, lender, CRM, email and rental bots, rebuild the same Page and mark what changed since yesterday. Message me one line only when a unit crosses 90 days on the lot, a deal has waited 5 or more days at a lender, or a rental job goes over its quote. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Browser Start Page](https://browser-start-page-example-t6fu.pages.grok.bot/) - Your Grok Bot turns your browser's new tab into one start page, so the weather, your week and your daily sites are one glance instead of five tabs. A new-tab home page: a links bar with switchable sets of everyday sites, a live clock and date, a Today at a glance card with the weather now, the next event and a reminder to copy, a 5-day forecast with a temperature and rain chart, and the next 7 days of calendar events as a week timeline with a now line (example data). Inspired by [Agape Social's post on X](https://x.com/bill_sherley/status/2124704900252643689) ([@bill_sherley](https://x.com/bill_sherley)). He set out to have his Grok Bot build a dashboard and ended up with a new home page for his browser: a links bar, a clock and date, a 5-day forecast and the next 7 days of his calendar. This example is rebuilt from the post with invented events and weather. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/browser-start-page/](https://grokbotpages.com/t/browser-start-page/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1737,6 +1754,23 @@ Spending, budgets, crypto and legal.
 ## Sales
 
 Pipelines and CRM views.
+
+- [Dealership Daily](https://dealership-daily-example-sp7b.pages.grok.bot/) - Your Grok Bot reads what your inventory, lender, CRM and rental bots report and puts the day on one Page, so you move the aging units and chase the unfunded deals before they cost you. A commander bot's morning dashboard for a small used-car dealership with a few rentals: units on the lot, aged units, deals funded and pending at lenders, follow-ups due, an inventory aging chart with the aged units and their floorplan cost, a lender pipeline with what each pending deal still needs, CRM follow-ups with a text to copy, rental occupancy and contractor jobs, and a Decide today list with notes to copy (example data). Inspired by [CyberNavigator's post on X](https://x.com/SpcxFund/status/2124575124368318774) ([@SpcxFund](https://x.com/SpcxFund)). He runs his dealership, rentals and personal ops with a team of 8 bots that he says save him about 4 hours a day; a commander bot builds his daily dashboard from what the others report. This example rebuilds that dashboard from the post with an invented dealership, leaving out the trade-ideas feed. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/dealership-daily/](https://grokbotpages.com/t/dealership-daily/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Dealership Daily" and keep updating this same Page instead of making a new one. You are my commander bot: read what my other bots report [inventory, lenders, CRM, email labels, internal data, rental manager] and build one daily dashboard. Top: units on the lot, units aged 60+ days, deals funded vs pending at lenders with dollar totals, and follow-ups due today. Then: an inventory aging chart by age bucket with a filter for cars, trucks and SUVs, and the aged units with days on lot, price and floorplan interest paid so far; a lender pipeline from submitted to funded, with every pending deal, days waiting and what the lender still needs; CRM follow-ups due today with a text I can copy for each, plus overdue follow-ups by salesperson; my rental properties with occupancy, rent collected and open contractor jobs; and a Decide today list of 3 to 5 calls only I can make, each with a note I can copy. Round money to the nearest $100. This Page is read-only: never text a customer, contact a lender, change a price or book a contractor, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Dealership Daily" Page: every day at 07:00, collect the latest reports from my inventory, lender, CRM, email and rental bots, rebuild the same Page and mark what changed since yesterday. Message me one line only when a unit crosses 90 days on the lot, a deal has waited 5 or more days at a lender, or a rental job goes over its quote. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Revenue, last week](https://revenue-last-week-example-4v3c.pages.grok.bot/) - Booked revenue against plan by segment for last week, with the deals that slipped and why (example data). Inspired by [@maestrooth's post](https://x.com/maestrooth/status/2116619589140578691). Example Page by Awesome Grok Bot Pages.
   Template page: [grokbotpages.com/t/revenue-last-week/](https://grokbotpages.com/t/revenue-last-week/).
