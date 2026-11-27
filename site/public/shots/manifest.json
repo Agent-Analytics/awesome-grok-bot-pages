@@ -878,5 +878,21 @@
       390,
       7873
     ]
+  },
+  "dealership-daily": {
+    "url": "https://dealership-daily-example-sp7b.pages.grok.bot/",
+    "captured": "2026-11-27T06:37:30.471Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      6136
+    ],
+    "mobile": [
+      390,
+      8000
+    ]
   }
 }
