@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Strategy Backtest Scoreboard](https://pending.invalid/strategy-backtest-scoreboard/) - Saves money: your Grok Bot backtests every trading rule the same way and ranks them on return, win rate and worst drop, so you see which rule would have lost money, and how deep each one fell, before any real money goes in. Six trading rules backtested on 25 years of daily data, ranked by return, win rate, worst drop or return per point of drawdown, with an equity curve per rule and its worst drawdown shaded, a win rate against return chart, each rule's paper-trading status and a Needs you list with notes to copy; a backtest with example numbers, not advice (example data). Inspired by [Evan Mori's post on X](https://x.com/evanmori/status/2127070135240347777) ([@evanmori](https://x.com/evanmori)). He backtested 6 classic trading rules as Grok Bot strategy bots on 25 years of daily data: 5 made money, buying every dip lost 27.9%, and the rule that wins most often was not the safest. Each bot ships with a dashboard to check every number, and his note is to paper trade first. This example mirrors his six results and invents the rest; it is a backtest with example numbers, not advice. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/strategy-backtest-scoreboard/](https://grokbotpages.com/t/strategy-backtest-scoreboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Strategy Backtest Scoreboard" and keep updating this same Page instead of making a new one. Backtest each trading rule in my strategy library [RSI Reversion, Trend Pullback, Breakout, SMA Crossover, Stop-Loss, RSI Dip] on [25 years] of daily data for [the market I trade], with the same costs and position size for every rule. Top: how many rules made money, the best and the worst rule, and a plain note that this is a backtest, not advice, and that every rule gets paper traded before real money. Then: a scoreboard I can rank by total return, win rate, worst drop or return per point of drawdown (ranking only changes what is shown); an equity curve for one rule at a time with its worst drawdown shaded; a chart of win rate against return; and each rule's paper-trading status against its backtest, with a Needs you list and a note I can copy for each item. This Page is read-only: never place, change or cancel an order, and show a number as missing rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Strategy Backtest Scoreboard" Page: every weekday after the market close, add each rule's paper trades, compare them with the backtest and update the same Page. Message me one line only when a rule finishes its 30 paper days, a paper rule falls further than its backtest worst drop, or a kill switch trips. Otherwise change only the Page. Never place a real order.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1733,6 +1750,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Strategy Backtest Scoreboard](https://pending.invalid/strategy-backtest-scoreboard/) - Saves money: your Grok Bot backtests every trading rule the same way and ranks them on return, win rate and worst drop, so you see which rule would have lost money, and how deep each one fell, before any real money goes in. Six trading rules backtested on 25 years of daily data, ranked by return, win rate, worst drop or return per point of drawdown, with an equity curve per rule and its worst drawdown shaded, a win rate against return chart, each rule's paper-trading status and a Needs you list with notes to copy; a backtest with example numbers, not advice (example data). Inspired by [Evan Mori's post on X](https://x.com/evanmori/status/2127070135240347777) ([@evanmori](https://x.com/evanmori)). He backtested 6 classic trading rules as Grok Bot strategy bots on 25 years of daily data: 5 made money, buying every dip lost 27.9%, and the rule that wins most often was not the safest. Each bot ships with a dashboard to check every number, and his note is to paper trade first. This example mirrors his six results and invents the rest; it is a backtest with example numbers, not advice. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/strategy-backtest-scoreboard/](https://grokbotpages.com/t/strategy-backtest-scoreboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Strategy Backtest Scoreboard" and keep updating this same Page instead of making a new one. Backtest each trading rule in my strategy library [RSI Reversion, Trend Pullback, Breakout, SMA Crossover, Stop-Loss, RSI Dip] on [25 years] of daily data for [the market I trade], with the same costs and position size for every rule. Top: how many rules made money, the best and the worst rule, and a plain note that this is a backtest, not advice, and that every rule gets paper traded before real money. Then: a scoreboard I can rank by total return, win rate, worst drop or return per point of drawdown (ranking only changes what is shown); an equity curve for one rule at a time with its worst drawdown shaded; a chart of win rate against return; and each rule's paper-trading status against its backtest, with a Needs you list and a note I can copy for each item. This Page is read-only: never place, change or cancel an order, and show a number as missing rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Strategy Backtest Scoreboard" Page: every weekday after the market close, add each rule's paper trades, compare them with the backtest and update the same Page. Message me one line only when a rule finishes its 30 paper days, a paper rule falls further than its backtest worst drop, or a kill switch trips. Otherwise change only the Page. Never place a real order.
+  ```
+
+  </details>
 
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
