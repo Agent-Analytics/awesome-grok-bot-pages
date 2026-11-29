@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Attic Inventory" and keep updating this same Page instead of making a new one. Every time I send you photos of a storage box as I pack it, add the box: box number, tote type and color, where it sits [attic shelf], holiday or season, date packed, and a numbered list of every item in it, with links to the photos [Drive folder] and the box doc. Top: total boxes, total items and the last box packed. Then: a find box that filters every item across all boxes as I type, with filter chips by holiday and season (they only change what is shown); a card for each box; a chart of boxes and items by holiday; a timeline of the boxes packed most recently; and a Before you buy hint so I can check if I already own something before buying it again. If a box has no photo or list yet, show it under Needs you with a note I can copy. Leave an item out rather than guess what is in a photo.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Attic Inventory" Page: every Sunday at 10:00, add any box photos and labels I sent you this week, update the same Page and list what changed. Message me one line only when a box has photos but no item list, or two boxes share a number. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Client Tracking Dashboard](https://client-tracking-dashboard-example-hsmd.pages.grok.bot/) - Makes money and saves time: your Grok Bot reads Instantly and Clay and puts every client's pipeline on one Page, so you catch the client whose replies are falling before they do, instead of logging into each workspace. An agency's one-glance view of every client's cold email: range tabs, tiles for clients, campaigns, leads contacted, human replies, reply rate, opportunities, interested and bounce, a per-client table that flags high bounce and falling replies, a weekly reply-rate chart, Clay campaign builds by status and a Needs you list with notes to copy (example data). Inspired by [Josh Whitfield's post on X](https://x.com/joshwhitfieldai/status/2126385519697506535) ([@joshwhitfieldai](https://x.com/joshwhitfieldai)). He asked his Grok Bot for a dashboard that tracks his agency's Clay builds through the CLI and every client's Instantly campaign results. This example rebuilds that view with invented clients and numbers. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/client-tracking-dashboard/](https://grokbotpages.com/t/client-tracking-dashboard/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1133,6 +1150,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Attic Inventory" and keep updating this same Page instead of making a new one. Every time I send you photos of a storage box as I pack it, add the box: box number, tote type and color, where it sits [attic shelf], holiday or season, date packed, and a numbered list of every item in it, with links to the photos [Drive folder] and the box doc. Top: total boxes, total items and the last box packed. Then: a find box that filters every item across all boxes as I type, with filter chips by holiday and season (they only change what is shown); a card for each box; a chart of boxes and items by holiday; a timeline of the boxes packed most recently; and a Before you buy hint so I can check if I already own something before buying it again. If a box has no photo or list yet, show it under Needs you with a note I can copy. Leave an item out rather than guess what is in a photo.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Attic Inventory" Page: every Sunday at 10:00, add any box photos and labels I sent you this week, update the same Page and list what changed. Message me one line only when a box has photos but no item list, or two boxes share a number. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Browser Start Page](https://browser-start-page-example-t6fu.pages.grok.bot/) - Your Grok Bot turns your browser's new tab into one start page, so the weather, your week and your daily sites are one glance instead of five tabs. A new-tab home page: a links bar with switchable sets of everyday sites, a live clock and date, a Today at a glance card with the weather now, the next event and a reminder to copy, a 5-day forecast with a temperature and rain chart, and the next 7 days of calendar events as a week timeline with a now line (example data). Inspired by [Agape Social's post on X](https://x.com/bill_sherley/status/2124704900252643689) ([@bill_sherley](https://x.com/bill_sherley)). He set out to have his Grok Bot build a dashboard and ended up with a new home page for his browser: a links bar, a clock and date, a 5-day forecast and the next 7 days of his calendar. This example is rebuilt from the post with invented events and weather. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/browser-start-page/](https://grokbotpages.com/t/browser-start-page/).
