@@ -910,5 +910,21 @@
       390,
       7087
     ]
+  },
+  "attic-inventory": {
+    "url": "https://attic-inventory-example-lesq.pages.grok.bot/",
+    "captured": "2026-11-29T06:03:21.422Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      5741
+    ],
+    "mobile": [
+      390,
+      8000
+    ]
   }
 }
