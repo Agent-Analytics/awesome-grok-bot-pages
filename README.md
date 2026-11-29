@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Lab Results Tracker](https://pending.invalid/lab-results-tracker/) - Saves time: your Grok Bot reads your lab PDFs and turns them into one view of what is out of range and what to retest when, with a prompt to copy so it finds a lab and books the retest. Every lab marker on one home view that answers two questions: a ring of markers in range, near a limit, out of range or with no range, and a retest calendar by month with what is due now first; plus marker group strips with a status filter, a table per group with value, range, previous result and date, and a copyable prompt to book each retest; no health advice (example data). Inspired by [Pasha's post on X](https://x.com/pasha_barbashin/status/2127105686148387110) ([@pasha_barbashin](https://x.com/pasha_barbashin)). Building Soka, a lab results app, his team cut the home dashboard down to two questions: how does my overall health look (a ring) and what do I need to do, and when (a retest calendar with a button that copies a prompt so Grok Bot can find a lab and book the retest). They skip AI health advice on purpose. This example rebuilds that home view with invented markers. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/lab-results-tracker/](https://grokbotpages.com/t/lab-results-tracker/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Lab Results Tracker" and keep updating this same Page instead of making a new one. Read every lab report I send you [PDFs] and pull out each marker with its value, unit, the lab's reference range and the test date. The home view answers two questions only. 1: how do my results look overall: a ring of every marker, in range, near a limit, out of range or no reference range, with the counts. 2: what do I retest and when: a retest calendar grouped by month using my rules [out of range: within a month; near a limit: in 3 months; everything else: yearly] or the dates my doctor gave, with what is due now first. Then: marker groups as small strips I can filter by status, and a table for one group at a time with value, range, status, the previous result and the test date. Add a button that copies a prompt for my bot to find a lab near me and book the retest. No health advice and no diagnosis: show the lab's own range and status only, and leave a marker out rather than guess a value.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Lab Results Tracker" Page: whenever I send a new lab report, add the results, update the retest calendar and the same Page, and list what changed. On the 1st of each month, message me one line with the retests due that month, only if there are any. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1150,6 +1167,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Lab Results Tracker](https://pending.invalid/lab-results-tracker/) - Saves time: your Grok Bot reads your lab PDFs and turns them into one view of what is out of range and what to retest when, with a prompt to copy so it finds a lab and books the retest. Every lab marker on one home view that answers two questions: a ring of markers in range, near a limit, out of range or with no range, and a retest calendar by month with what is due now first; plus marker group strips with a status filter, a table per group with value, range, previous result and date, and a copyable prompt to book each retest; no health advice (example data). Inspired by [Pasha's post on X](https://x.com/pasha_barbashin/status/2127105686148387110) ([@pasha_barbashin](https://x.com/pasha_barbashin)). Building Soka, a lab results app, his team cut the home dashboard down to two questions: how does my overall health look (a ring) and what do I need to do, and when (a retest calendar with a button that copies a prompt so Grok Bot can find a lab and book the retest). They skip AI health advice on purpose. This example rebuilds that home view with invented markers. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/lab-results-tracker/](https://grokbotpages.com/t/lab-results-tracker/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Lab Results Tracker" and keep updating this same Page instead of making a new one. Read every lab report I send you [PDFs] and pull out each marker with its value, unit, the lab's reference range and the test date. The home view answers two questions only. 1: how do my results look overall: a ring of every marker, in range, near a limit, out of range or no reference range, with the counts. 2: what do I retest and when: a retest calendar grouped by month using my rules [out of range: within a month; near a limit: in 3 months; everything else: yearly] or the dates my doctor gave, with what is due now first. Then: marker groups as small strips I can filter by status, and a table for one group at a time with value, range, status, the previous result and the test date. Add a button that copies a prompt for my bot to find a lab near me and book the retest. No health advice and no diagnosis: show the lab's own range and status only, and leave a marker out rather than guess a value.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Lab Results Tracker" Page: whenever I send a new lab report, add the results, update the retest calendar and the same Page, and list what changed. On the 1st of each month, message me one line with the retests due that month, only if there are any. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
