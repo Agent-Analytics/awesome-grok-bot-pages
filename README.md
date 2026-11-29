@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Follower Tracker](https://pending.invalid/follower-tracker/) - Saves time: a daily script counts your followers on 4 platforms and your Grok Bot only looks on Friday or when a move is unusual, so 120 number checks a month cost you nothing and you read one summary. Followers on LinkedIn, Instagram, X and TikTok in one view: a card per platform with count, week change and trend, a chart by platform over 7 or 30 days, the last 7 daily readings with missing ones marked, a Needs a look list of unusual moves with notes to copy, script checks against model runs, and the Friday summary to copy (example data). Inspired by [Pasdawan's post on X](https://x.com/sboudis/status/2126989840826953874) ([@sboudis](https://x.com/sboudis)). He tracks followers on LinkedIn, Instagram, X and TikTok: 120 checks a month, each one just reading a number. His article moves the daily counts to a script that feeds a private dashboard, with one Friday summary and Grok Bot called only when a change needs a real look. This example rebuilds the dashboard with invented counts. No full prompt was shared, so the prompt is written from the post and its article; the two quoted sentences are his, word for word. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/follower-tracker/](https://grokbotpages.com/t/follower-tracker/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post and article)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Follower Tracker" and keep updating this same Page instead of making a new one. First help me build a small script that runs every day without you for [LinkedIn, Instagram, X and TikTok]: "Save today's verified count for each platform, or record that the reading is missing." Every reading gets a status (ok, retried, missing) and the script feeds this Page. Top: each platform's count, its change this week and a 30-day trend. Then: a chart I can switch by platform and between 7 and 30 days (it only changes what is shown); a table of the last 7 daily readings with missing ones marked; a Needs a look list of unusual moves with a note I can copy for each; and this month's script checks against model runs. Only call yourself for the Friday review: "Tell me which observed change deserves a closer look before I plan next week." Cite the readings you used, and leave a count out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Follower Tracker" Page: every Friday at 09:00, read the week's readings the script saved, answer "Tell me which observed change deserves a closer look before I plan next week." citing the readings, update the same Page and send me that one summary. Do not run on other days; the script collects the daily counts.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1863,6 +1880,23 @@ Pipelines and CRM views.
 ## Marketing
 
 Campaigns and growth reports.
+
+- [Follower Tracker](https://pending.invalid/follower-tracker/) - Saves time: a daily script counts your followers on 4 platforms and your Grok Bot only looks on Friday or when a move is unusual, so 120 number checks a month cost you nothing and you read one summary. Followers on LinkedIn, Instagram, X and TikTok in one view: a card per platform with count, week change and trend, a chart by platform over 7 or 30 days, the last 7 daily readings with missing ones marked, a Needs a look list of unusual moves with notes to copy, script checks against model runs, and the Friday summary to copy (example data). Inspired by [Pasdawan's post on X](https://x.com/sboudis/status/2126989840826953874) ([@sboudis](https://x.com/sboudis)). He tracks followers on LinkedIn, Instagram, X and TikTok: 120 checks a month, each one just reading a number. His article moves the daily counts to a script that feeds a private dashboard, with one Friday summary and Grok Bot called only when a change needs a real look. This example rebuilds the dashboard with invented counts. No full prompt was shared, so the prompt is written from the post and its article; the two quoted sentences are his, word for word. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/follower-tracker/](https://grokbotpages.com/t/follower-tracker/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post and article)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Follower Tracker" and keep updating this same Page instead of making a new one. First help me build a small script that runs every day without you for [LinkedIn, Instagram, X and TikTok]: "Save today's verified count for each platform, or record that the reading is missing." Every reading gets a status (ok, retried, missing) and the script feeds this Page. Top: each platform's count, its change this week and a 30-day trend. Then: a chart I can switch by platform and between 7 and 30 days (it only changes what is shown); a table of the last 7 daily readings with missing ones marked; a Needs a look list of unusual moves with a note I can copy for each; and this month's script checks against model runs. Only call yourself for the Friday review: "Tell me which observed change deserves a closer look before I plan next week." Cite the readings you used, and leave a count out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Follower Tracker" Page: every Friday at 09:00, read the week's readings the script saved, answer "Tell me which observed change deserves a closer look before I plan next week." citing the readings, update the same Page and send me that one summary. Do not run on other days; the script collects the daily counts.
+  ```
+
+  </details>
 
 - [Search Console Weekly](https://search-console-weekly-example-hfnj.pages.grok.bot/) - Your Grok Bot puts the searches closest to page one and the titles that waste impressions in front of you every Monday, so pages you already have win more search clicks. Clicks for the last 28 days against the 28 days before, the 10 items to fix first with a filter by list, before and after clicks for pages that lost them, searches in positions 5 to 15 on a position scale with page one marked, current titles next to suggested ones, and a fix to copy for every item (example data). Inspired by [Tanuj Sharma's post on X](https://x.com/tanuj_xyz/status/2123425235890524336) ([@tanuj_xyz](https://x.com/tanuj_xyz)). Tanuj's X article shares six free SEO bots with every prompt; Bot 1, the Search Console Analyst, compares the last 28 days with the 28 days before every Monday and returns three lists with a reason and a fix for each item. The prompt is Tanuj's Search Console Analyst prompt, quoted word for word from his article, plus a last paragraph by Awesome Grok Bot Pages that puts the three lists on a Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/search-console-weekly/](https://grokbotpages.com/t/search-console-weekly/).
