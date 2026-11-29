@@ -46,6 +46,25 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Trip Timeline](https://pending.invalid/trip-timeline/) - Saves time and money: your Grok Bot turns a messy itinerary into one timeline and flags the connections that cannot work before you are stuck at the airport, with a better option for each. A multi-city trip as one day-by-day timeline of flights, trains, hotels and transfers in local time with a switch to home time, every connection marked OK, Tight or Impossible with the reason and a better option, hotel nights booked against nights needed, and a fix request to copy for each flag (example data). Inspired by [dangi.jpeg's post on X](https://x.com/dangijpeg/status/2127076722910679048) ([@dangijpeg](https://x.com/dangijpeg)). The post describes Anthony Pompliano's Grok Bot that catches impossible flight connections (from twinedon's collection of 20 Grok Bots) and shares a prompt to paste before your next trip. This example runs it on an invented New York, London, Paris and Amsterdam trip. The first paragraph is the prompt shared in the post, word for word; the last paragraph, by Awesome Grok Bot Pages, puts the result on a Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/trip-timeline/](https://grokbotpages.com/t/trip-timeline/).
+  <details><summary>Prompt (dangi.jpeg, quoted from <a href="https://x.com/dangijpeg/status/2127076722910679048">their post on X</a>, last paragraph by Awesome Grok Bot Pages)</summary>
+
+  ```text
+  here's my itinerary. put every flight, train, hotel and transfer into one timeline, check layovers, time zones and travel times, and flag anything impossible or risky with a better option
+
+  Put it on a Grok Bot Page called "Trip Timeline" and keep updating this same Page: one timeline by day in local time with each time zone shown and a switch to my home time, every connection marked OK, Tight or Impossible with the reason and the better option, hotel nights booked against nights needed, and a request I can copy for each fix. Never book, change or cancel anything; show me the options and wait for my yes.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Trip Timeline" Page: every morning at 07:00 from a week before I leave until I am home, check my flights and trains for schedule, gate and terminal changes and delays, recheck every connection and update the same Page. Message me one line only when a connection turns Tight or Impossible or a booking changes. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1150,6 +1169,25 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Trip Timeline](https://pending.invalid/trip-timeline/) - Saves time and money: your Grok Bot turns a messy itinerary into one timeline and flags the connections that cannot work before you are stuck at the airport, with a better option for each. A multi-city trip as one day-by-day timeline of flights, trains, hotels and transfers in local time with a switch to home time, every connection marked OK, Tight or Impossible with the reason and a better option, hotel nights booked against nights needed, and a fix request to copy for each flag (example data). Inspired by [dangi.jpeg's post on X](https://x.com/dangijpeg/status/2127076722910679048) ([@dangijpeg](https://x.com/dangijpeg)). The post describes Anthony Pompliano's Grok Bot that catches impossible flight connections (from twinedon's collection of 20 Grok Bots) and shares a prompt to paste before your next trip. This example runs it on an invented New York, London, Paris and Amsterdam trip. The first paragraph is the prompt shared in the post, word for word; the last paragraph, by Awesome Grok Bot Pages, puts the result on a Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/trip-timeline/](https://grokbotpages.com/t/trip-timeline/).
+  <details><summary>Prompt (dangi.jpeg, quoted from <a href="https://x.com/dangijpeg/status/2127076722910679048">their post on X</a>, last paragraph by Awesome Grok Bot Pages)</summary>
+
+  ```text
+  here's my itinerary. put every flight, train, hotel and transfer into one timeline, check layovers, time zones and travel times, and flag anything impossible or risky with a better option
+
+  Put it on a Grok Bot Page called "Trip Timeline" and keep updating this same Page: one timeline by day in local time with each time zone shown and a switch to my home time, every connection marked OK, Tight or Impossible with the reason and the better option, hotel nights booked against nights needed, and a request I can copy for each fix. Never book, change or cancel anything; show me the options and wait for my yes.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Trip Timeline" Page: every morning at 07:00 from a week before I leave until I am home, check my flights and trains for schedule, gate and terminal changes and delays, recheck every connection and update the same Page. Message me one line only when a connection turns Tight or Impossible or a booking changes. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
