@@ -63,6 +63,23 @@ Newest listings, also shown in their section.
 
   </details>
 
+- [Client Tracking Dashboard](https://client-tracking-dashboard-example-hsmd.pages.grok.bot/) - Makes money and saves time: your Grok Bot reads Instantly and Clay and puts every client's pipeline on one Page, so you catch the client whose replies are falling before they do, instead of logging into each workspace. An agency's one-glance view of every client's cold email: range tabs, tiles for clients, campaigns, leads contacted, human replies, reply rate, opportunities, interested and bounce, a per-client table that flags high bounce and falling replies, a weekly reply-rate chart, Clay campaign builds by status and a Needs you list with notes to copy (example data). Inspired by [Josh Whitfield's post on X](https://x.com/joshwhitfieldai/status/2126385519697506535) ([@joshwhitfieldai](https://x.com/joshwhitfieldai)). He asked his Grok Bot for a dashboard that tracks his agency's Clay builds through the CLI and every client's Instantly campaign results. This example rebuilds that view with invented clients and numbers. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/client-tracking-dashboard/](https://grokbotpages.com/t/client-tracking-dashboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Client Tracking Dashboard" and keep updating this same Page instead of making a new one. Connect to my [Instantly] workspace and my [Clay] builds through the CLI, and give me one view of every client my agency runs cold email for. Top: range tabs for Today, This week, This month and All time that only change what is shown, a "data as of" line, and tiles for clients, active campaigns, unique leads contacted, human replies, reply rate, opportunities, interested and bounce rate. Then: a table with one row per client (campaigns, contacted, reply rate, interested, meetings, bounce rate) that flags any client with bounce over 3% or a reply rate down more than 25% on the previous period, with a filter for flagged clients only; a weekly reply-rate chart for the agency with one client at a time on top; my Clay campaign builds grouped as In progress, Ready to launch and Blocked, with what each blocked build is waiting on; and a Needs you list with a note I can copy for each item. This Page is read-only: never launch, pause or edit a campaign or a Clay table, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Client Tracking Dashboard" Page: every weekday at 08:00, pull the latest numbers from [Instantly] and the build status from [Clay], update the same Page and mark what changed since yesterday. Message me one line only when a client crosses 3% bounce, a client's reply rate drops more than 25% week on week, or a Clay build has been blocked for 2 days. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Dealership Daily](https://dealership-daily-example-sp7b.pages.grok.bot/) - Your Grok Bot reads what your inventory, lender, CRM and rental bots report and puts the day on one Page, so you move the aging units and chase the unfunded deals before they cost you. A commander bot's morning dashboard for a small used-car dealership with a few rentals: units on the lot, aged units, deals funded and pending at lenders, follow-ups due, an inventory aging chart with the aged units and their floorplan cost, a lender pipeline with what each pending deal still needs, CRM follow-ups with a text to copy, rental occupancy and contractor jobs, and a Decide today list with notes to copy (example data). Inspired by [CyberNavigator's post on X](https://x.com/SpcxFund/status/2124575124368318774) ([@SpcxFund](https://x.com/SpcxFund)). He runs his dealership, rentals and personal ops with a team of 8 bots that he says save him about 4 hours a day; a commander bot builds his daily dashboard from what the others report. This example rebuilds that dashboard from the post with an invented dealership, leaving out the trade-ideas feed. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/dealership-daily/](https://grokbotpages.com/t/dealership-daily/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1788,6 +1805,23 @@ Spending, budgets, crypto and legal.
 ## Sales
 
 Pipelines and CRM views.
+
+- [Client Tracking Dashboard](https://client-tracking-dashboard-example-hsmd.pages.grok.bot/) - Makes money and saves time: your Grok Bot reads Instantly and Clay and puts every client's pipeline on one Page, so you catch the client whose replies are falling before they do, instead of logging into each workspace. An agency's one-glance view of every client's cold email: range tabs, tiles for clients, campaigns, leads contacted, human replies, reply rate, opportunities, interested and bounce, a per-client table that flags high bounce and falling replies, a weekly reply-rate chart, Clay campaign builds by status and a Needs you list with notes to copy (example data). Inspired by [Josh Whitfield's post on X](https://x.com/joshwhitfieldai/status/2126385519697506535) ([@joshwhitfieldai](https://x.com/joshwhitfieldai)). He asked his Grok Bot for a dashboard that tracks his agency's Clay builds through the CLI and every client's Instantly campaign results. This example rebuilds that view with invented clients and numbers. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/client-tracking-dashboard/](https://grokbotpages.com/t/client-tracking-dashboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Client Tracking Dashboard" and keep updating this same Page instead of making a new one. Connect to my [Instantly] workspace and my [Clay] builds through the CLI, and give me one view of every client my agency runs cold email for. Top: range tabs for Today, This week, This month and All time that only change what is shown, a "data as of" line, and tiles for clients, active campaigns, unique leads contacted, human replies, reply rate, opportunities, interested and bounce rate. Then: a table with one row per client (campaigns, contacted, reply rate, interested, meetings, bounce rate) that flags any client with bounce over 3% or a reply rate down more than 25% on the previous period, with a filter for flagged clients only; a weekly reply-rate chart for the agency with one client at a time on top; my Clay campaign builds grouped as In progress, Ready to launch and Blocked, with what each blocked build is waiting on; and a Needs you list with a note I can copy for each item. This Page is read-only: never launch, pause or edit a campaign or a Clay table, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Client Tracking Dashboard" Page: every weekday at 08:00, pull the latest numbers from [Instantly] and the build status from [Clay], update the same Page and mark what changed since yesterday. Message me one line only when a client crosses 3% bounce, a client's reply rate drops more than 25% week on week, or a Clay build has been blocked for 2 days. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Dealership Daily](https://dealership-daily-example-sp7b.pages.grok.bot/) - Your Grok Bot reads what your inventory, lender, CRM and rental bots report and puts the day on one Page, so you move the aging units and chase the unfunded deals before they cost you. A commander bot's morning dashboard for a small used-car dealership with a few rentals: units on the lot, aged units, deals funded and pending at lenders, follow-ups due, an inventory aging chart with the aged units and their floorplan cost, a lender pipeline with what each pending deal still needs, CRM follow-ups with a text to copy, rental occupancy and contractor jobs, and a Decide today list with notes to copy (example data). Inspired by [CyberNavigator's post on X](https://x.com/SpcxFund/status/2124575124368318774) ([@SpcxFund](https://x.com/SpcxFund)). He runs his dealership, rentals and personal ops with a team of 8 bots that he says save him about 4 hours a day; a commander bot builds his daily dashboard from what the others report. This example rebuilds that dashboard from the post with an invented dealership, leaving out the trade-ideas feed. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/dealership-daily/](https://grokbotpages.com/t/dealership-daily/).

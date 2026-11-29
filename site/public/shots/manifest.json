@@ -911,6 +911,22 @@
       7087
     ]
   },
+  "client-tracking-dashboard": {
+    "url": "https://client-tracking-dashboard-example-hsmd.pages.grok.bot/",
+    "captured": "2026-11-29T05:58:04.920Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      4773
+    ],
+    "mobile": [
+      390,
+      8000
+    ]
+  },
   "attic-inventory": {
     "url": "https://attic-inventory-example-lesq.pages.grok.bot/",
     "captured": "2026-11-29T06:03:21.422Z",
