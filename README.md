@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Muscle Heatmap](https://pending.invalid/muscle-heatmap/) - Saves time: your Grok Bot scores every workout by muscle and shows the week on a body map, so you see what got skipped and plan the next two sessions in a minute instead of scrolling a training log. A weekly front and back body map colored by training score per muscle, with a this week and last week switch, a ranked score table with changes, the muscles undertrained this week and a next two sessions plan with notes to copy (example data). Inspired by [FIRE is awesome's post on X](https://x.com/FIREisAwesomeUK/status/2127416508301099402) ([@FIREisAwesomeUK](https://x.com/FIREisAwesomeUK)). His Health Coach Grok Bot sends a weekly report with a muscle summary: a front and back body map colored by each muscle's score and a table of scores, glutes and hamstrings on top and rear delts at the bottom. This example uses his table's scores for this week and invents last week. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/muscle-heatmap/](https://grokbotpages.com/t/muscle-heatmap/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Muscle Heatmap" and keep updating this same Page instead of making a new one. From my workouts this week [in my training log or app], give each muscle group a weekly training score (hard sets, with muscles that only assist counted as half). Show: a front and back body map colored by score with a legend, a switch between this week and last week, a ranked table of every muscle with its score and change, the muscles undertrained this week, and a plan for my next two sessions that brings them up, with a note I can copy for each. Explain the score in one line. No medical advice; show a muscle as no data rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Muscle Heatmap" Page: every Sunday evening, score the week's workouts per muscle, keep last week for comparison, update the same Page and send me the three most undertrained muscles and the next two sessions in my weekly health report. Change only the Page and the report.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1150,6 +1167,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Muscle Heatmap](https://pending.invalid/muscle-heatmap/) - Saves time: your Grok Bot scores every workout by muscle and shows the week on a body map, so you see what got skipped and plan the next two sessions in a minute instead of scrolling a training log. A weekly front and back body map colored by training score per muscle, with a this week and last week switch, a ranked score table with changes, the muscles undertrained this week and a next two sessions plan with notes to copy (example data). Inspired by [FIRE is awesome's post on X](https://x.com/FIREisAwesomeUK/status/2127416508301099402) ([@FIREisAwesomeUK](https://x.com/FIREisAwesomeUK)). His Health Coach Grok Bot sends a weekly report with a muscle summary: a front and back body map colored by each muscle's score and a table of scores, glutes and hamstrings on top and rear delts at the bottom. This example uses his table's scores for this week and invents last week. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/muscle-heatmap/](https://grokbotpages.com/t/muscle-heatmap/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Muscle Heatmap" and keep updating this same Page instead of making a new one. From my workouts this week [in my training log or app], give each muscle group a weekly training score (hard sets, with muscles that only assist counted as half). Show: a front and back body map colored by score with a legend, a switch between this week and last week, a ranked table of every muscle with its score and change, the muscles undertrained this week, and a plan for my next two sessions that brings them up, with a note I can copy for each. Explain the score in one line. No medical advice; show a muscle as no data rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Muscle Heatmap" Page: every Sunday evening, score the week's workouts per muscle, keep last week for comparison, update the same Page and send me the three most undertrained muscles and the next two sessions in my weekly health report. Change only the Page and the report.
+  ```
+
+  </details>
 
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
