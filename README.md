@@ -46,6 +46,25 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [AI Industry Stack](https://pending.invalid/ai-industry-stack/) - Saves time: your Grok Bot keeps the whole AI industry on one map, 12 layers from chip design tools to physical AI with the players in each, so a week of research starts from one page instead of a dozen reports. The AI industry as a 12-layer stack from chip design tools to physical AI, grouped into picks and shovels, compute and intelligence, and applications: tap a layer for what it is, its key players with tickers and why it matters, with an example this week move per layer and research questions to copy; a research map, not advice (example data). Inspired by [Tony C's post on X](https://x.com/CPAinNYC/status/2127440808638833073) ([@CPAinNYC](https://x.com/CPAinNYC)). He asked his research Grok Bot to map the AI industry in 12 layers on one page, from chip design tools and fabs to the models and the apps built on them, and how the layers group. This example follows the layers and players in his post and adds an invented this week column; a research map, not advice. The first paragraph of the prompt is based on his post; the rest is written by Awesome Grok Bot Pages. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/ai-industry-stack/](https://grokbotpages.com/t/ai-industry-stack/).
+  <details><summary>Prompt (first paragraph based on <a href="https://x.com/CPAinNYC/status/2127440808638833073">Tony C's post on X</a>, the rest by Awesome Grok Bot Pages)</summary>
+
+  ```text
+  Map out the AI industry for me, from chip design tools and fabs to the models and the apps built on them, as one page: every layer, what it is in plain words and the key players with tickers.
+
+  Put it on a Grok Bot Page called "AI Industry Stack" and keep updating this same Page instead of making a new one: the 12 layers as one stack I can tap, grouped into picks and shovels (layers 1 to 8), compute and intelligence (9 and 10) and applications (11 and 12); for each layer what it is, its key players and why it matters; a this week column with each layer's move and the news behind it, citing sources; and questions worth digging into, each with a note I can copy. Say plainly that this is a research map, not advice, and leave a move out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "AI Industry Stack" Page: every Friday after the market close, update each layer's move for the week from the key players, add the one piece of news that moved it with a source, change a layer's players only when something real changed, and update the same Page. Message me one line only if a layer moves more than [5%] in a week. Research only, never advice.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1964,6 +1983,25 @@ No Pages yet. [Add yours](#create-your-page-and-get-listed).
 ## Research
 
 Explainers and sourced reports.
+
+- [AI Industry Stack](https://pending.invalid/ai-industry-stack/) - Saves time: your Grok Bot keeps the whole AI industry on one map, 12 layers from chip design tools to physical AI with the players in each, so a week of research starts from one page instead of a dozen reports. The AI industry as a 12-layer stack from chip design tools to physical AI, grouped into picks and shovels, compute and intelligence, and applications: tap a layer for what it is, its key players with tickers and why it matters, with an example this week move per layer and research questions to copy; a research map, not advice (example data). Inspired by [Tony C's post on X](https://x.com/CPAinNYC/status/2127440808638833073) ([@CPAinNYC](https://x.com/CPAinNYC)). He asked his research Grok Bot to map the AI industry in 12 layers on one page, from chip design tools and fabs to the models and the apps built on them, and how the layers group. This example follows the layers and players in his post and adds an invented this week column; a research map, not advice. The first paragraph of the prompt is based on his post; the rest is written by Awesome Grok Bot Pages. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/ai-industry-stack/](https://grokbotpages.com/t/ai-industry-stack/).
+  <details><summary>Prompt (first paragraph based on <a href="https://x.com/CPAinNYC/status/2127440808638833073">Tony C's post on X</a>, the rest by Awesome Grok Bot Pages)</summary>
+
+  ```text
+  Map out the AI industry for me, from chip design tools and fabs to the models and the apps built on them, as one page: every layer, what it is in plain words and the key players with tickers.
+
+  Put it on a Grok Bot Page called "AI Industry Stack" and keep updating this same Page instead of making a new one: the 12 layers as one stack I can tap, grouped into picks and shovels (layers 1 to 8), compute and intelligence (9 and 10) and applications (11 and 12); for each layer what it is, its key players and why it matters; a this week column with each layer's move and the news behind it, citing sources; and questions worth digging into, each with a note I can copy. Say plainly that this is a research map, not advice, and leave a move out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "AI Industry Stack" Page: every Friday after the market close, update each layer's move for the week from the key players, add the one piece of news that moved it with a source, change a layer's players only when something real changed, and update the same Page. Message me one line only if a layer moves more than [5%] in a week. Research only, never advice.
+  ```
+
+  </details>
 
 - [Mention Scan](https://mention-scan-example-pcrq.pages.grok.bot/) - Every time one creator mentioned a topic in 6 months, on one Page: extra names the bot added, a month by month mention chart, one card per claim with a quote, the sources they shared and a grade (Backed, Mixed, Not backed, No source), grade filters, and a Copy button with a follow-up question for each weak claim (example data). Inspired by [Dave Gambrill's post on X](https://x.com/gambrill/status/2120136983729074408) ([@gambrill](https://x.com/gambrill)). Dave asked his bot to scan one creator's last 6 months for one topic, it widened the search to other names, and he made the resulting Page public; his prompt from the post's screenshot is quoted on the example Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/mention-scan/](https://grokbotpages.com/t/mention-scan/).
