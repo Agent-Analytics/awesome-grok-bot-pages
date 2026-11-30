@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [CFO Command Center](https://pending.invalid/cfo-command-center/) - Makes money and saves time: your Grok Bot reads every account each Monday and brings you one view of what you can spend, where you stand on your net worth goal and which idle cash could be earning more, while you still approve every payment. A weekly CFO view: liquidity snapshot of cash, investments and undrawn credit, an allocation bar, net worth against a goal path, cash in and out against plan, ideas toward the goal such as cash above the reserve, what was reviewed and a Needs you list with notes to copy; ideas to discuss, not advice (example data). Inspired by [Brandon Blum's post on X](https://x.com/BrandonMBlum/status/2127127150738493483) ([@BrandonMBlum](https://x.com/BrandonMBlum)). His Grok Bot CFO, Warren, runs his finance department every week: a Monday liquidity report, cash flows and pro formas, a check on the bookkeeper, net worth goals, investment reviews and tax-loss ideas for his CPAs, and it never moves a dollar without him. This example rebuilds his command center with invented round numbers; ideas to discuss, not advice. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/cfo-command-center/](https://grokbotpages.com/t/cfo-command-center/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "CFO Command Center" and keep updating this same Page instead of making a new one. You are my CFO. Every Monday read [my bank, brokerage and credit card accounts and my bookkeeper's books] and show: a liquidity snapshot (total potential liquidity, cash available now, investments and undrawn credit); how it splits across cash, investments, credit and other; my net worth path against my goal of [$2M by 2030] and whether I am on the path; this month's cash in and out against plan; and this week's ideas toward the goal, such as cash sitting above my [3 month] reserve, each with the numbers and a note I can copy to discuss it with you or my CPA. Add what you reviewed this week (books, bookkeeper entries, investments, tax calendar) and a Needs you list. This Page is read-only: never move money, pay, trade or file anything. I approve every payment. Show a number as missing rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "CFO Command Center" Page: every Monday at 07:00, refresh balances, cash flow and the goal path, review the bookkeeper's new entries, look for ideas toward my net worth goal (cash above the reserve, upcoming tax dates, tax-loss ideas to take to my CPA), update the same Page and email me the Monday briefing. Ideas only: never move a dollar, I approve every payment.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1733,6 +1750,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [CFO Command Center](https://pending.invalid/cfo-command-center/) - Makes money and saves time: your Grok Bot reads every account each Monday and brings you one view of what you can spend, where you stand on your net worth goal and which idle cash could be earning more, while you still approve every payment. A weekly CFO view: liquidity snapshot of cash, investments and undrawn credit, an allocation bar, net worth against a goal path, cash in and out against plan, ideas toward the goal such as cash above the reserve, what was reviewed and a Needs you list with notes to copy; ideas to discuss, not advice (example data). Inspired by [Brandon Blum's post on X](https://x.com/BrandonMBlum/status/2127127150738493483) ([@BrandonMBlum](https://x.com/BrandonMBlum)). His Grok Bot CFO, Warren, runs his finance department every week: a Monday liquidity report, cash flows and pro formas, a check on the bookkeeper, net worth goals, investment reviews and tax-loss ideas for his CPAs, and it never moves a dollar without him. This example rebuilds his command center with invented round numbers; ideas to discuss, not advice. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/cfo-command-center/](https://grokbotpages.com/t/cfo-command-center/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "CFO Command Center" and keep updating this same Page instead of making a new one. You are my CFO. Every Monday read [my bank, brokerage and credit card accounts and my bookkeeper's books] and show: a liquidity snapshot (total potential liquidity, cash available now, investments and undrawn credit); how it splits across cash, investments, credit and other; my net worth path against my goal of [$2M by 2030] and whether I am on the path; this month's cash in and out against plan; and this week's ideas toward the goal, such as cash sitting above my [3 month] reserve, each with the numbers and a note I can copy to discuss it with you or my CPA. Add what you reviewed this week (books, bookkeeper entries, investments, tax calendar) and a Needs you list. This Page is read-only: never move money, pay, trade or file anything. I approve every payment. Show a number as missing rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "CFO Command Center" Page: every Monday at 07:00, refresh balances, cash flow and the goal path, review the bookkeeper's new entries, look for ideas toward my net worth goal (cash above the reserve, upcoming tax dates, tax-loss ideas to take to my CPA), update the same Page and email me the Monday briefing. Ideas only: never move a dollar, I approve every payment.
+  ```
+
+  </details>
 
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
