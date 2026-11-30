@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Site Watch Dashboard](https://pending.invalid/site-watch-dashboard/) - Saves time and money: your Grok Bot checks every site in Analytics, Search Console, Ads and the page head before you start work, so a broken tag or a dead connector shows up the morning it breaks instead of after a week of lost data. Four sites checked every morning against Analytics, Search Console, Ads and the tag in the page head: a What matters line, a site by source status grid, a snapshot per site, 7 days of sessions, sitemap and connector status with data freshness, and suggested fixes with notes to copy (example data). Inspired by [Mike Gannotti's post on X](https://x.com/MichaelGannotti/status/2127393772350709921) ([@MichaelGannotti](https://x.com/MichaelGannotti)). His Site Smith Grok Bot, Sammy, builds a morning Site Watch Dashboard for four sites: what matters, a site snapshot, Google Analytics, Search Console, Google Ads, a tag check, connector status and suggested fixes. This example rebuilds it with invented sites and numbers. No prompt was shared, so the prompt is written from the post and its screenshot. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/site-watch-dashboard/](https://grokbotpages.com/t/site-watch-dashboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Site Watch Dashboard" and keep updating this same Page instead of making a new one. Every morning check the health of my sites [site 1, site 2, site 3, site 4] in Google Analytics, Search Console, Google Ads and the page head, and say when each source was last complete. Top: one What matters line, such as a traffic spike or a site with zero Analytics rows even though the tag is in the page head. Then: a status grid of every site against every source (OK, Watch or Broken, with the reason); a snapshot table per site with sessions, users and key events, Search Console clicks, impressions and position, Ads linked and spend, and whether the tag is present; 7 days of sessions per site; sitemap status; connector status; and Suggested fixes, each with a note I can copy. This Page is read-only: never change a site, a tag, a sitemap or an ad account. Show a number as missing rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Site Watch Dashboard" Page: every morning at 08:30, read yesterday in Google Analytics and Google Ads and the latest complete day in Search Console for each site, check the tag in each page head and each sitemap, update the same Page and message me one line only if a site has zero Analytics rows, a source is broken or stale, or traffic moves more than [2x] its 7-day average. Otherwise change only the Page.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1470,6 +1487,23 @@ Planners, trackers and task boards.
 Dashboards and metrics.
 
 Maintainers' pick: dashboards pair well with [Agent Analytics](https://agentanalytics.sh), which has an MCP server (`https://mcp.agentanalytics.sh/mcp`) so Grok Bot can pull real site stats into a Page. [Setup guide](https://docs.agentanalytics.sh/installation/). Any analytics provider is welcome.
+
+- [Site Watch Dashboard](https://pending.invalid/site-watch-dashboard/) - Saves time and money: your Grok Bot checks every site in Analytics, Search Console, Ads and the page head before you start work, so a broken tag or a dead connector shows up the morning it breaks instead of after a week of lost data. Four sites checked every morning against Analytics, Search Console, Ads and the tag in the page head: a What matters line, a site by source status grid, a snapshot per site, 7 days of sessions, sitemap and connector status with data freshness, and suggested fixes with notes to copy (example data). Inspired by [Mike Gannotti's post on X](https://x.com/MichaelGannotti/status/2127393772350709921) ([@MichaelGannotti](https://x.com/MichaelGannotti)). His Site Smith Grok Bot, Sammy, builds a morning Site Watch Dashboard for four sites: what matters, a site snapshot, Google Analytics, Search Console, Google Ads, a tag check, connector status and suggested fixes. This example rebuilds it with invented sites and numbers. No prompt was shared, so the prompt is written from the post and its screenshot. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/site-watch-dashboard/](https://grokbotpages.com/t/site-watch-dashboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Site Watch Dashboard" and keep updating this same Page instead of making a new one. Every morning check the health of my sites [site 1, site 2, site 3, site 4] in Google Analytics, Search Console, Google Ads and the page head, and say when each source was last complete. Top: one What matters line, such as a traffic spike or a site with zero Analytics rows even though the tag is in the page head. Then: a status grid of every site against every source (OK, Watch or Broken, with the reason); a snapshot table per site with sessions, users and key events, Search Console clicks, impressions and position, Ads linked and spend, and whether the tag is present; 7 days of sessions per site; sitemap status; connector status; and Suggested fixes, each with a note I can copy. This Page is read-only: never change a site, a tag, a sitemap or an ad account. Show a number as missing rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Site Watch Dashboard" Page: every morning at 08:30, read yesterday in Google Analytics and Google Ads and the latest complete day in Search Console for each site, check the tag in each page head and each sitemap, update the same Page and message me one line only if a site has zero Analytics rows, a source is broken or stale, or traffic moves more than [2x] its 7-day average. Otherwise change only the Page.
+  ```
+
+  </details>
 
 - [Site Analytics Dashboard](https://site-analytics-dashboard-example-xahy.pages.grok.bot/) - A one-page analytics report from Agent Analytics: headline visits, signups and conversion, daily visits per site with a 7-day average and a site switch, weekly signups, a landing to signup funnel and suggested next steps with Copy yes and Copy no buttons (example data). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/site-analytics-dashboard/](https://grokbotpages.com/t/site-analytics-dashboard/).
