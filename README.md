@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Sales Activity Matrix](https://pending.invalid/sales-activity-matrix/) - Makes money: your Grok Bot sorts your week of calendar and CRM activity onto an effort by payoff map, so you see how many selling hours went to busy work and the trap and which swaps would move them to the work that pays. Common sales activities on an effort by payoff matrix with four quadrants (leverage, the work that works, busy work, the trap), a this week and last week view of where selling hours went per quadrant, the biggest time sinks and swaps for next week with notes to copy (example data). Inspired by [David R Bradley's post on X](https://x.com/DavidRBradley/status/2127829330608677255) ([@DavidRBradley](https://x.com/DavidRBradley)). He and his Grok Bot, Katie, plotted the sales activities he sees most by effort and by what actually hits the mark, in four quadrants: leverage, the work that works, busy work and the trap. This example places his activities where his chart has them and adds invented weekly hours. No prompt was shared, so the prompt is written from the post and its chart. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/sales-activity-matrix/](https://grokbotpages.com/t/sales-activity-matrix/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Sales Activity Matrix" and keep updating this same Page instead of making a new one. Plot the sales activities I do most by effort (low to high) and by what actually pays (broke to paid), in four quadrants: leverage (low effort, pays), the work that works (high effort, pays), busy work (high effort, does not pay) and the trap (low effort, does not pay). From my calendar and CRM [for this week and last week], add where my selling hours went per quadrant, the activities that took the most time in busy work and the trap, and two or three swaps for next week, each with a note I can copy. Let me switch between this week and last week and highlight one quadrant at a time. Show hours as missing rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Sales Activity Matrix" Page: every Friday at 16:00, read this week's calendar and CRM activity, sort my hours into the four quadrants, keep last week for comparison, update the same Page and send me the swaps for next week. Change only the Page; never book, email or update a deal.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1805,6 +1822,23 @@ Spending, budgets, crypto and legal.
 ## Sales
 
 Pipelines and CRM views.
+
+- [Sales Activity Matrix](https://pending.invalid/sales-activity-matrix/) - Makes money: your Grok Bot sorts your week of calendar and CRM activity onto an effort by payoff map, so you see how many selling hours went to busy work and the trap and which swaps would move them to the work that pays. Common sales activities on an effort by payoff matrix with four quadrants (leverage, the work that works, busy work, the trap), a this week and last week view of where selling hours went per quadrant, the biggest time sinks and swaps for next week with notes to copy (example data). Inspired by [David R Bradley's post on X](https://x.com/DavidRBradley/status/2127829330608677255) ([@DavidRBradley](https://x.com/DavidRBradley)). He and his Grok Bot, Katie, plotted the sales activities he sees most by effort and by what actually hits the mark, in four quadrants: leverage, the work that works, busy work and the trap. This example places his activities where his chart has them and adds invented weekly hours. No prompt was shared, so the prompt is written from the post and its chart. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/sales-activity-matrix/](https://grokbotpages.com/t/sales-activity-matrix/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Sales Activity Matrix" and keep updating this same Page instead of making a new one. Plot the sales activities I do most by effort (low to high) and by what actually pays (broke to paid), in four quadrants: leverage (low effort, pays), the work that works (high effort, pays), busy work (high effort, does not pay) and the trap (low effort, does not pay). From my calendar and CRM [for this week and last week], add where my selling hours went per quadrant, the activities that took the most time in busy work and the trap, and two or three swaps for next week, each with a note I can copy. Let me switch between this week and last week and highlight one quadrant at a time. Show hours as missing rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Sales Activity Matrix" Page: every Friday at 16:00, read this week's calendar and CRM activity, sort my hours into the four quadrants, keep last week for comparison, update the same Page and send me the swaps for next week. Change only the Page; never book, email or update a deal.
+  ```
+
+  </details>
 
 - [Client Tracking Dashboard](https://client-tracking-dashboard-example-hsmd.pages.grok.bot/) - Makes money and saves time: your Grok Bot reads Instantly and Clay and puts every client's pipeline on one Page, so you catch the client whose replies are falling before they do, instead of logging into each workspace. An agency's one-glance view of every client's cold email: range tabs, tiles for clients, campaigns, leads contacted, human replies, reply rate, opportunities, interested and bounce, a per-client table that flags high bounce and falling replies, a weekly reply-rate chart, Clay campaign builds by status and a Needs you list with notes to copy (example data). Inspired by [Josh Whitfield's post on X](https://x.com/joshwhitfieldai/status/2126385519697506535) ([@joshwhitfieldai](https://x.com/joshwhitfieldai)). He asked his Grok Bot for a dashboard that tracks his agency's Clay builds through the CLI and every client's Instantly campaign results. This example rebuilds that view with invented clients and numbers. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/client-tracking-dashboard/](https://grokbotpages.com/t/client-tracking-dashboard/).
