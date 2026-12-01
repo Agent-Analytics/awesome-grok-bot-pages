@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [AI Plan Price Board](https://pending.invalid/ai-plan-price-board/) - Saves money: your Grok Bot rechecks every AI plan's official price each month and lays them out on one ladder, so you pick the plan that fits how you work instead of defaulting to the $20 one you already pay for. Every consumer AI plan from ChatGPT, Claude, Google AI, The X Subscription, Perplexity and GitHub Copilot on one board: a price ladder by vendor, a list filtered by need (everyday, coder, heavy usage) with what each plan includes, a change column, the as of date and three picks with notes to copy (example data). Inspired by [Fierce's post on X](https://x.com/fierce788/status/2127832249609715733) ([@fierce788](https://x.com/fierce788)). His article lists US list prices from the official pages as of Nov 30, 2026, with picks: Google AI Pro at $19.99 for everyday use, The X Subscription Premium at $30 for coders and Claude Max at $100, which includes $100 a month in API credits. This example uses his prices and picks; the change column is invented. No prompt was shared, so the prompt is written from the post and article. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/ai-plan-price-board/](https://grokbotpages.com/t/ai-plan-price-board/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "AI Plan Price Board" and keep updating this same Page instead of making a new one. From the official pricing pages of ChatGPT, Claude, Google AI, The X Subscription, Perplexity and GitHub Copilot, list every consumer plan with its US monthly list price, the annual price where the page shows one, what it includes in one line and who it is best for (everyday, coder or heavy usage). Show: a price ladder of every plan by vendor, a board I can filter by need, a change column against last month, the as of date with a source link per plan, and three picks (everyday, coder, heavy usage) with a note I can copy for each. Never invent a message cap; leave a price out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "AI Plan Price Board" Page: on the first of every month, recheck every plan on the official pricing pages, keep last month's prices for the change column, update the same Page and message me one line only if a price, a plan or a pick changed. Change only the Page; never buy, cancel or change a subscription.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1733,6 +1750,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [AI Plan Price Board](https://pending.invalid/ai-plan-price-board/) - Saves money: your Grok Bot rechecks every AI plan's official price each month and lays them out on one ladder, so you pick the plan that fits how you work instead of defaulting to the $20 one you already pay for. Every consumer AI plan from ChatGPT, Claude, Google AI, The X Subscription, Perplexity and GitHub Copilot on one board: a price ladder by vendor, a list filtered by need (everyday, coder, heavy usage) with what each plan includes, a change column, the as of date and three picks with notes to copy (example data). Inspired by [Fierce's post on X](https://x.com/fierce788/status/2127832249609715733) ([@fierce788](https://x.com/fierce788)). His article lists US list prices from the official pages as of Nov 30, 2026, with picks: Google AI Pro at $19.99 for everyday use, The X Subscription Premium at $30 for coders and Claude Max at $100, which includes $100 a month in API credits. This example uses his prices and picks; the change column is invented. No prompt was shared, so the prompt is written from the post and article. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/ai-plan-price-board/](https://grokbotpages.com/t/ai-plan-price-board/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "AI Plan Price Board" and keep updating this same Page instead of making a new one. From the official pricing pages of ChatGPT, Claude, Google AI, The X Subscription, Perplexity and GitHub Copilot, list every consumer plan with its US monthly list price, the annual price where the page shows one, what it includes in one line and who it is best for (everyday, coder or heavy usage). Show: a price ladder of every plan by vendor, a board I can filter by need, a change column against last month, the as of date with a source link per plan, and three picks (everyday, coder, heavy usage) with a note I can copy for each. Never invent a message cap; leave a price out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "AI Plan Price Board" Page: on the first of every month, recheck every plan on the official pricing pages, keep last month's prices for the change column, update the same Page and message me one line only if a price, a plan or a pick changed. Change only the Page; never buy, cancel or change a subscription.
+  ```
+
+  </details>
 
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
