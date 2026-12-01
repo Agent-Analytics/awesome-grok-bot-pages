@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Fiber Splicer Field Reference](https://pending.invalid/fiber-splicer-reference/) - Saves time: your Grok Bot keeps the numbers a splicer looks up every day on one Page, color code, loss budget, splice targets and the OTDR order, each with its source, so the answer is one tap away in the vault instead of a search on a cracked phone. A phone-sized field cheat sheet for fiber splicers: a 12-fiber color code wheel with the 13 to 24 marks and a tube and position lookup, an example loss budget at 1310 and 1550 nm, splice and connector loss targets, an OTDR checklist and safety basics, with a source on every fact and checklists to copy (example data). Inspired by [Kimberly Collins's post on X](https://x.com/inNovaeight/status/2127559250092130747) ([@inNovaeight](https://x.com/inNovaeight)). She built a Fiber Specialist and Splicer Quick Reference with Grok Bot, a dense field shorthand of color codes, splice loss, budgets, OTDR, connectors, troubleshooting, restoration, safety and labeling with a source link on every line. This example redraws part of it; figures follow her Page and the FOA and TIA-598 references it cites, and the example link is invented. No prompt was shared, so the prompt is written from her post and Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/fiber-splicer-reference/](https://grokbotpages.com/t/fiber-splicer-reference/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Fiber Splicer Field Reference" and keep updating this same Page instead of making a new one. A field cheat sheet for a fiber splicer, readable on a phone in a vault: the 12-fiber TIA-598 color code as a wheel with the 13 to 24 stripe marks and a tube and position lookup; a loss budget worked out for an example link at 1310 and 1550 nm; splice and connector loss targets, typical versus maximum; an OTDR checklist in test order; and the safety basics. A switch between sections, a copy button on every checklist and budget, and a source link on every fact (FOA, TIA, ITU, OSHA). Say plainly that the job specification and the official standard govern, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Fiber Splicer Field Reference" Page: on the first of every month, check each source link and whether a standard on the Page has a new published edition, update the same Page and message me one line only if a number or an edition changed. Change only the Page.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1150,6 +1167,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Fiber Splicer Field Reference](https://pending.invalid/fiber-splicer-reference/) - Saves time: your Grok Bot keeps the numbers a splicer looks up every day on one Page, color code, loss budget, splice targets and the OTDR order, each with its source, so the answer is one tap away in the vault instead of a search on a cracked phone. A phone-sized field cheat sheet for fiber splicers: a 12-fiber color code wheel with the 13 to 24 marks and a tube and position lookup, an example loss budget at 1310 and 1550 nm, splice and connector loss targets, an OTDR checklist and safety basics, with a source on every fact and checklists to copy (example data). Inspired by [Kimberly Collins's post on X](https://x.com/inNovaeight/status/2127559250092130747) ([@inNovaeight](https://x.com/inNovaeight)). She built a Fiber Specialist and Splicer Quick Reference with Grok Bot, a dense field shorthand of color codes, splice loss, budgets, OTDR, connectors, troubleshooting, restoration, safety and labeling with a source link on every line. This example redraws part of it; figures follow her Page and the FOA and TIA-598 references it cites, and the example link is invented. No prompt was shared, so the prompt is written from her post and Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/fiber-splicer-reference/](https://grokbotpages.com/t/fiber-splicer-reference/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Fiber Splicer Field Reference" and keep updating this same Page instead of making a new one. A field cheat sheet for a fiber splicer, readable on a phone in a vault: the 12-fiber TIA-598 color code as a wheel with the 13 to 24 stripe marks and a tube and position lookup; a loss budget worked out for an example link at 1310 and 1550 nm; splice and connector loss targets, typical versus maximum; an OTDR checklist in test order; and the safety basics. A switch between sections, a copy button on every checklist and budget, and a source link on every fact (FOA, TIA, ITU, OSHA). Say plainly that the job specification and the official standard govern, and leave a number out rather than guess.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Fiber Splicer Field Reference" Page: on the first of every month, check each source link and whether a standard on the Page has a new published edition, update the same Page and message me one line only if a number or an edition changed. Change only the Page.
+  ```
+
+  </details>
 
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
