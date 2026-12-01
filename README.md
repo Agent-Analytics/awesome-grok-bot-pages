@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Night Shift Baby Dashboard](https://pending.invalid/night-shift-baby-dashboard/) - Saves time: your Grok Bot reads the baby log and puts the whole night on one screen, so at 3 AM you see how long she has slept, when she last ate and when the next feed is due without digging through an app. A one-glance 3 AM baby board: a sleeping since banner, the last feed and diaper, totals for the last 24 hours, daytime wake windows against a sweet spot, a 24-hour dial of sleep, feeds and diapers with a switch to the 24 hours before, and up next notes to copy; not medical advice (example data). Inspired by [Jersey Tesla's post on X](https://x.com/JerseyTesla/status/2127813723574157428) ([@JerseyTesla](https://x.com/JerseyTesla)). He built a dashboard for 3 AM baby duty with Grok Bot: total sleep, wake windows and when they pass the sweet spot, last feed and diaper at a glance, a 24-hour timeline and a sleeping since banner. This example rebuilds it with invented times and amounts. No prompt was shared, so the prompt is written from the post and its screenshot. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/night-shift-baby-dashboard/](https://grokbotpages.com/t/night-shift-baby-dashboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Night Shift Baby Dashboard" and keep updating this same Page instead of making a new one. Read my baby log [in my tracking app or shared note] and build one screen I can read at 3 AM on my phone: a big sleeping since (or awake since) banner with how long; the last feed and the last diaper with how long ago; total sleep, feeds, ounces and diapers in the last 24 hours; each daytime wake window against a sweet spot of [1h 30m to 2h] for her age, marking any that ran past it; a 24-hour dial of sleep, feeds and diapers with now marked; a switch to the 24 hours before; and up next notes (next feed, next wake window, a morning handoff) I can copy. Dark and calm, big numbers, nothing to dig for. Show a time as missing rather than guess. Not medical advice.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Night Shift Baby Dashboard" Page: every 15 minutes, reread my baby log, update the same Page and keep the 24 hours before for comparison. At 7:00 every morning send me the handoff note. Change only the Page and the note; never add or edit a log entry.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1150,6 +1167,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Night Shift Baby Dashboard](https://pending.invalid/night-shift-baby-dashboard/) - Saves time: your Grok Bot reads the baby log and puts the whole night on one screen, so at 3 AM you see how long she has slept, when she last ate and when the next feed is due without digging through an app. A one-glance 3 AM baby board: a sleeping since banner, the last feed and diaper, totals for the last 24 hours, daytime wake windows against a sweet spot, a 24-hour dial of sleep, feeds and diapers with a switch to the 24 hours before, and up next notes to copy; not medical advice (example data). Inspired by [Jersey Tesla's post on X](https://x.com/JerseyTesla/status/2127813723574157428) ([@JerseyTesla](https://x.com/JerseyTesla)). He built a dashboard for 3 AM baby duty with Grok Bot: total sleep, wake windows and when they pass the sweet spot, last feed and diaper at a glance, a 24-hour timeline and a sleeping since banner. This example rebuilds it with invented times and amounts. No prompt was shared, so the prompt is written from the post and its screenshot. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/night-shift-baby-dashboard/](https://grokbotpages.com/t/night-shift-baby-dashboard/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Night Shift Baby Dashboard" and keep updating this same Page instead of making a new one. Read my baby log [in my tracking app or shared note] and build one screen I can read at 3 AM on my phone: a big sleeping since (or awake since) banner with how long; the last feed and the last diaper with how long ago; total sleep, feeds, ounces and diapers in the last 24 hours; each daytime wake window against a sweet spot of [1h 30m to 2h] for her age, marking any that ran past it; a 24-hour dial of sleep, feeds and diapers with now marked; a switch to the 24 hours before; and up next notes (next feed, next wake window, a morning handoff) I can copy. Dark and calm, big numbers, nothing to dig for. Show a time as missing rather than guess. Not medical advice.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Night Shift Baby Dashboard" Page: every 15 minutes, reread my baby log, update the same Page and keep the 24 hours before for comparison. At 7:00 every morning send me the handoff note. Change only the Page and the note; never add or edit a log entry.
+  ```
+
+  </details>
 
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
