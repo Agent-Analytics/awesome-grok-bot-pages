@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Life on One Screen](https://pending.invalid/life-on-one-screen/) - Saves time: your Grok Bot puts your calendar, bills, budget and reminders on one screen, so you open one Page in the morning and know what needs you today instead of checking five apps. One personal first screen for the day: three things that need you, four stat tiles, today's calendar with the free gaps, bills due, budget used against the cycle pace, reminders and a short shop and X card, with a prompt to copy for each next step (example data). (example data). Inspired by [Julien's post on X](https://x.com/julienroudil/status/2128764938445582845) ([@julienroudil](https://x.com/julienroudil)). He asked his Grok Bot for a custom screen with everything he tracks day to day and shared a screenshot of it. This example rebuilds the idea as a Today screen with a made-up person and invented numbers. No prompt was shared, so the prompt is written from his post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/life-on-one-screen/](https://grokbotpages.com/t/life-on-one-screen/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Life on One Screen" and keep updating this same Page instead of making a new one. It is the first screen of my day: I open it and I am up to date. Top: a one-line brief (how many calls today, which bills I pay by hand this week, how much of my budget is used, how many reminders) and the 3 things that need me today, each with a prompt I can copy. Then four stat tiles: budget used as a percent next to the share of the budget cycle that has passed, bills due in the next 7 days and how many pay themselves, my X follower growth this week as a percent with a 14 day line, and shop orders waiting. Then today's calendar from [my calendar] with a switch for tomorrow and the free gaps of 45 minutes or more shown between events; bills due in the next 14 days from [my bills source] with the amount in [currency], the due date and whether each one pays itself, with a switch for the ones I pay by hand; budget categories from [my budget source] as percent used against the cycle pace, flagging any category more than 10 points ahead; my reminders from [my reminders]; and a short card with my shop and X numbers. Use percentages instead of amounts wherever you can. Label every block with its source, show a value as missing rather than guess, and never pay, send or change anything.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Life on One Screen" Page: every morning at 07:00, refresh the same Page from my calendar, bills, budget, reminders, X stats and shop so it shows the day ahead, and keep the follower line. Message me one line only when a bill I pay by hand is due within 3 days or a budget category is more than 10 points ahead of the cycle. Change only the Page; never pay, send or change anything.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1150,6 +1167,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Life on One Screen](https://pending.invalid/life-on-one-screen/) - Saves time: your Grok Bot puts your calendar, bills, budget and reminders on one screen, so you open one Page in the morning and know what needs you today instead of checking five apps. One personal first screen for the day: three things that need you, four stat tiles, today's calendar with the free gaps, bills due, budget used against the cycle pace, reminders and a short shop and X card, with a prompt to copy for each next step (example data). (example data). Inspired by [Julien's post on X](https://x.com/julienroudil/status/2128764938445582845) ([@julienroudil](https://x.com/julienroudil)). He asked his Grok Bot for a custom screen with everything he tracks day to day and shared a screenshot of it. This example rebuilds the idea as a Today screen with a made-up person and invented numbers. No prompt was shared, so the prompt is written from his post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/life-on-one-screen/](https://grokbotpages.com/t/life-on-one-screen/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Life on One Screen" and keep updating this same Page instead of making a new one. It is the first screen of my day: I open it and I am up to date. Top: a one-line brief (how many calls today, which bills I pay by hand this week, how much of my budget is used, how many reminders) and the 3 things that need me today, each with a prompt I can copy. Then four stat tiles: budget used as a percent next to the share of the budget cycle that has passed, bills due in the next 7 days and how many pay themselves, my X follower growth this week as a percent with a 14 day line, and shop orders waiting. Then today's calendar from [my calendar] with a switch for tomorrow and the free gaps of 45 minutes or more shown between events; bills due in the next 14 days from [my bills source] with the amount in [currency], the due date and whether each one pays itself, with a switch for the ones I pay by hand; budget categories from [my budget source] as percent used against the cycle pace, flagging any category more than 10 points ahead; my reminders from [my reminders]; and a short card with my shop and X numbers. Use percentages instead of amounts wherever you can. Label every block with its source, show a value as missing rather than guess, and never pay, send or change anything.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Life on One Screen" Page: every morning at 07:00, refresh the same Page from my calendar, bills, budget, reminders, X stats and shop so it shows the day ahead, and keep the follower line. Message me one line only when a bill I pay by hand is due within 3 days or a budget category is more than 10 points ahead of the cycle. Change only the Page; never pay, send or change anything.
+  ```
+
+  </details>
 
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
