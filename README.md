@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Weekly Stock Report](https://pending.invalid/weekly-stock-report/) - Saves time: your Grok Bot turns your weekly chart and wave count into one report, so each week you see in a minute whether the count, the levels or the light changed instead of rereading a long thread. One watchlist stock per week on one screen: a one-line summary with a traffic light, a weekly log chart with the Elliott wave count and key levels marked, what moved since last week, a main and a counter scenario with what confirms or invalidates each, a week switch and a weekly note and price alerts to copy; research, not advice (example data). Inspired by [Patric Wave360's post on X](https://x.com/twitpatric/status/2128376085175804031) ([@twitpatric](https://x.com/twitpatric)). He publishes a weekly stock analysis with his Elliott wave count as a live Grok Bot Page, in English and German, with a traffic light, the key levels, two scenarios and the biggest risk. This example rebuilds the format with a fictional ticker and invented prices. No prompt was shared, so the prompt is written from his post and Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/weekly-stock-report/](https://grokbotpages.com/t/weekly-stock-report/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Weekly Stock Report" and keep updating this same Page instead of making a new one. Each week, take one stock from my watchlist [ticker] and build a report I can read in a minute: a one-line summary at the top with a traffic light (red: risks outweigh, yellow: wait and see, green: opportunities outweigh); a weekly price chart on a log scale with my Elliott wave count marked [from my chart notes or a TradingView screenshot I send]; the key levels with what each one would mean; what moved since last week (the close, the count, the levels and the light); a main and a counter scenario, each with what would confirm it and what would invalidate it, with no percentages; and the fair value from [my research source] with its date. Keep every earlier week so I can switch back to it, and give me a weekly note and a list of price alerts I can copy. Cite a source and a date for every number, show a value as missing rather than guess, and say clearly that it is research, not advice.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Weekly Stock Report" Page: every Thursday at 07:00, pull the latest weekly close for [ticker], reread my latest wave count notes, add this week as a new report on the same Page and keep the earlier weeks. Message me one line only if the light, the count or a key level changed. Change only the Page; never place, change or cancel a trade.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1733,6 +1750,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Weekly Stock Report](https://pending.invalid/weekly-stock-report/) - Saves time: your Grok Bot turns your weekly chart and wave count into one report, so each week you see in a minute whether the count, the levels or the light changed instead of rereading a long thread. One watchlist stock per week on one screen: a one-line summary with a traffic light, a weekly log chart with the Elliott wave count and key levels marked, what moved since last week, a main and a counter scenario with what confirms or invalidates each, a week switch and a weekly note and price alerts to copy; research, not advice (example data). Inspired by [Patric Wave360's post on X](https://x.com/twitpatric/status/2128376085175804031) ([@twitpatric](https://x.com/twitpatric)). He publishes a weekly stock analysis with his Elliott wave count as a live Grok Bot Page, in English and German, with a traffic light, the key levels, two scenarios and the biggest risk. This example rebuilds the format with a fictional ticker and invented prices. No prompt was shared, so the prompt is written from his post and Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/weekly-stock-report/](https://grokbotpages.com/t/weekly-stock-report/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Weekly Stock Report" and keep updating this same Page instead of making a new one. Each week, take one stock from my watchlist [ticker] and build a report I can read in a minute: a one-line summary at the top with a traffic light (red: risks outweigh, yellow: wait and see, green: opportunities outweigh); a weekly price chart on a log scale with my Elliott wave count marked [from my chart notes or a TradingView screenshot I send]; the key levels with what each one would mean; what moved since last week (the close, the count, the levels and the light); a main and a counter scenario, each with what would confirm it and what would invalidate it, with no percentages; and the fair value from [my research source] with its date. Keep every earlier week so I can switch back to it, and give me a weekly note and a list of price alerts I can copy. Cite a source and a date for every number, show a value as missing rather than guess, and say clearly that it is research, not advice.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Weekly Stock Report" Page: every Thursday at 07:00, pull the latest weekly close for [ticker], reread my latest wave count notes, add this week as a new report on the same Page and keep the earlier weeks. Message me one line only if the light, the count or a key level changed. Change only the Page; never place, change or cancel a trade.
+  ```
+
+  </details>
 
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).
