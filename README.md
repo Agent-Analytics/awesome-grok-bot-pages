@@ -46,6 +46,25 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Bot Health Score](https://bot-health-score-example-dbh5.pages.grok.bot/) - Saves time: your Grok Bot colors each of your bots green, yellow or red from how you reacted in chat, so you see which bot is costing you fixes instead of rereading every chat. A board of eight bots with score, corrections, repeat asks, tasks done by hand and thanks, a why line quoting your own messages, a four week trend, the scoring rule with its thresholds and copy buttons for your next step, where red only flags (example data). Inspired by [Carolina Dill's post on X](https://x.com/CarolinaDill/status/2128937768579400168) ([@CarolinaDill](https://x.com/CarolinaDill)). She keeps a health score for each of her bots, set by a checking Grok Bot from how she reacts in recent chats, never from what a bot says about itself. This example rebuilds the idea with made-up bots and invented chats. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/bot-health-score/](https://grokbotpages.com/t/bot-health-score/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Bot Health Score" and keep updating this same Page instead of making a new one. Color each of my Grok Bots green, yellow or red from how I react in its chats, never from what the bot says about itself. Red only flags: nothing is paused, edited or messaged until I pick an action.
+
+  For each of my Grok Bots, read only MY messages from the last 7 days in that bot's chats, plus the reply each of my messages answers, and count four things: corrections (I fix or reject what it did, like "no, I said..."), repeat asks (I ask for the same thing again within 3 days), tasks I did by hand (I say I did it myself or will just do it), and thanks or approvals. Set each bot's color from those counts only. Score = (corrections + repeat asks + tasks by hand - thanks and approvals / 4) / my messages x 10, never below 0, rounded to one decimal. Green under 1.0, yellow from 1.0 to 2.4, red 2.5 or more, and "Not scored" if I sent fewer than 10 messages. The score comes from my reactions, not the bot's own report: never use what a bot says about itself, such as its status reports, summaries or claims of success. Page: a headline naming the red bots, counts of red, yellow, green and not scored, then a board with one row per bot, worst first (name, role, color word, score, my four counts, last 4 weeks, change vs last week) with a color filter, then a detail view for the selected bot with a one-line why that quotes up to 3 of my own messages, the four counts as bars and Copy buttons for my choices ("Show me the corrections for [bot]", "Show me the repeat asks for [bot]", "Suggest a fix to [bot]'s instructions", "Rescore [bot] now"), then the 4 week trend and the scoring rule in plain words with its thresholds. Red only flags a bot: neither the Page nor you ever pause, edit, retrain or message a bot, routine or instruction, and nothing changes until I pick an action in chat. If a bot has too few chats, show Not scored instead of guessing. Keep this Page private because it quotes my messages.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Bot Health Score" Page: every Monday at 08:00, rescore every bot with the same rule from only my own messages in the last 7 days, never what a bot says about itself, and rebuild the same Page, keeping the 4 week trend. Message me one line only when a bot turns red or has been yellow or red for 3 weeks in a row. Red only flags: never pause, edit, retrain or message any bot, routine or instruction. Change only the Page.
+  ```
+
+  </details>
+
 - [Post-Quantum Readiness Report](https://post-quantum-readiness-report-example-tfka.pages.grok.bot/) - Your Grok Bot scans your sites for post-quantum readiness and puts the result on one Page, so you see which hosts still accept older HTTPS and what to change. Expert recommendations from X, grouped Now, Soon and Later, then a graded report on key exchange, certificates, mail, DNS and SSH, with copy-paste follow-ups (example data). By Danny Shmueli ([@dannyshmueli](https://github.com/dannyshmueli)). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/post-quantum-readiness-report/](https://grokbotpages.com/t/post-quantum-readiness-report/).
   <details><summary>Prompt</summary>
@@ -1662,6 +1681,25 @@ Decisions your bots are waiting on you for.
 ## Bot Management
 
 Org charts, roles and hand-offs between your bots.
+
+- [Bot Health Score](https://bot-health-score-example-dbh5.pages.grok.bot/) - Saves time: your Grok Bot colors each of your bots green, yellow or red from how you reacted in chat, so you see which bot is costing you fixes instead of rereading every chat. A board of eight bots with score, corrections, repeat asks, tasks done by hand and thanks, a why line quoting your own messages, a four week trend, the scoring rule with its thresholds and copy buttons for your next step, where red only flags (example data). Inspired by [Carolina Dill's post on X](https://x.com/CarolinaDill/status/2128937768579400168) ([@CarolinaDill](https://x.com/CarolinaDill)). She keeps a health score for each of her bots, set by a checking Grok Bot from how she reacts in recent chats, never from what a bot says about itself. This example rebuilds the idea with made-up bots and invented chats. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/bot-health-score/](https://grokbotpages.com/t/bot-health-score/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Bot Health Score" and keep updating this same Page instead of making a new one. Color each of my Grok Bots green, yellow or red from how I react in its chats, never from what the bot says about itself. Red only flags: nothing is paused, edited or messaged until I pick an action.
+
+  For each of my Grok Bots, read only MY messages from the last 7 days in that bot's chats, plus the reply each of my messages answers, and count four things: corrections (I fix or reject what it did, like "no, I said..."), repeat asks (I ask for the same thing again within 3 days), tasks I did by hand (I say I did it myself or will just do it), and thanks or approvals. Set each bot's color from those counts only. Score = (corrections + repeat asks + tasks by hand - thanks and approvals / 4) / my messages x 10, never below 0, rounded to one decimal. Green under 1.0, yellow from 1.0 to 2.4, red 2.5 or more, and "Not scored" if I sent fewer than 10 messages. The score comes from my reactions, not the bot's own report: never use what a bot says about itself, such as its status reports, summaries or claims of success. Page: a headline naming the red bots, counts of red, yellow, green and not scored, then a board with one row per bot, worst first (name, role, color word, score, my four counts, last 4 weeks, change vs last week) with a color filter, then a detail view for the selected bot with a one-line why that quotes up to 3 of my own messages, the four counts as bars and Copy buttons for my choices ("Show me the corrections for [bot]", "Show me the repeat asks for [bot]", "Suggest a fix to [bot]'s instructions", "Rescore [bot] now"), then the 4 week trend and the scoring rule in plain words with its thresholds. Red only flags a bot: neither the Page nor you ever pause, edit, retrain or message a bot, routine or instruction, and nothing changes until I pick an action in chat. If a bot has too few chats, show Not scored instead of guessing. Keep this Page private because it quotes my messages.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Bot Health Score" Page: every Monday at 08:00, rescore every bot with the same rule from only my own messages in the last 7 days, never what a bot says about itself, and rebuild the same Page, keeping the 4 week trend. Message me one line only when a bot turns red or has been yellow or red for 3 weeks in a row. Red only flags: never pause, edit, retrain or message any bot, routine or instruction. Change only the Page.
+  ```
+
+  </details>
 
 - [Bot Team Usage](https://bot-team-usage-example-43kl.pages.grok.bot/) - Where a 7-bot team's usage goes: share by bot, by week and routines against chat, with period and activity switches and Copy prompt tips to cut waste (example data). Inspired by [Darryl Kay's post on X](https://x.com/SrCaptainThrawn/status/2117049279374065823) ([@SrCaptainThrawn](https://x.com/SrCaptainThrawn)). He shared a screenshot, not a prompt, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/bot-team-usage/](https://grokbotpages.com/t/bot-team-usage/).
