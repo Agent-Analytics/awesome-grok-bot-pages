@@ -46,6 +46,43 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Post-Quantum Readiness Report](https://post-quantum-readiness-report-example-tfka.pages.grok.bot/) - Your Grok Bot scans your sites for post-quantum readiness and puts the result on one Page, so you see which hosts still accept older HTTPS and what to change. Expert recommendations from X, grouped Now, Soon and Later, then a graded report on key exchange, certificates, mail, DNS and SSH, with copy-paste follow-ups (example data). By Danny Shmueli ([@dannyshmueli](https://github.com/dannyshmueli)). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/post-quantum-readiness-report/](https://grokbotpages.com/t/post-quantum-readiness-report/).
+  <details><summary>Prompt</summary>
+
+  ```text
+  Scan my sites for post-quantum readiness and build a Grok Bot Page with the results.
+
+  Domains: <your domains>. Check each apex, plus www where it resolves.
+
+  Use only public, passive checks from your box, with OpenSSL 3.5 or newer (install it if needed):
+  - a default TLS handshake: record the version and the negotiated group
+  - openssl s_client -groups X25519MLKEM768 to confirm hybrid post-quantum key exchange
+  - -tls1_2, -tls1_1 and -tls1 handshakes to see which older versions are refused
+  - the leaf certificate: key algorithm and size, signature algorithm, issuer
+  - the Strict-Transport-Security and Server headers (curl -sSI)
+  - DNS over HTTPS for MX, DS, DNSKEY and DKIM TXT records (try common selectors; report "not found among the selectors tried", never "no DKIM")
+  - port 22: if a host answers, list its SSH key exchange algorithms (ssh -vv or ssh-audit for the server). If nothing answers, write "no public SSH host".
+  If I use a CDN, read (never change) each zone's minimum TLS, origin post-quantum and DNSSEC settings, whether apex and www are proxied, and which hosts are Pages custom domains, since the zone's minimum TLS does not apply to those.
+
+  Grade each site by its weakest host, on key exchange only:
+  - Ready: TLS 1.3 with X25519MLKEM768 by default, and TLS 1.2 and older refused
+  - Partly: X25519MLKEM768 by default, but TLS 1.2 still accepted
+  - Not ready: no X25519MLKEM768
+  List certificates, DKIM, DNSSEC and SSH but do not grade on them. Never probe an origin by connecting to an IP with the site's name: that reaches the CDN, not the origin. Mark the origin leg "not checked" instead.
+
+  The Page, in this order: first a section of what experts recommend beyond TLS, grouped Now, Soon and Later, each item with its linked posts (handle, current like count, date) and primary sources, plus a block of where experts disagree. Only include a post after you re-fetch it by ID and it resolves. Then the report: a verdict with counts, one row per host, a table of the extra checks, exact fixes per site, the terms in plain words, the scan time in my timezone, what was not checked. Then further reading with only primary sources whose links you opened, and the copy-paste follow-ups. Save the raw outputs. If a check fails, leave it empty and say so. Never put IP addresses, account IDs, tokens or emails on the Page.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Every Monday at 9:00 my time, rerun the post-quantum readiness scan on the same domains with the same checks and grading rule, refresh the like counts on the expert posts (drop any post that no longer resolves), and update my existing Post-Quantum Readiness Report Page in place (same Page, not a new one). Add one line at the top saying what changed since the last scan. Message me only if a grade changed or a check failed; otherwise stay quiet.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1519,7 +1556,42 @@ Maintainers' pick: dashboards pair well with [Agent Analytics](https://agentanal
 
 Uptime, deploys and cloud costs.
 
-No Pages yet. [Add yours](#create-your-page-and-get-listed).
+- [Post-Quantum Readiness Report](https://post-quantum-readiness-report-example-tfka.pages.grok.bot/) - Your Grok Bot scans your sites for post-quantum readiness and puts the result on one Page, so you see which hosts still accept older HTTPS and what to change. Expert recommendations from X, grouped Now, Soon and Later, then a graded report on key exchange, certificates, mail, DNS and SSH, with copy-paste follow-ups (example data). By Danny Shmueli ([@dannyshmueli](https://github.com/dannyshmueli)). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/post-quantum-readiness-report/](https://grokbotpages.com/t/post-quantum-readiness-report/).
+  <details><summary>Prompt</summary>
+
+  ```text
+  Scan my sites for post-quantum readiness and build a Grok Bot Page with the results.
+
+  Domains: <your domains>. Check each apex, plus www where it resolves.
+
+  Use only public, passive checks from your box, with OpenSSL 3.5 or newer (install it if needed):
+  - a default TLS handshake: record the version and the negotiated group
+  - openssl s_client -groups X25519MLKEM768 to confirm hybrid post-quantum key exchange
+  - -tls1_2, -tls1_1 and -tls1 handshakes to see which older versions are refused
+  - the leaf certificate: key algorithm and size, signature algorithm, issuer
+  - the Strict-Transport-Security and Server headers (curl -sSI)
+  - DNS over HTTPS for MX, DS, DNSKEY and DKIM TXT records (try common selectors; report "not found among the selectors tried", never "no DKIM")
+  - port 22: if a host answers, list its SSH key exchange algorithms (ssh -vv or ssh-audit for the server). If nothing answers, write "no public SSH host".
+  If I use a CDN, read (never change) each zone's minimum TLS, origin post-quantum and DNSSEC settings, whether apex and www are proxied, and which hosts are Pages custom domains, since the zone's minimum TLS does not apply to those.
+
+  Grade each site by its weakest host, on key exchange only:
+  - Ready: TLS 1.3 with X25519MLKEM768 by default, and TLS 1.2 and older refused
+  - Partly: X25519MLKEM768 by default, but TLS 1.2 still accepted
+  - Not ready: no X25519MLKEM768
+  List certificates, DKIM, DNSSEC and SSH but do not grade on them. Never probe an origin by connecting to an IP with the site's name: that reaches the CDN, not the origin. Mark the origin leg "not checked" instead.
+
+  The Page, in this order: first a section of what experts recommend beyond TLS, grouped Now, Soon and Later, each item with its linked posts (handle, current like count, date) and primary sources, plus a block of where experts disagree. Only include a post after you re-fetch it by ID and it resolves. Then the report: a verdict with counts, one row per host, a table of the extra checks, exact fixes per site, the terms in plain words, the scan time in my timezone, what was not checked. Then further reading with only primary sources whose links you opened, and the copy-paste follow-ups. Save the raw outputs. If a check fails, leave it empty and say so. Never put IP addresses, account IDs, tokens or emails on the Page.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Every Monday at 9:00 my time, rerun the post-quantum readiness scan on the same domains with the same checks and grading rule, refresh the like counts on the expert posts (drop any post that no longer resolves), and update my existing Post-Quantum Readiness Report Page in place (same Page, not a new one). Add one line at the top saying what changed since the last scan. Message me only if a grade changed or a check failed; otherwise stay quiet.
+  ```
+
+  </details>
 
 ## Agent Orchestration
 
