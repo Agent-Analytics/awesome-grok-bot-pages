@@ -381,7 +381,7 @@ const mobileFit = await pm.evaluate(() => [...document.querySelectorAll('#templa
     }),
   };
 }));
-check('mobile promo cards do not overflow', mobileFit.length === 3 && mobileFit.every((row) => !row.wide && !row.titleClip && !row.descClip && !row.controlClip), JSON.stringify(mobileFit));
+check('mobile promo cards do not overflow', mobileFit.length === 4 && mobileFit.every((row) => !row.wide && !row.titleClip && !row.descClip && !row.controlClip), JSON.stringify(mobileFit));
 const mobileBanner = await pm.evaluate(() => {
   const banner = document.querySelector('.aa-banner');
   const btn = banner.querySelector('.aa-go');

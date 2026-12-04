@@ -958,5 +958,21 @@
       390,
       8000
     ]
+  },
+  "bot-health-score": {
+    "url": "https://bot-health-score-example-dbh5.pages.grok.bot/",
+    "captured": "2026-12-04T20:55:19.161Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      4623
+    ],
+    "mobile": [
+      390,
+      8000
+    ]
   }
 }
