@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Internship Pipeline](https://pending.invalid/internship-pipeline/) - Saves time: your Grok Bot scans every board and list for summer internships each day, so you see what is new and what closes this week instead of searching a hundred pages. New internship postings since yesterday by source, a 14 day deadline strip, a board with Applied, OA and Interview columns you can filter and sort, new matches per day and your funnel to date, with a prompt to copy for each next step (example data). (example data). Inspired by [Shardul Marathe's post on X](https://x.com/shardulmarathe/status/2128915443075412005) ([@shardulmarathe](https://x.com/shardulmarathe)). He built a Grok Bot that scans the Simplify GitHub list, job boards, YC Work at a Startup, career mailing lists it subscribed to with its own email, an Instagram roundup and Handshake for summer 2027 software internships. This example rebuilds the board with made-up companies and invented dates. His post points to a template that is not in the post text, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/internship-pipeline/](https://grokbotpages.com/t/internship-pipeline/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Internship Pipeline" and keep updating this same Page instead of making a new one. Each day, scan [the Simplify GitHub list, Greenhouse, Ashby and Workday boards, YC Work at a Startup, Handshake, the career mailing lists my bot's own email subscribed to, and the roundups I follow] for [summer 2027 software engineering internships that match my filters]. Top: a one-line headline with how many new postings since yesterday, how many close within 7 days that I have not applied to, and my next interview. Then a 14 day strip of deadlines, filled if I applied and outlined if not. Then a board with company, role, source, posted date, deadline and Applied, OA and Interview columns that show the date of each step, with switches for status, source and sort (closing soonest or newest). Then new postings by source, new matches per day for 14 days, and my funnel to date (matched, applied, OA, interview, offer) with the percent that moves to the next step. Remove duplicates across sources, keep every posting I have seen with its status, show a missing deadline as Rolling, and never apply or send anything for me.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Internship Pipeline" Page: every morning at 07:30, rescan my sources, add the new postings, keep the status of every posting I already track and rebuild the same Page. Message me one line only when a posting closes within 3 days and I have not applied, or when an online assessment or interview is within 48 hours. Change only the Page; never apply, submit or send anything.
+  ```
+
+  </details>
+
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1150,6 +1167,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Internship Pipeline](https://pending.invalid/internship-pipeline/) - Saves time: your Grok Bot scans every board and list for summer internships each day, so you see what is new and what closes this week instead of searching a hundred pages. New internship postings since yesterday by source, a 14 day deadline strip, a board with Applied, OA and Interview columns you can filter and sort, new matches per day and your funnel to date, with a prompt to copy for each next step (example data). (example data). Inspired by [Shardul Marathe's post on X](https://x.com/shardulmarathe/status/2128915443075412005) ([@shardulmarathe](https://x.com/shardulmarathe)). He built a Grok Bot that scans the Simplify GitHub list, job boards, YC Work at a Startup, career mailing lists it subscribed to with its own email, an Instagram roundup and Handshake for summer 2027 software internships. This example rebuilds the board with made-up companies and invented dates. His post points to a template that is not in the post text, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/internship-pipeline/](https://grokbotpages.com/t/internship-pipeline/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Internship Pipeline" and keep updating this same Page instead of making a new one. Each day, scan [the Simplify GitHub list, Greenhouse, Ashby and Workday boards, YC Work at a Startup, Handshake, the career mailing lists my bot's own email subscribed to, and the roundups I follow] for [summer 2027 software engineering internships that match my filters]. Top: a one-line headline with how many new postings since yesterday, how many close within 7 days that I have not applied to, and my next interview. Then a 14 day strip of deadlines, filled if I applied and outlined if not. Then a board with company, role, source, posted date, deadline and Applied, OA and Interview columns that show the date of each step, with switches for status, source and sort (closing soonest or newest). Then new postings by source, new matches per day for 14 days, and my funnel to date (matched, applied, OA, interview, offer) with the percent that moves to the next step. Remove duplicates across sources, keep every posting I have seen with its status, show a missing deadline as Rolling, and never apply or send anything for me.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Internship Pipeline" Page: every morning at 07:30, rescan my sources, add the new postings, keep the status of every posting I already track and rebuild the same Page. Message me one line only when a posting closes within 3 days and I have not applied, or when an online assessment or interview is within 48 hours. Change only the Page; never apply, submit or send anything.
+  ```
+
+  </details>
 
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
