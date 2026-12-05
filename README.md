@@ -192,7 +192,7 @@ Newest listings, also shown in their section.
 
   </details>
 
-- [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every morning, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data, refreshed every morning at 06:00 UTC). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+- [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every 4 days, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data, refreshed every 4 days). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/gta-6-tips-and-tricks/](https://grokbotpages.com/t/gta-6-tips-and-tricks/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the Page)</summary>
 
@@ -204,7 +204,7 @@ Newest listings, also shown in their section.
   <details><summary>Routine prompt (optional)</summary>
 
   ```text
-  Create a routine for my "GTA 6 Tips and Tricks" Page: every morning at 06:00 UTC, search public X posts about GTA 6, keep 12 posts in each section, rank each section by likes and update the same Page. Leave out giveaways, leak and piracy posts, spam, engagement bait and repeat posts of the same story. Message me only when the top post in a section changes. Otherwise change only the Page.
+  Create a routine for my "GTA 6 Tips and Tricks" Page: every 4 days, search public X posts about GTA 6, keep 12 posts in each section, rank each section by likes and update the same Page. Leave out giveaways, leak and piracy posts, spam, engagement bait and repeat posts of the same story. Message me only when the top post in a section changes. Otherwise change only the Page.
   ```
 
   </details>
@@ -2109,7 +2109,7 @@ Explainers and sourced reports.
 
 Galleries, generative art and games.
 
-- [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every morning, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data, refreshed every morning at 06:00 UTC). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+- [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every 4 days, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data, refreshed every 4 days). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/gta-6-tips-and-tricks/](https://grokbotpages.com/t/gta-6-tips-and-tricks/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the Page)</summary>
 
@@ -2121,7 +2121,7 @@ Galleries, generative art and games.
   <details><summary>Routine prompt (optional)</summary>
 
   ```text
-  Create a routine for my "GTA 6 Tips and Tricks" Page: every morning at 06:00 UTC, search public X posts about GTA 6, keep 12 posts in each section, rank each section by likes and update the same Page. Leave out giveaways, leak and piracy posts, spam, engagement bait and repeat posts of the same story. Message me only when the top post in a section changes. Otherwise change only the Page.
+  Create a routine for my "GTA 6 Tips and Tricks" Page: every 4 days, search public X posts about GTA 6, keep 12 posts in each section, rank each section by likes and update the same Page. Leave out giveaways, leak and piracy posts, spam, engagement bait and repeat posts of the same story. Message me only when the top post in a section changes. Otherwise change only the Page.
   ```
 
   </details>
