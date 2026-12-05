@@ -353,18 +353,18 @@
   },
   "news-pulse": {
     "url": "https://news-pulse-example-rh54.pages.grok.bot/",
-    "captured": "2026-11-01T16:56:43.318Z",
+    "captured": "2026-12-05T11:20:03.720Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3018
+      2885
     ],
     "mobile": [
       390,
-      6527
+      6359
     ]
   },
   "ship-velocity": {
@@ -833,7 +833,7 @@
   },
   "gta-6-tips-and-tricks": {
     "url": "https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/",
-    "captured": "2026-11-21T14:32:10.284Z",
+    "captured": "2026-12-05T11:19:45.852Z",
     "thumb": [
       960,
       600
