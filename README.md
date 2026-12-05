@@ -91,14 +91,14 @@ Newest listings, also shown in their section.
   - Not ready: no X25519MLKEM768
   List certificates, CA chain keys, DKIM, DNSSEC and SSH but do not grade on them. Flag an ECDSA P-256 CA key as "Chrome distrust from 15 Mar 2027, needs new certificate". Never probe an origin by connecting to an IP with the site's name: that reaches the CDN, not the origin. Mark the origin leg "not checked" instead.
 
-  The Page, in this order: first a section of what experts recommend beyond TLS, grouped Now, Soon and Later, each item with its linked posts (handle, current like count, date) and primary sources, plus a block of where experts disagree. Only include a post after you re-fetch it by ID and it resolves. Then the report: a verdict with counts, one row per host, a table of the extra checks, exact fixes per site, the terms in plain words, the scan time in my timezone, what was not checked. Then further reading with only primary sources whose links you opened, and the copy-paste follow-ups. Save the raw outputs. If a check fails, leave it empty and say so. Never put IP addresses, account IDs, tokens or emails on the Page.
+  The Page, in this order: first a section of what experts recommend beyond TLS, grouped Now, Soon and Later, each item with its linked posts (handle, current like count, date) and primary sources, plus a block of where experts disagree. Only include a post after you re-fetch it by ID and it resolves. Then the report: a verdict with counts, one row per host, a table of the extra checks, exact fixes per site, the terms in plain words, the scan time in UTC, what was not checked. Then further reading with only primary sources whose links you opened, and the copy-paste follow-ups. Save the raw outputs. If a check fails, leave it empty and say so. Never put IP addresses, account IDs, tokens or emails on the Page.
   ```
 
   </details>
   <details><summary>Routine prompt (optional)</summary>
 
   ```text
-  Every Monday at 9:00 my time, rerun the post-quantum readiness scan on the same domains with the same checks and grading rule, including the CA chain key check (flag ECDSA P-256 CAs, and do not change the key-exchange grade), refresh the like counts on the expert posts (drop any post that no longer resolves), and update my existing Post-Quantum Readiness Report Page in place (same Page, not a new one). Add one line at the top saying what changed since the last scan. Message me only if a grade changed or a check failed; otherwise stay quiet.
+  Every Monday at 9:00 UTC, rerun the post-quantum readiness scan on the same domains with the same checks and grading rule, including the CA chain key check (flag ECDSA P-256 CAs, and do not change the key-exchange grade), refresh the like counts on the expert posts (drop any post that no longer resolves), and update my existing Post-Quantum Readiness Report Page in place (same Page, not a new one). Add one line at the top saying what changed since the last scan. Message me only if a grade changed or a check failed; otherwise stay quiet.
   ```
 
   </details>
@@ -1602,14 +1602,14 @@ Uptime, deploys and cloud costs.
   - Not ready: no X25519MLKEM768
   List certificates, CA chain keys, DKIM, DNSSEC and SSH but do not grade on them. Flag an ECDSA P-256 CA key as "Chrome distrust from 15 Mar 2027, needs new certificate". Never probe an origin by connecting to an IP with the site's name: that reaches the CDN, not the origin. Mark the origin leg "not checked" instead.
 
-  The Page, in this order: first a section of what experts recommend beyond TLS, grouped Now, Soon and Later, each item with its linked posts (handle, current like count, date) and primary sources, plus a block of where experts disagree. Only include a post after you re-fetch it by ID and it resolves. Then the report: a verdict with counts, one row per host, a table of the extra checks, exact fixes per site, the terms in plain words, the scan time in my timezone, what was not checked. Then further reading with only primary sources whose links you opened, and the copy-paste follow-ups. Save the raw outputs. If a check fails, leave it empty and say so. Never put IP addresses, account IDs, tokens or emails on the Page.
+  The Page, in this order: first a section of what experts recommend beyond TLS, grouped Now, Soon and Later, each item with its linked posts (handle, current like count, date) and primary sources, plus a block of where experts disagree. Only include a post after you re-fetch it by ID and it resolves. Then the report: a verdict with counts, one row per host, a table of the extra checks, exact fixes per site, the terms in plain words, the scan time in UTC, what was not checked. Then further reading with only primary sources whose links you opened, and the copy-paste follow-ups. Save the raw outputs. If a check fails, leave it empty and say so. Never put IP addresses, account IDs, tokens or emails on the Page.
   ```
 
   </details>
   <details><summary>Routine prompt (optional)</summary>
 
   ```text
-  Every Monday at 9:00 my time, rerun the post-quantum readiness scan on the same domains with the same checks and grading rule, including the CA chain key check (flag ECDSA P-256 CAs, and do not change the key-exchange grade), refresh the like counts on the expert posts (drop any post that no longer resolves), and update my existing Post-Quantum Readiness Report Page in place (same Page, not a new one). Add one line at the top saying what changed since the last scan. Message me only if a grade changed or a check failed; otherwise stay quiet.
+  Every Monday at 9:00 UTC, rerun the post-quantum readiness scan on the same domains with the same checks and grading rule, including the CA chain key check (flag ECDSA P-256 CAs, and do not change the key-exchange grade), refresh the like counts on the expert posts (drop any post that no longer resolves), and update my existing Post-Quantum Readiness Report Page in place (same Page, not a new one). Add one line at the top saying what changed since the last scan. Message me only if a grade changed or a check failed; otherwise stay quiet.
   ```
 
   </details>
