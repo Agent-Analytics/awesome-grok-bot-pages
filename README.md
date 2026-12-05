@@ -65,7 +65,7 @@ Newest listings, also shown in their section.
 
   </details>
 
-- [Post-Quantum Advice from X](https://post-quantum-readiness-report-example-tfka.pages.grok.bot/) - The 12 most influential post-quantum recommendations on X, ranked by likes, each with a copy prompt that has Grok Bot apply the fix to your own projects. Refreshed daily. By Danny Shmueli ([@dannyshmueli](https://github.com/dannyshmueli)). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+- [Post-Quantum Advice from X](https://post-quantum-readiness-report-example-tfka.pages.grok.bot/) - The most influential post-quantum recommendations on X, ranked by likes, each with a copy prompt that has Grok Bot apply the fix to your own projects. Refreshed daily. By Danny Shmueli ([@dannyshmueli](https://github.com/dannyshmueli)). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/post-quantum-readiness-report/](https://grokbotpages.com/t/post-quantum-readiness-report/).
   <details><summary>Prompt</summary>
 
@@ -1563,7 +1563,7 @@ Maintainers' pick: dashboards pair well with [Agent Analytics](https://agentanal
 
 Uptime, deploys and cloud costs.
 
-- [Post-Quantum Advice from X](https://post-quantum-readiness-report-example-tfka.pages.grok.bot/) - The 12 most influential post-quantum recommendations on X, ranked by likes, each with a copy prompt that has Grok Bot apply the fix to your own projects. Refreshed daily. By Danny Shmueli ([@dannyshmueli](https://github.com/dannyshmueli)). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+- [Post-Quantum Advice from X](https://post-quantum-readiness-report-example-tfka.pages.grok.bot/) - The most influential post-quantum recommendations on X, ranked by likes, each with a copy prompt that has Grok Bot apply the fix to your own projects. Refreshed daily. By Danny Shmueli ([@dannyshmueli](https://github.com/dannyshmueli)). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/post-quantum-readiness-report/](https://grokbotpages.com/t/post-quantum-readiness-report/).
   <details><summary>Prompt</summary>
 
