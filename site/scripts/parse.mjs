@@ -65,7 +65,11 @@ function parseEntries(body) {
     const exampleData = /\(example data\)/i.test(desc);
     const description = stripMd(desc).replace(/\s*\(example data\)/i, '').replace(/\s+\./g, '.');
     const short = description.match(/^.*?\.(?=\s|$)/)?.[0] ?? description;
-    entries.push({ title, slug: slugify(title), url, description, short, exampleData, inspired, by, pageBy, prompt, routine, promptSource });
+    // A listed Template page URL is the public path. A renamed Page keeps that
+    // path so old /t/<slug>/ links still open. New entries use the title.
+    const templateSlug = rest.match(/https:\/\/grokbotpages\.com\/t\/([a-z0-9-]+)\//);
+    const slug = templateSlug ? templateSlug[1] : slugify(title);
+    entries.push({ title, slug, url, description, short, exampleData, inspired, by, pageBy, prompt, routine, promptSource });
   }
   return entries;
 }
