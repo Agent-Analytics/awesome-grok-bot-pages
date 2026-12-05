@@ -192,7 +192,7 @@ Newest listings, also shown in their section.
 
   </details>
 
-- [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every morning, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data as of Sat Nov 21, 2026, 2:15 PM UTC). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+- [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every morning, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data, refreshed every morning at 06:00 UTC). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/gta-6-tips-and-tricks/](https://grokbotpages.com/t/gta-6-tips-and-tricks/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the Page)</summary>
 
@@ -2109,7 +2109,7 @@ Explainers and sourced reports.
 
 Galleries, generative art and games.
 
-- [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every morning, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data as of Sat Nov 21, 2026, 2:15 PM UTC). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+- [GTA 6 Tips and Tricks](https://gta-6-tips-and-tricks-h4zd.pages.grok.bot/) - Your Grok Bot puts the most-liked GTA 6 tips, missions and open-map finds in one place and refreshes them every morning, so you spend less time scrolling X. Twelve posts in each of four sections (Tips, Missions, Exploration and crazy open-map finds, and News), built from public X posts, each with the author's handle, like count and a link to the source post, ranked by likes, with section tabs, a Most liked or Newest sort and a word filter (live X data, refreshed every morning at 06:00 UTC). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/gta-6-tips-and-tricks/](https://grokbotpages.com/t/gta-6-tips-and-tricks/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the Page)</summary>
 
