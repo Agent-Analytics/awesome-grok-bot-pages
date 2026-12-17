@@ -63,6 +63,23 @@ Newest listings, also shown in their section.
 
   </details>
 
+- [Usage Forecast](https://usage-forecast-example-qugm.pages.grok.bot/) - Saves money and time: your Grok Bot forecasts every day whether this week's usage lasts until the reset, so you trim the routine that burns it before you run out mid-week instead of finding out at 100%. This week as a burn-down to the reset: share of the limit used against the week gone, a projected line to 100% with the day you run out (on track, tight or will run out), what drives the pace by routine and by bot, and 3 savings tips you can switch on to preview the forecast, each with a Copy prompt button (example data). Inspired by [omer barrr's post on X](https://x.com/BarrrOmer/status/2133269521309872415) ([@BarrrOmer](https://x.com/BarrrOmer)). He built Usage Forecaster, a Grok Bot agent that detects your plan and reset, forecasts weekly usage daily and keeps a weekly dashboard by bot and routine with the top 3 savings tips, and shared it as a free bot template. This example rebuilds the dashboard with invented bots and numbers, in shares of the limit only. His template is a bot, not a prompt, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/usage-forecast/](https://grokbotpages.com/t/usage-forecast/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a wide Grok Bot Page called "Usage Forecast" and keep updating this same Page instead of making a new one. Detect my plan and when my usage resets, and show everything as a share of my limit, never credits or money. Top: a ring with the share of this week's limit I have used next to the share of the week that has passed, the reset day and time in UTC with a countdown, and a verdict: on track, tight or will run out, with the day and time I am projected to hit 100%. Then a burn-down chart from the start of the week to the reset with my actual usage so far, an even pace line, the 100% limit line and a projected line at my pace over the last 24 hours. Then what drives it, with a switch between by routine and by bot: each one's share of the limit used so far and its pace now as a share of the limit per day. Then my top 3 savings tips, each with how much of the limit per day it saves, a toggle that redraws the forecast as if I had applied it, and a Copy prompt button for the bot that owns it. Then a short daily forecast log for this week. Show a value as unknown rather than guess, and never change a bot or routine from the Page.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Usage Forecast" Page: every day at 18:00 UTC, check my usage and reset time, redraw the same Page with the new forecast, drivers and top 3 savings tips, and add one line to the forecast log. Message me one line only when the forecast turns to will run out, or when I am projected to hit 100% within 48 hours. Change only the Page; never change a bot or routine yourself.
+  ```
+
+  </details>
+
 - [Bot Health Score](https://bot-health-score-example-dbh5.pages.grok.bot/) - Saves time: your Grok Bot colors each of your bots green, yellow or red from how you reacted in chat, so you see which bot is costing you fixes instead of rereading every chat. A board of eight bots with score, corrections, repeat asks, tasks done by hand and thanks, a why line quoting your own messages, a four week trend, the scoring rule with its thresholds and copy buttons for your next step, where red only flags (example data). Inspired by [Carolina Dill's post on X](https://x.com/CarolinaDill/status/2128937768579400168) ([@CarolinaDill](https://x.com/CarolinaDill)). She keeps a health score for each of her bots, set by a checking Grok Bot from how she reacts in recent chats, never from what a bot says about itself. This example rebuilds the idea with made-up bots and invented chats. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/bot-health-score/](https://grokbotpages.com/t/bot-health-score/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1674,6 +1691,23 @@ Decisions your bots are waiting on you for.
 ## Bot Management
 
 Org charts, roles and hand-offs between your bots.
+
+- [Usage Forecast](https://usage-forecast-example-qugm.pages.grok.bot/) - Saves money and time: your Grok Bot forecasts every day whether this week's usage lasts until the reset, so you trim the routine that burns it before you run out mid-week instead of finding out at 100%. This week as a burn-down to the reset: share of the limit used against the week gone, a projected line to 100% with the day you run out (on track, tight or will run out), what drives the pace by routine and by bot, and 3 savings tips you can switch on to preview the forecast, each with a Copy prompt button (example data). Inspired by [omer barrr's post on X](https://x.com/BarrrOmer/status/2133269521309872415) ([@BarrrOmer](https://x.com/BarrrOmer)). He built Usage Forecaster, a Grok Bot agent that detects your plan and reset, forecasts weekly usage daily and keeps a weekly dashboard by bot and routine with the top 3 savings tips, and shared it as a free bot template. This example rebuilds the dashboard with invented bots and numbers, in shares of the limit only. His template is a bot, not a prompt, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/usage-forecast/](https://grokbotpages.com/t/usage-forecast/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a wide Grok Bot Page called "Usage Forecast" and keep updating this same Page instead of making a new one. Detect my plan and when my usage resets, and show everything as a share of my limit, never credits or money. Top: a ring with the share of this week's limit I have used next to the share of the week that has passed, the reset day and time in UTC with a countdown, and a verdict: on track, tight or will run out, with the day and time I am projected to hit 100%. Then a burn-down chart from the start of the week to the reset with my actual usage so far, an even pace line, the 100% limit line and a projected line at my pace over the last 24 hours. Then what drives it, with a switch between by routine and by bot: each one's share of the limit used so far and its pace now as a share of the limit per day. Then my top 3 savings tips, each with how much of the limit per day it saves, a toggle that redraws the forecast as if I had applied it, and a Copy prompt button for the bot that owns it. Then a short daily forecast log for this week. Show a value as unknown rather than guess, and never change a bot or routine from the Page.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Usage Forecast" Page: every day at 18:00 UTC, check my usage and reset time, redraw the same Page with the new forecast, drivers and top 3 savings tips, and add one line to the forecast log. Message me one line only when the forecast turns to will run out, or when I am projected to hit 100% within 48 hours. Change only the Page; never change a bot or routine yourself.
+  ```
+
+  </details>
 
 - [Bot Health Score](https://bot-health-score-example-dbh5.pages.grok.bot/) - Saves time: your Grok Bot colors each of your bots green, yellow or red from how you reacted in chat, so you see which bot is costing you fixes instead of rereading every chat. A board of eight bots with score, corrections, repeat asks, tasks done by hand and thanks, a why line quoting your own messages, a four week trend, the scoring rule with its thresholds and copy buttons for your next step, where red only flags (example data). Inspired by [Carolina Dill's post on X](https://x.com/CarolinaDill/status/2128937768579400168) ([@CarolinaDill](https://x.com/CarolinaDill)). She keeps a health score for each of her bots, set by a checking Grok Bot from how she reacts in recent chats, never from what a bot says about itself. This example rebuilds the idea with made-up bots and invented chats. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/bot-health-score/](https://grokbotpages.com/t/bot-health-score/).
