@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Picks Record](https://picks-record-example-gwqn.pages.grok.bot/) - Makes money: your Grok Bot logs every pick you post before game time and grades it after, so followers see a record they can trust and you see which bet types actually win units before you post the next one. A public track record ledger: singles record, win rate, units up or down and ROI by sport, ROI by bet type, the current ladder, parlays with legs hit, the current streak, a cumulative units line with a break even mark, and a dated pick log with Win, Loss, Push and Pending chips and filters for sport, result and bet type (example data). Inspired by [CokeSheen's post on X](https://x.com/CokeSheen/status/2133207221588947446) ([@CokeSheen](https://x.com/CokeSheen)). He posts NBA and NFL player props before game time and keeps every one on a public Grok Bot Page, wins and losses. This example rebuilds his layout with invented players and picks, in units only. Record example, not betting advice. No prompt was shared, so the prompt is written from his post and Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/picks-record/](https://grokbotpages.com/t/picks-record/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a public Grok Bot Page called "Picks Record" and keep updating this same Page instead of making a new one. It is the running record of every pick I post on X, posted before game time and graded after, wins and losses. Read my posts from [my X account] since [start date]: every single player prop, parlay and ladder step, with sport, player, line, over or under, odds and the post link. Grade each one from the final box score as Win, Loss, Push (stake back) or Pending. Use flat stakes of 1 unit per single and [0.1 unit] per parlay, and show money only in units. Top: one sentence with my singles record, units up or down, current streak and how many are pending. Then singles by sport (record, win %, units, ROI, pending), ROI by bet type (points, rebounds, assists, threes, combos, receiving, rushing and passing yards, kicking), my current ladder step by step, parlays with legs hit, an overall table that keeps singles, ladders and parlays separate, a line of cumulative singles units with a break even mark, and a pick log newest first with Win, Loss, Push and Pending chips, a View post link and filters for sport, result and bet type. Show times in UTC. Never invent a result: leave a pick Pending until the box score is final. End with "Not betting advice." Never place a bet or post for me.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Picks Record" Page: every day at 08:00 UTC, and again 30 minutes after the last game of the night ends, read my new posts on X, add every new pick as Pending, grade finished games from the final box scores, and rebuild the same Page with the new record, units, ROI, streak and chart. Message me one line only when a pick could not be graded or a post looks like a pick but has no line or odds. Change only the Page; never place a bet or post anything.
+  ```
+
+  </details>
+
 - [Usage Forecast](https://usage-forecast-example-qugm.pages.grok.bot/) - Saves money and time: your Grok Bot forecasts every day whether this week's usage lasts until the reset, so you trim the routine that burns it before you run out mid-week instead of finding out at 100%. This week as a burn-down to the reset: share of the limit used against the week gone, a projected line to 100% with the day you run out (on track, tight or will run out), what drives the pace by routine and by bot, and 3 savings tips you can switch on to preview the forecast, each with a Copy prompt button (example data). Inspired by [omer barrr's post on X](https://x.com/BarrrOmer/status/2133269521309872415) ([@BarrrOmer](https://x.com/BarrrOmer)). He built Usage Forecaster, a Grok Bot agent that detects your plan and reset, forecasts weekly usage daily and keeps a weekly dashboard by bot and routine with the top 3 savings tips, and shared it as a free bot template. This example rebuilds the dashboard with invented bots and numbers, in shares of the limit only. His template is a bot, not a prompt, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/usage-forecast/](https://grokbotpages.com/t/usage-forecast/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1853,6 +1870,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Picks Record](https://picks-record-example-gwqn.pages.grok.bot/) - Makes money: your Grok Bot logs every pick you post before game time and grades it after, so followers see a record they can trust and you see which bet types actually win units before you post the next one. A public track record ledger: singles record, win rate, units up or down and ROI by sport, ROI by bet type, the current ladder, parlays with legs hit, the current streak, a cumulative units line with a break even mark, and a dated pick log with Win, Loss, Push and Pending chips and filters for sport, result and bet type (example data). Inspired by [CokeSheen's post on X](https://x.com/CokeSheen/status/2133207221588947446) ([@CokeSheen](https://x.com/CokeSheen)). He posts NBA and NFL player props before game time and keeps every one on a public Grok Bot Page, wins and losses. This example rebuilds his layout with invented players and picks, in units only. Record example, not betting advice. No prompt was shared, so the prompt is written from his post and Page. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/picks-record/](https://grokbotpages.com/t/picks-record/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a public Grok Bot Page called "Picks Record" and keep updating this same Page instead of making a new one. It is the running record of every pick I post on X, posted before game time and graded after, wins and losses. Read my posts from [my X account] since [start date]: every single player prop, parlay and ladder step, with sport, player, line, over or under, odds and the post link. Grade each one from the final box score as Win, Loss, Push (stake back) or Pending. Use flat stakes of 1 unit per single and [0.1 unit] per parlay, and show money only in units. Top: one sentence with my singles record, units up or down, current streak and how many are pending. Then singles by sport (record, win %, units, ROI, pending), ROI by bet type (points, rebounds, assists, threes, combos, receiving, rushing and passing yards, kicking), my current ladder step by step, parlays with legs hit, an overall table that keeps singles, ladders and parlays separate, a line of cumulative singles units with a break even mark, and a pick log newest first with Win, Loss, Push and Pending chips, a View post link and filters for sport, result and bet type. Show times in UTC. Never invent a result: leave a pick Pending until the box score is final. End with "Not betting advice." Never place a bet or post for me.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Picks Record" Page: every day at 08:00 UTC, and again 30 minutes after the last game of the night ends, read my new posts on X, add every new pick as Pending, grade finished games from the final box scores, and rebuild the same Page with the new record, units, ROI, streak and chart. Message me one line only when a pick could not be graded or a post looks like a pick but has no line or odds. Change only the Page; never place a bet or post anything.
+  ```
+
+  </details>
 
 - [Card Spending](https://card-spending-sep-to-nov-22-6rkf.pages.grok.bot/) - Your Grok Bot reads your card statements and shows, in percentages, where the money goes, what jumped, which subscriptions you can cut and which charges to refund, so you stop paying for things you forgot. A headline share of monthly spend you can cut, flag cards for an insurance increase, a possible duplicate charge and annual renewals, each month's share of spend, category bars you can switch by period, jump flags with the rule shown, a cut list, a recurring charges table you can filter and sort, and what you kept or already cancelled, with a prompt to copy for every next step: rescan, dig into a category, ask for a refund, cancel a subscription or write to the insurer. Built from real card data, anonymized to percentages with generic merchant names. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/card-spending/](https://grokbotpages.com/t/card-spending/).

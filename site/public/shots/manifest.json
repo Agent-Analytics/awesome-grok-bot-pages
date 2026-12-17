@@ -975,6 +975,22 @@
       8000
     ]
   },
+  "picks-record": {
+    "url": "https://picks-record-example-gwqn.pages.grok.bot/",
+    "captured": "2026-12-17T05:43:20.217Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      4864
+    ],
+    "mobile": [
+      390,
+      7669
+    ]
+  },
   "usage-forecast": {
     "url": "https://usage-forecast-example-qugm.pages.grok.bot/",
     "captured": "2026-12-17T05:43:11.625Z",
