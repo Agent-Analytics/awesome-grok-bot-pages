@@ -1006,5 +1006,21 @@
       390,
       8000
     ]
+  },
+  "x-follower-health": {
+    "url": "https://x-follower-health-example-njot.pages.grok.bot/",
+    "captured": "2026-12-17T20:58:30.266Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      3814
+    ],
+    "mobile": [
+      390,
+      5737
+    ]
   }
 }
