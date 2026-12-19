@@ -1038,5 +1038,21 @@
       390,
       6287
     ]
+  },
+  "x-complaint-spike-tracker": {
+    "url": "https://x-complaint-spike-tracker-example-6xip.pages.grok.bot/",
+    "captured": "2026-12-19T20:31:38.289Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      4638
+    ],
+    "mobile": [
+      390,
+      8000
+    ]
   }
 }
