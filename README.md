@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [X Complaint Spike Tracker](https://x-complaint-spike-tracker-example-6xip.pages.grok.bot/) - Daily X complaint volume for a product on one Page: 7-day vs prior-week delta, peak-day callout, stacked category daily chart with dashed baseline and Week (7d) / Month (30d) toggle, 30-day mention-share line chart with rollout annotations, category donut, calendar heatmap, and a searchable, sortable top recurring complaints table (example data). Inspired by [Mr. K's post on X](https://x.com/MrRobK82/status/2134337780910100855) ([@MrRobK82](https://x.com/MrRobK82)) and his [live tracker](https://grokbot-limit-complaints.vercel.app/). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/x-complaint-spike-tracker/](https://grokbotpages.com/t/x-complaint-spike-tracker/).
+  <details><summary>Prompt</summary>
+
+  ```text
+  Make me a Grok Bot Page called "X Complaint Spike Tracker" and keep updating this same Page instead of making a new one. It is strictly read-only: put no buttons on it that reply, post, mute or change any account. Track public X posts complaining about [my product or brand] across [complaint keywords, such as usage limits, billing, outages and latency] over the last 30 UTC calendar days. Show: a snapshot line in UTC; 4 headline figures (7-day complaints vs prior 7d, peak day and multiple over baseline, 7d share of all X mentions, top recurring category); a warning Callout summarizing what spiked; a stacked daily complaints chart by category with a dashed baseline reference line, Week (7d) and Month (30d) toggle, and Stacked vs Total switch; a side-by-side 30-day mention-share line chart (with rollout and peak annotations plus dashed baseline) and category donut; a 30-day calendar heatmap alongside weekly mention-share bars and a daily breakdown table; and a searchable, filterable, sortable table of top recurring complaint posts (category chips, severity filter, sort by total engagement, likes, views or most recent). Label the snapshot in UTC and add "Example data" if sample numbers are used. If X search is rate-limited, keep the last snapshot and note it at the top.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "X Complaint Spike Tracker" Page: every morning at 08:00 UTC, scan public X posts from the last 24 hours complaining about [my product or brand] across [complaint keywords], update the 30-day daily totals, mention share, category mix and top recurring complaints table, and refresh the same Page in place (on a private Page, update just the Page's data slots with SetPageData so the layout stays intact). Message me one line only when daily complaints exceed [2x] the 30-day baseline or a single complaint post passes [250] likes. Read-only: never post, reply or DM on X.
+  ```
+
+  </details>
+
 - [Macro & DeFi Yield Board](https://macro-and-defi-yield-board-example-vrre.pages.grok.bot/) - Saves time and helps spot yield shifts: your Grok Bot puts Bitcoin, stocks, gold, silver and the dollar next to ranked DeFi yields on one morning board, so you see what moved and where yields rose or fell without opening five charts and dashboards. A read-only cross-asset snapshot: headline figures for BTC, the S&P 500, gold and DXY plus the best stablecoin yields and the biggest weekly yield rise, a macro table with 1-day and 7-day moves and an asset-class filter, a 6-month Bitcoin chart with its 14 EMA, 50 EMA and 200 SMA, a ranked yield table for stablecoin, Ether, Bitcoin and Solana pools (protocol, APY, 7-day change, risk tier, pool, chain, TVL) with asset chips, a risk tier filter, search and sort, and a bar chart comparing the top yields (example data, not financial advice). Inspired by [Tyberious Gray's post on X](https://x.com/Tyberious_Gray/status/2133901417421078957) ([@Tyberious_Gray](https://x.com/Tyberious_Gray)). He shared a Friday market brief as a Grok Bot Page, [The Giveback](https://giveback-x6a3.pages.grok.bot/), with a Bitcoin chart, markets, DeFi yields, metals and DXY. This example uses the same mix of markets with invented numbers, and stays strictly read-only: nothing trades, connects a wallet or moves funds. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/macro-and-defi-yield-board/](https://grokbotpages.com/t/macro-and-defi-yield-board/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages, inspired by the post)</summary>
@@ -2068,6 +2085,23 @@ Pipelines and CRM views.
 ## Marketing
 
 Campaigns and growth reports.
+
+- [X Complaint Spike Tracker](https://x-complaint-spike-tracker-example-6xip.pages.grok.bot/) - Daily X complaint volume for a product on one Page: 7-day vs prior-week delta, peak-day callout, stacked category daily chart with dashed baseline and Week (7d) / Month (30d) toggle, 30-day mention-share line chart with rollout annotations, category donut, calendar heatmap, and a searchable, sortable top recurring complaints table (example data). Inspired by [Mr. K's post on X](https://x.com/MrRobK82/status/2134337780910100855) ([@MrRobK82](https://x.com/MrRobK82)) and his [live tracker](https://grokbot-limit-complaints.vercel.app/). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/x-complaint-spike-tracker/](https://grokbotpages.com/t/x-complaint-spike-tracker/).
+  <details><summary>Prompt</summary>
+
+  ```text
+  Make me a Grok Bot Page called "X Complaint Spike Tracker" and keep updating this same Page instead of making a new one. It is strictly read-only: put no buttons on it that reply, post, mute or change any account. Track public X posts complaining about [my product or brand] across [complaint keywords, such as usage limits, billing, outages and latency] over the last 30 UTC calendar days. Show: a snapshot line in UTC; 4 headline figures (7-day complaints vs prior 7d, peak day and multiple over baseline, 7d share of all X mentions, top recurring category); a warning Callout summarizing what spiked; a stacked daily complaints chart by category with a dashed baseline reference line, Week (7d) and Month (30d) toggle, and Stacked vs Total switch; a side-by-side 30-day mention-share line chart (with rollout and peak annotations plus dashed baseline) and category donut; a 30-day calendar heatmap alongside weekly mention-share bars and a daily breakdown table; and a searchable, filterable, sortable table of top recurring complaint posts (category chips, severity filter, sort by total engagement, likes, views or most recent). Label the snapshot in UTC and add "Example data" if sample numbers are used. If X search is rate-limited, keep the last snapshot and note it at the top.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "X Complaint Spike Tracker" Page: every morning at 08:00 UTC, scan public X posts from the last 24 hours complaining about [my product or brand] across [complaint keywords], update the 30-day daily totals, mention share, category mix and top recurring complaints table, and refresh the same Page in place (on a private Page, update just the Page's data slots with SetPageData so the layout stays intact). Message me one line only when daily complaints exceed [2x] the 30-day baseline or a single complaint post passes [250] likes. Read-only: never post, reply or DM on X.
+  ```
+
+  </details>
 
 - [X Follower Health](https://x-follower-health-example-njot.pages.grok.bot/) - Saves time: your Grok Bot checks your followers every day, read-only, so you see who unfollowed, who went quiet and which followers look like bots on one screen instead of scrolling your follower list by hand. A read-only X audience dashboard: tiles for followers, mutuals, inactive, likely bots, unfollowed and new since the last check and not following back, one list with a switch for Unfollowed me, Inactive, Likely bots, Not following back, New followers and Mutuals with profile links, search and sort, a 30-day follower count line, new vs lost per day this week and the share of followers that are inactive or likely bots (example data). Inspired by [Grace's post on X](https://x.com/GraceGritUSA/status/2133598654418108721) ([@GraceGritUSA](https://x.com/GraceGritUSA)). She built a read-only follower tracker with Grok Bot that flags suspected bots, inactive accounts, unfollowers, accounts not following back, new followers and mutuals, and shared her one-line prompt. This example follows her layout with invented handles and counts, and stays strictly read-only: nothing follows, unfollows, blocks or removes anyone. Her one-line prompt is quoted on the Page; the full prompt is written from her post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/x-follower-health/](https://grokbotpages.com/t/x-follower-health/).
