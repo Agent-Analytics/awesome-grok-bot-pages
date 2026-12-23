@@ -1054,5 +1054,21 @@
       390,
       8000
     ]
+  },
+  "multi-bot-morning-paper-example": {
+    "url": "https://multi-bot-morning-paper-example-asqe.pages.grok.bot/",
+    "captured": "2026-12-23T21:41:27.064Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      4156
+    ],
+    "mobile": [
+      390,
+      8000
+    ]
   }
 }
