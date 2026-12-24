@@ -46,6 +46,33 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Multi-Bot Morning Paper (example)](https://multi-bot-morning-paper-example-asqe.pages.grok.bot/) - Six morning topic-bot briefings (Science, Energy, Health, Culture, Food and transit, Sports) merged into one daily front page with KPI cards, an items-by-bot bar chart, a filterable topic table with expandable brief notes, a pipeline flow diagram, a 7-day activity heatmap, and a Monthly Rollup tab. Strictly read-only, clearly labeled Example data, with every time in UTC (example data). Inspired by [Shinoda Yukihiro's post on X](https://x.com/yukkie1114/status/2135588634166477149) ([@yukkie1114](https://x.com/yukkie1114)) and his [Zenn article](https://zenn.dev/yukkie1114/articles/grokbot-pages-report-dashboard). He merged six morning topic-bot briefings into one daily Grok Bot Page, a morning paper, plus monthly rollups. This example rebuilds that layout with invented briefings, and stays strictly read-only: filters and tabs change only what you see. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/multi-bot-morning-paper-example/](https://grokbotpages.com/t/multi-bot-morning-paper-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Build me a private Grok Bot Page called "Morning Paper".
+  Read the latest morning briefings from my six topic bots (Science and space, Energy and climate, Health and medicine, Books and culture, Food and transit, Sports and outdoors) and merge them into one daily front page.
+  At the top, put count cards: items digested, bots reporting, high-priority signals, and estimated read time saved.
+  Add a bar chart of items per bot.
+  Below that, add a topic table I can filter by bot and priority and search, where each row expands to the full brief notes and its source.
+  Add a flow diagram of how the topic bots feed the morning paper and the monthly rollup.
+  Add a weekly heatmap of items per bot per day.
+  Add a monthly rollup view with topic counts per bot and the top recurring themes.
+  Label every time in UTC, keep descriptions to one line per section, and use no em dashes.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Morning Paper" Page: every day at 06:00 UTC, read the latest briefing from each of my topic bots (Science and space, Energy and climate, Health and medicine, Books and culture, Food and transit, Sports and outdoors), then rewrite the Page with that day's edition.
+  Keep the layout, filters and sections the same, update the edition date and the "Updated" time in UTC, and refresh the weekly heatmap.
+  On the first day of each month, also add the previous month to the monthly rollup.
+  ```
+
+  </details>
+
 - [X Complaint Spike Tracker](https://x-complaint-spike-tracker-example-6xip.pages.grok.bot/) - Daily X complaint volume for a product on one Page: 7-day vs prior-week delta, peak-day callout, stacked category daily chart with dashed baseline and Week (7d) / Month (30d) toggle, 30-day mention-share line chart with rollout annotations, category donut, calendar heatmap, and a searchable, sortable top recurring complaints table (example data). Inspired by [Mr. K's post on X](https://x.com/MrRobK82/status/2134337780910100855) ([@MrRobK82](https://x.com/MrRobK82)) and his [live tracker](https://grokbot-limit-complaints.vercel.app/). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/x-complaint-spike-tracker/](https://grokbotpages.com/t/x-complaint-spike-tracker/).
   <details><summary>Prompt</summary>
@@ -1279,6 +1306,33 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Multi-Bot Morning Paper (example)](https://multi-bot-morning-paper-example-asqe.pages.grok.bot/) - Six morning topic-bot briefings (Science, Energy, Health, Culture, Food and transit, Sports) merged into one daily front page with KPI cards, an items-by-bot bar chart, a filterable topic table with expandable brief notes, a pipeline flow diagram, a 7-day activity heatmap, and a Monthly Rollup tab. Strictly read-only, clearly labeled Example data, with every time in UTC (example data). Inspired by [Shinoda Yukihiro's post on X](https://x.com/yukkie1114/status/2135588634166477149) ([@yukkie1114](https://x.com/yukkie1114)) and his [Zenn article](https://zenn.dev/yukkie1114/articles/grokbot-pages-report-dashboard). He merged six morning topic-bot briefings into one daily Grok Bot Page, a morning paper, plus monthly rollups. This example rebuilds that layout with invented briefings, and stays strictly read-only: filters and tabs change only what you see. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/multi-bot-morning-paper-example/](https://grokbotpages.com/t/multi-bot-morning-paper-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Build me a private Grok Bot Page called "Morning Paper".
+  Read the latest morning briefings from my six topic bots (Science and space, Energy and climate, Health and medicine, Books and culture, Food and transit, Sports and outdoors) and merge them into one daily front page.
+  At the top, put count cards: items digested, bots reporting, high-priority signals, and estimated read time saved.
+  Add a bar chart of items per bot.
+  Below that, add a topic table I can filter by bot and priority and search, where each row expands to the full brief notes and its source.
+  Add a flow diagram of how the topic bots feed the morning paper and the monthly rollup.
+  Add a weekly heatmap of items per bot per day.
+  Add a monthly rollup view with topic counts per bot and the top recurring themes.
+  Label every time in UTC, keep descriptions to one line per section, and use no em dashes.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Morning Paper" Page: every day at 06:00 UTC, read the latest briefing from each of my topic bots (Science and space, Energy and climate, Health and medicine, Books and culture, Food and transit, Sports and outdoors), then rewrite the Page with that day's edition.
+  Keep the layout, filters and sections the same, update the edition date and the "Updated" time in UTC, and refresh the weekly heatmap.
+  On the first day of each month, also add the previous month to the monthly rollup.
+  ```
+
+  </details>
 
 - [Attic Inventory](https://attic-inventory-example-lesq.pages.grok.bot/) - Saves money and time: your Grok Bot turns the photos you take while packing into a searchable attic, so you find the right box in seconds and stop buying things you already own. A searchable catalog of storage boxes: filter chips by holiday and a find box that searches every item, box cards with number, tote, shelf, holiday, packed date and item list, a boxes-by-holiday chart, a recently packed timeline, a Before you buy lookup and a Needs you list with notes to copy (example data). Inspired by [Maryann Miller's post on X](https://x.com/TeslaModelXJour/status/2126484462598819983) ([@TeslaModelXJour](https://x.com/TeslaModelXJour)). She photographs each box as she packs the holidays away and has her Chief of Staff bot update an attic dashboard, which also helps when thrifting: do I already have that mug? This example rebuilds it with invented boxes and drawn placeholders instead of photos. No prompt was shared, so the prompt is written from the post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/attic-inventory/](https://grokbotpages.com/t/attic-inventory/).
