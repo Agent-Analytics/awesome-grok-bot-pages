@@ -1070,5 +1070,21 @@
       390,
       8000
     ]
+  },
+  "2027-goals-dashboard-example": {
+    "url": "https://2027-goals-dashboard-example-3xmd.pages.grok.bot/",
+    "captured": "2026-12-25T21:13:27.070Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      3117
+    ],
+    "mobile": [
+      390,
+      6948
+    ]
   }
 }

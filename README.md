@@ -46,6 +46,30 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [2027 Goals Dashboard (example)](https://2027-goals-dashboard-example-3xmd.pages.grok.bot/) - A read-only daily goals, overnight recovery, and habit-streak dashboard with a UTC date and time and a 2027 year-pace strip, Today's Focus and a UTC schedule, wearable recovery metrics and a sleep stages breakdown, six filterable 2027 annual goal scorecards with year-pace deltas, and a 7-day habit streak matrix. Clearly labeled neutral example data (running, savings, car loan, reading, ceramics, cooking) with UTC timestamps (example data). Inspired by [Paolo Domingo's post on X](https://x.com/iampaolodomingo/status/2136478741542969760) ([@iampaolodomingo](https://x.com/iampaolodomingo)). He put a live 2027 goals dashboard on a TV, with health data, goal tracking, a daily brief and weekly targets. This example rebuilds that layout with invented goals, recovery numbers and habit streaks, and stays strictly read-only: filters change only what you see. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/2027-goals-dashboard-example/](https://grokbotpages.com/t/2027-goals-dashboard-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a read-only Grok Bot Page called "2027 Goals Dashboard" and keep updating this same Page instead of making a new one. Use clearly labeled example data and UTC timestamps only. Put no buttons that edit a goal, log a habit, or change a wearable.
+  At the top, show a UTC clock and date, the week of 52, a 2027 year-pace strip with the percent of the year elapsed, Example data and Read-only labels, counts of goals Ahead, On track and Needs focus, the recovery score, and weekly habit consistency.
+  Then Today's Focus with 3 priority items tied to the 2027 goals, each with recorded status and a UTC time, beside an Upcoming Schedule timeline of today's remaining blocks in UTC.
+  Then a Health and Recovery Snapshot: resting heart rate, overnight HRV, sleep score and sleep efficiency, each compared with the 14-day baseline where that applies, plus a sleep stages breakdown for Deep, REM, Light and Awake with duration, share and target range. Label the overnight window in UTC.
+  Then six 2027 annual goal scorecards for emergency fund savings, car loan paydown, half-marathon training, reading, ceramics studio work and home cooking nights. Each card shows current vs target, percent complete, a year-pace tick, a delta vs year pace, a status badge (Ahead, On track or Needs focus), a category, and expandable milestone notes. Add filters for All, Ahead, On track and Needs focus, and for area (Finance, Fitness, Learning, Craft, Habits).
+  Then a 7-day habit streak matrix for the current UTC week, with Done, Missed and Upcoming slots, a weekly x/7 pill, streak length, and expandable streak notes.
+  If a source is missing, keep the last snapshot and say so at the top. Never invent a number that is not in the example data or the connected source. Label every time in UTC and use no em dashes.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "2027 Goals Dashboard" Page: every day at 06:30 UTC, refresh today's focus and UTC schedule, overnight recovery and sleep stages, the six 2027 goal scorecards with year-pace deltas, and the 7-day habit streak matrix, then rewrite the same Page.
+  Keep the layout, filters and sections the same, update the UTC date and time, the week of 52 and the year-pace strip, and keep every time in UTC.
+  ```
+
+  </details>
+
 - [Multi-Bot Morning Paper (example)](https://multi-bot-morning-paper-example-asqe.pages.grok.bot/) - Six morning topic-bot briefings (Science, Energy, Health, Culture, Food and transit, Sports) merged into one daily front page with KPI cards, an items-by-bot bar chart, a filterable topic table with expandable brief notes, a pipeline flow diagram, a 7-day activity heatmap, and a Monthly Rollup tab. Strictly read-only, clearly labeled Example data, with every time in UTC (example data). Inspired by [Shinoda Yukihiro's post on X](https://x.com/yukkie1114/status/2135588634166477149) ([@yukkie1114](https://x.com/yukkie1114)) and his [Zenn article](https://zenn.dev/yukkie1114/articles/grokbot-pages-report-dashboard). He merged six morning topic-bot briefings into one daily Grok Bot Page, a morning paper, plus monthly rollups. This example rebuilds that layout with invented briefings, and stays strictly read-only: filters and tabs change only what you see. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/multi-bot-morning-paper-example/](https://grokbotpages.com/t/multi-bot-morning-paper-example/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1192,6 +1216,30 @@ Newest listings, also shown in their section.
 ## Mission Control
 
 One screen for what your bots and projects are doing and what waits on you.
+
+- [2027 Goals Dashboard (example)](https://2027-goals-dashboard-example-3xmd.pages.grok.bot/) - A read-only daily goals, overnight recovery, and habit-streak dashboard with a UTC date and time and a 2027 year-pace strip, Today's Focus and a UTC schedule, wearable recovery metrics and a sleep stages breakdown, six filterable 2027 annual goal scorecards with year-pace deltas, and a 7-day habit streak matrix. Clearly labeled neutral example data (running, savings, car loan, reading, ceramics, cooking) with UTC timestamps (example data). Inspired by [Paolo Domingo's post on X](https://x.com/iampaolodomingo/status/2136478741542969760) ([@iampaolodomingo](https://x.com/iampaolodomingo)). He put a live 2027 goals dashboard on a TV, with health data, goal tracking, a daily brief and weekly targets. This example rebuilds that layout with invented goals, recovery numbers and habit streaks, and stays strictly read-only: filters change only what you see. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/2027-goals-dashboard-example/](https://grokbotpages.com/t/2027-goals-dashboard-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a read-only Grok Bot Page called "2027 Goals Dashboard" and keep updating this same Page instead of making a new one. Use clearly labeled example data and UTC timestamps only. Put no buttons that edit a goal, log a habit, or change a wearable.
+  At the top, show a UTC clock and date, the week of 52, a 2027 year-pace strip with the percent of the year elapsed, Example data and Read-only labels, counts of goals Ahead, On track and Needs focus, the recovery score, and weekly habit consistency.
+  Then Today's Focus with 3 priority items tied to the 2027 goals, each with recorded status and a UTC time, beside an Upcoming Schedule timeline of today's remaining blocks in UTC.
+  Then a Health and Recovery Snapshot: resting heart rate, overnight HRV, sleep score and sleep efficiency, each compared with the 14-day baseline where that applies, plus a sleep stages breakdown for Deep, REM, Light and Awake with duration, share and target range. Label the overnight window in UTC.
+  Then six 2027 annual goal scorecards for emergency fund savings, car loan paydown, half-marathon training, reading, ceramics studio work and home cooking nights. Each card shows current vs target, percent complete, a year-pace tick, a delta vs year pace, a status badge (Ahead, On track or Needs focus), a category, and expandable milestone notes. Add filters for All, Ahead, On track and Needs focus, and for area (Finance, Fitness, Learning, Craft, Habits).
+  Then a 7-day habit streak matrix for the current UTC week, with Done, Missed and Upcoming slots, a weekly x/7 pill, streak length, and expandable streak notes.
+  If a source is missing, keep the last snapshot and say so at the top. Never invent a number that is not in the example data or the connected source. Label every time in UTC and use no em dashes.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "2027 Goals Dashboard" Page: every day at 06:30 UTC, refresh today's focus and UTC schedule, overnight recovery and sleep stages, the six 2027 goal scorecards with year-pace deltas, and the 7-day habit streak matrix, then rewrite the same Page.
+  Keep the layout, filters and sections the same, update the UTC date and time, the week of 52 and the year-pace strip, and keep every time in UTC.
+  ```
+
+  </details>
 
 - [Morning Mission Control](https://morning-mission-control-example-3x24.pages.grok.bot/) - A morning command center with a live clock, a one-at-a-time headline ticker, ACTION, WATCH and FYI cards with Copy buttons, a 3-week calendar, what is waiting on you, a bot roster, what finished today and per-project status (example data). Inspired by [Wozmatic's post on X](https://x.com/Wozmatics/status/2117272603815502005) ([@Wozmatics](https://x.com/Wozmatics)). By Wozmatic ([@Wozmatics](https://x.com/Wozmatics), built on [@jameslayne](https://x.com/jameslayne)'s original prompt). Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/morning-mission-control/](https://grokbotpages.com/t/morning-mission-control/).
