@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { server } from './serve.mjs';
 import { parse, slugify } from './parse.mjs';
 import { launch } from './browser.mjs';
-import { targetType, FEATURED_SLUGS, NOT_FOUND_FEATURED, resolveNotFoundFeatured, HOME_TITLE, HOME_H1_HTML, OG_IMAGE_ALT, homeDescription } from './build.mjs';
+import { targetType, FEATURED_SLUGS, NOT_FOUND_FEATURED, resolveNotFoundFeatured, HOME_TITLE, HOME_H1_HTML, OG_IMAGE_ALT, homeDescription, DASHBOARD_TEMPLATE_SLUGS } from './build.mjs';
 import { captureUtm, withUtm, UTM_STORAGE_KEY } from '../src/utm.js';
 import { promoSlots, promoVariant, PROMO_STEP, PROMO_VARIANTS } from '../src/promo.js';
 
@@ -447,6 +447,32 @@ const nfTitles = [...nf.matchAll(/<title>([^<]*)<\/title>/g)].map((m) => m[1]);
 const nfOgTitle = nf.match(/<meta property="og:title" content="([^"]*)">/)?.[1];
 const nfTwTitle = nf.match(/<meta name="twitter:title" content="([^"]*)">/)?.[1];
 check('404 title on grokbotpages.com', nfTitles.length === 1 && nfTitles[0] === 'Page not found | grokbotpages.com' && nfOgTitle === nfTitles[0] && nfTwTitle === nfTitles[0] && nf.includes('<title>Page not found | grokbotpages.com</title>'));
+const dashboardTitleWant = {
+  'mission-control': 'Mission Control: Grok Bot Dashboard Template and Prompt',
+  'jarvis-hud': 'Jarvis HUD: Grok Bot Dashboard Template and Prompt',
+  'morning-brief': 'Morning brief: Grok Bot Dashboard Template and Prompt',
+};
+check('dashboard template slugs are the three audited pages', JSON.stringify(DASHBOARD_TEMPLATE_SLUGS) === JSON.stringify(Object.keys(dashboardTitleWant)) && DASHBOARD_TEMPLATE_SLUGS.every((slug) => d.entries.some((e) => e.slug === slug)));
+for (const [slug, want] of Object.entries(dashboardTitleWant)) {
+  const html = fs.readFileSync(path.join(dist, 't', slug, 'index.html'), 'utf8');
+  const title = meta(html, /<title>([^<]*)<\/title>/);
+  const ogTitle = meta(html, /<meta property="og:title" content="([^"]*)">/);
+  const twTitle = meta(html, /<meta name="twitter:title" content="([^"]*)">/);
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  let ldName = '';
+  try { ldName = JSON.parse(ld[1]).name; } catch { ldName = ''; }
+  const entry = d.entries.find((e) => e.slug === slug);
+  check(
+    `dashboard template title ${slug}`,
+    title === want && ogTitle === want && twTitle === want && html.includes(`<title>${want}</title>`) && !title.includes('\u2014') && !title.includes('\u2013') && ldName === entry.title,
+    title,
+  );
+}
+const otherTemplate = d.entries.find((e) => !DASHBOARD_TEMPLATE_SLUGS.includes(e.slug));
+const otherHtml = fs.readFileSync(path.join(dist, 't', otherTemplate.slug, 'index.html'), 'utf8');
+const otherTitle = meta(otherHtml, /<title>([^<]*)<\/title>/);
+const otherWant = `${otherTemplate.title}: Grok Bot Page template | grokbotpages.com`.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+check('non-dashboard template title stays the Page template pattern', otherTitle === otherWant && otherHtml.includes(`<title>${otherWant}</title>`), otherTitle);
 const nfCards = [...nf.matchAll(/<li class="card"[\s\S]*?<\/li>/g)].map((m) => m[0]);
 const nfData = JSON.parse(nf.match(/<script type="application\/json" id="site-data">([\s\S]*?)<\/script>/)[1]);
 const nfCardProblems = [];
