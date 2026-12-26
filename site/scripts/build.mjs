@@ -12,6 +12,13 @@ const SITE = 'https://grokbotpages.com';
 export const HOME_TITLE = 'Grok Bot Pages (Grok Pages): templates and the prompts that built them';
 export const HOME_H1_HTML = 'Copy a <em>Grok Bot Pages template.</em>';
 export const OG_IMAGE_ALT = 'grokbotpages.com: Copy a Grok Bot Pages template, with screenshots of the listed templates';
+// SEO titles for the three dashboard templates named in the GSC audit. Other
+// template pages keep the shared Page template title.
+export const DASHBOARD_TEMPLATE_SLUGS = ['mission-control', 'jarvis-hud', 'morning-brief'];
+export function detailTitle(e) {
+  if (DASHBOARD_TEMPLATE_SLUGS.includes(e.slug)) return `${e.title}: Grok Bot Dashboard Template and Prompt`;
+  return `${e.title}: Grok Bot Page template | grokbotpages.com`;
+}
 // One sentence, derived from the live template count. Kept in the 140-155 character range at the current count.
 export function homeDescription(count) {
   return `There are ${count} live public Grok Bot Pages you can open on this site, and each one includes the prompt that built it so you can copy that prompt.`;
@@ -347,7 +354,7 @@ ${e.inspired ? `<p>Inspired by ${outbound(e.inspired.source.url, esc(e.inspired.
 <section class="box"><h2>Links</h2><ul>${links.map((l) => `<li>${l}</li>`).join('')}</ul></section>
 ${isAA(e) ? `<section class="box"><h2>Data source</h2><p>${md(d.dashboardNote, 'how_to')}</p></section>` : ''}
 <section class="box"><h2>More in ${esc(cat)}</h2>${related.length ? `<ul>${related.map((o) => `<li><a class="rel" href="/t/${o.slug}/" data-track="related_clicked" data-page-slug="${e.slug}" data-target-slug="${o.slug}"><img src="/shots/${o.slug}.webp" alt="" width="96" height="60" loading="lazy"><span><b>${esc(o.title)}</b><small>${esc(o.inspired ? 'Inspired by ' + o.inspired.source.text.replace(/'s video$/, '') : 'By ' + o.by.map((p) => p.name).join(', '))}</small></span></a></li>`).join('')}</ul>` : `<p>No other Pages in ${esc(cat)} yet. <a href="/#get-listed">Add yours</a>.</p>`}</section></aside></div></div>`;
-  return layout({ title: `${e.title}: Grok Bot Page template | grokbotpages.com`, description: e.short, pathName: `/t/${e.slug}/`, body,
+  return layout({ title: detailTitle(e), description: e.short, pathName: `/t/${e.slug}/`, body,
     head: `<link rel="alternate" type="text/markdown" href="prompt.md">\n<script type="application/ld+json">${jsonLd(e)}</script>\n`,
     data: { prompts: { [e.slug]: e.prompt } } });
 }
