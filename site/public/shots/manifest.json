@@ -513,18 +513,18 @@
   },
   "job-search-bot-team": {
     "url": "https://job-search-bot-team-example-zhda.pages.grok.bot/",
-    "captured": "2026-12-07T07:26:00.587Z",
+    "captured": "2026-12-26T22:02:10.330Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3750
+      5115
     ],
     "mobile": [
       390,
-      6752
+      8000
     ]
   },
   "ai-visibility-report": {
