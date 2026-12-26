@@ -248,6 +248,8 @@ export function pageRecord(e) {
     routine_prompt: e.routine || null,
   };
 }
+const ldJson = (node) => JSON.stringify(node).replace(/</g, '\\u003c');
+const ORG_ID = `${SITE}/#organization`;
 function jsonLd(e) {
   const authors = (e.by.length ? e.by : (e.pageBy ? [e.pageBy] : [])).map(personLd);
   const node = {
@@ -265,7 +267,51 @@ function jsonLd(e) {
   if (e.pageBy) node.creator = personLd(e.pageBy);
   const credit = creditPlain(e);
   if (credit) node.creditText = credit;
-  return JSON.stringify(node).replace(/</g, '\\u003c');
+  return ldJson(node);
+}
+function homeLd() {
+  return ldJson({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': ORG_ID,
+        name: 'grokbotpages.com',
+        url: `${SITE}/`,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        name: 'Grok Bot Pages',
+        url: `${SITE}/`,
+        publisher: { '@id': ORG_ID },
+      },
+      {
+        '@type': 'ItemList',
+        name: 'Grok Bot Pages templates',
+        numberOfItems: d.entries.length,
+        itemListElement: d.entries.map((e, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: e.title,
+          url: `${SITE}/t/${e.slug}/`,
+          description: e.description,
+        })),
+      },
+    ],
+  });
+}
+// Category filters live at /#c=<slug>, which is not a canonical URL, so the
+// trail is Home then the template page.
+function breadcrumbLd(e) {
+  return ldJson({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: e.title, item: `${SITE}/t/${e.slug}/` },
+    ],
+  });
 }
 function promptMarkdown(e) {
   const credit = creditPlain(e);
@@ -281,11 +327,35 @@ function llmsTxt() {
     '',
     'Live public Grok Bot Pages and the prompts that built them.',
     'Each line is one Page: title, description, page URL, prompt URL.',
+    `Full catalog with descriptions and prompts: ${SITE}/llms-full.txt`,
     '',
   ];
   for (const e of d.entries) {
     const page = `${SITE}/t/${e.slug}/`;
     lines.push(`- ${e.title}: ${e.description.replace(/\s+/g, ' ')} ${page} ${page}prompt.md`);
+  }
+  return lines.join('\n') + '\n';
+}
+function llmsFullTxt() {
+  const lines = [
+    '# grokbotpages.com',
+    '',
+    'Full catalog of live public Grok Bot Pages, with the description and prompt for each Page.',
+    `A shorter index is at ${SITE}/llms.txt`,
+    '',
+  ];
+  for (const e of d.entries) {
+    const page = `${SITE}/t/${e.slug}/`;
+    const credit = creditPlain(e);
+    lines.push(`# ${e.title}`, '');
+    lines.push(`Category: ${e.categories[0]}`);
+    lines.push(`Credit: ${credit || 'Not listed'}`);
+    lines.push(`Detail: ${page}`);
+    lines.push(`Live Page: ${e.url}`);
+    lines.push(`Prompt: ${page}prompt.md`);
+    lines.push('', 'Description:', e.description, '', 'Prompt:', e.prompt.trim());
+    if (e.routine) lines.push('', 'Routine prompt:', e.routine.trim());
+    lines.push('');
   }
   return lines.join('\n') + '\n';
 }
@@ -324,6 +394,7 @@ ${getListed()}`;
     title: HOME_TITLE,
     description,
     pathName: '/', body,
+    head: `<script type="application/ld+json">${homeLd()}</script>\n`,
     data: { snippet: d.snippet, entry: d.entry, prompts: Object.fromEntries(d.entries.map((e) => [e.slug, e.prompt])) },
   });
 }
@@ -355,7 +426,7 @@ ${e.inspired ? `<p>Inspired by ${outbound(e.inspired.source.url, esc(e.inspired.
 ${isAA(e) ? `<section class="box"><h2>Data source</h2><p>${md(d.dashboardNote, 'how_to')}</p></section>` : ''}
 <section class="box"><h2>More in ${esc(cat)}</h2>${related.length ? `<ul>${related.map((o) => `<li><a class="rel" href="/t/${o.slug}/" data-track="related_clicked" data-page-slug="${e.slug}" data-target-slug="${o.slug}"><img src="/shots/${o.slug}.webp" alt="" width="96" height="60" loading="lazy"><span><b>${esc(o.title)}</b><small>${esc(o.inspired ? 'Inspired by ' + o.inspired.source.text.replace(/'s video$/, '') : 'By ' + o.by.map((p) => p.name).join(', '))}</small></span></a></li>`).join('')}</ul>` : `<p>No other Pages in ${esc(cat)} yet. <a href="/#get-listed">Add yours</a>.</p>`}</section></aside></div></div>`;
   return layout({ title: detailTitle(e), description: e.short, pathName: `/t/${e.slug}/`, body,
-    head: `<link rel="alternate" type="text/markdown" href="prompt.md">\n<script type="application/ld+json">${jsonLd(e)}</script>\n`,
+    head: `<link rel="alternate" type="text/markdown" href="prompt.md">\n<script type="application/ld+json">${jsonLd(e)}</script>\n<script type="application/ld+json">${breadcrumbLd(e)}</script>\n`,
     data: { prompts: { [e.slug]: e.prompt } } });
 }
 
@@ -398,10 +469,13 @@ for (const [p, html] of Object.entries(pages)) {
   fs.writeFileSync(path.join(dist, p), html);
 }
 const llms = llmsTxt();
+const llmsFull = llmsFullTxt();
 const promptsJson = JSON.stringify(d.entries.map(pageRecord), null, 2) + '\n';
 assertNoEm(llms, 'llms.txt');
+assertNoEm(llmsFull, 'llms-full.txt');
 assertNoEm(promptsJson, 'prompts.json');
 fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
+fs.writeFileSync(path.join(dist, 'llms-full.txt'), llmsFull);
 fs.writeFileSync(path.join(dist, 'prompts.json'), promptsJson);
 for (const e of d.entries) {
   const md = promptMarkdown(e);
