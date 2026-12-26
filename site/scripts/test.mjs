@@ -560,7 +560,21 @@ const llmsMiss = d.entries.filter((e) => {
   const pageUrl = `${SITE}/t/${e.slug}/`;
   return !llms.includes(e.title) || !llms.includes(e.description) || !llms.includes(pageUrl) || !llms.includes(`${pageUrl}prompt.md`);
 });
-check('llms.txt lists every page', llms.startsWith('# grokbotpages.com\n') && !llms.includes('\u2014') && llmsMiss.length === 0, llmsMiss.map((e) => e.slug).join(' '));
+check('llms.txt lists every page', llms.startsWith('# grokbotpages.com\n') && !llms.includes('\u2014') && llms.includes(`${SITE}/llms-full.txt`) && llmsMiss.length === 0, llmsMiss.map((e) => e.slug).join(' '));
+const llmsFullPath = path.join(dist, 'llms-full.txt');
+const llmsFullExists = fs.existsSync(llmsFullPath);
+const llmsFull = llmsFullExists ? fs.readFileSync(llmsFullPath, 'utf8') : '';
+const llmsFullMiss = d.entries.filter((e) => {
+  const pageUrl = `${SITE}/t/${e.slug}/`;
+  return !llmsFull.includes(e.title) || !llmsFull.includes(pageUrl) || !llmsFull.includes(e.url) || !llmsFull.includes(`${pageUrl}prompt.md`) || !llmsFull.includes(e.description) || !llmsFull.includes(e.prompt) || !llmsFull.includes(`Category: ${e.categories[0]}`);
+});
+const llmsFullHead = llmsFull.split('\n').slice(0, 6).join('\n');
+const llmsFullLabels = [...llmsFull.matchAll(/^(Category|Credit|Detail|Live Page|Prompt|Description|Routine prompt):/gm)].map((m) => m[0]).join('\n');
+check(
+  'llms-full.txt lists every page with prompt text',
+  llmsFullExists && llmsFull.startsWith('# grokbotpages.com\n') && llmsFullMiss.length === 0 && !llmsFullHead.includes('\u2014') && !llmsFullHead.includes('\u2013') && !llmsFullLabels.includes('\u2014') && !llmsFullLabels.includes('\u2013'),
+  llmsFullMiss.map((e) => e.slug).join(' '),
+);
 const promptRows = JSON.parse(fs.readFileSync(path.join(dist, 'prompts.json'), 'utf8'));
 const promptKeys = ['slug', 'title', 'category', 'description', 'url', 'prompt', 'routine_prompt'];
 const promptBad = [];
@@ -575,6 +589,35 @@ for (const e of d.entries) {
 }
 check('prompts.json shape', promptBad.length === 0, promptBad.join(' '));
 const homeHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+function ldScripts(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+}
+function ldNodes(html) {
+  const nodes = [];
+  for (const raw of ldScripts(html)) {
+    const data = JSON.parse(raw);
+    if (Array.isArray(data)) nodes.push(...data);
+    else if (Array.isArray(data['@graph'])) nodes.push(...data['@graph']);
+    else nodes.push(data);
+  }
+  return nodes;
+}
+const homeLdProblems = [];
+let homeLdNodes = [];
+try { homeLdNodes = ldNodes(homeHtml); } catch (err) { homeLdProblems.push('parse'); }
+const homeOrg = homeLdNodes.find((n) => n['@type'] === 'Organization');
+const homeSite = homeLdNodes.find((n) => n['@type'] === 'WebSite');
+const homeList = homeLdNodes.find((n) => n['@type'] === 'ItemList');
+if (!homeOrg || !homeOrg['@id'] || homeOrg.url !== `${SITE}/`) homeLdProblems.push('organization');
+if (!homeSite || !homeSite.publisher || homeSite.publisher['@id'] !== homeOrg?.['@id'] || homeSite.url !== `${SITE}/`) homeLdProblems.push('website');
+if (!homeList || homeList.numberOfItems !== d.entries.length || !Array.isArray(homeList.itemListElement) || homeList.itemListElement.length !== d.entries.length) homeLdProblems.push('itemlist count');
+else {
+  d.entries.forEach((e, i) => {
+    const item = homeList.itemListElement[i];
+    if (!item || item.position !== i + 1 || item.name !== e.title || item.url !== `${SITE}/t/${e.slug}/` || item.description !== e.description) homeLdProblems.push(e.slug);
+  });
+}
+check('home JSON-LD has Organization, WebSite, and ItemList', homeLdProblems.length === 0 && homeLdNodes.filter((n) => n['@type'] === 'Organization').length === 1 && homeLdNodes.filter((n) => n['@type'] === 'WebSite').length === 1 && homeLdNodes.filter((n) => n['@type'] === 'ItemList').length === 1, homeLdProblems.join(' '));
 const siteData = JSON.parse(homeHtml.match(/<script type="application\/json" id="site-data">([\s\S]*?)<\/script>/)[1]);
 check('home publishes the readme entry template', siteData.entry === d.entry && siteData.snippet === d.snippet && siteData.entry.startsWith('- [Title](public page link)') && siteData.entry.includes('Routine prompt (optional)') && !siteData.entry.includes('\u2014'));
 const featHtml = homeHtml.split('id="featured"')[1]?.split('id="templates"')[0] || '';
@@ -700,6 +743,26 @@ for (const e of d.entries) {
     if (md.includes('\u2014')) problems.push('em dash');
   }
   check(`agent prompt ${e.slug}`, problems.length === 0, problems.join(', '));
+}
+for (const e of d.entries) {
+  const problems = [];
+  const html = fs.readFileSync(path.join(dist, 't', e.slug, 'index.html'), 'utf8');
+  let nodes = [];
+  try { nodes = ldNodes(html); } catch (err) { problems.push('json-ld parse'); }
+  const types = nodes.map((n) => n['@type']);
+  const work = nodes.filter((n) => n['@type'] === 'CreativeWork');
+  const crumbs = nodes.filter((n) => n['@type'] === 'BreadcrumbList');
+  if (work.length !== 1) problems.push('CreativeWork count ' + work.length);
+  if (crumbs.length !== 1) problems.push('BreadcrumbList count ' + crumbs.length);
+  if (new Set(types).size !== types.length) problems.push('duplicate types');
+  if (work[0] && (work[0].name !== e.title || work[0].description !== e.description || work[0].url !== `${SITE}/t/${e.slug}/` || work[0].text !== e.prompt)) problems.push('CreativeWork fields');
+  const items = crumbs[0]?.itemListElement;
+  if (!Array.isArray(items) || items.length !== 2) problems.push('breadcrumb length');
+  else {
+    if (items[0].position !== 1 || items[0].name !== 'Home' || items[0].item !== `${SITE}/`) problems.push('breadcrumb home');
+    if (items[1].position !== 2 || items[1].name !== e.title || items[1].item !== `${SITE}/t/${e.slug}/`) problems.push('breadcrumb template');
+  }
+  check(`detail JSON-LD ${e.slug}`, problems.length === 0, problems.join(', '));
 }
 const mdRes = await fetch(base + '/t/mission-control/prompt.md');
 check('prompt.md is served as markdown', mdRes.status === 200 && (mdRes.headers.get('content-type') || '').includes('markdown'));
