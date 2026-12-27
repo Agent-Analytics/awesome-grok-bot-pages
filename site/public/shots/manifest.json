@@ -993,14 +993,14 @@
   },
   "usage-forecast": {
     "url": "https://usage-forecast-example-qugm.pages.grok.bot/",
-    "captured": "2026-12-17T05:43:11.625Z",
+    "captured": "2026-12-27T07:54:35.818Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      4189
+      5999
     ],
     "mobile": [
       390,
