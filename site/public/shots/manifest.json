@@ -1086,5 +1086,21 @@
       390,
       6948
     ]
+  },
+  "follow-back-queue-example": {
+    "url": "https://follow-back-queue-example-luzz.pages.grok.bot/",
+    "captured": "2026-12-27T19:33:23.592Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      3893
+    ],
+    "mobile": [
+      390,
+      8000
+    ]
   }
 }
