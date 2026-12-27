@@ -46,6 +46,23 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Follow-Back Queue (example)](https://follow-back-queue-example-luzz.pages.grok.bot/) - Saves time on X: your Grok Bot refreshes a queue every 12 hours of verified followers you do not follow back yet, grouped by topic with each bio, follower count and UTC follow time, so you can clear the backlog in minutes instead of scrolling your followers list. Filter by topic or new since the last refresh, sort by most recent or highest followers, search handles and bios, and mark reviewed locally while keeping all follow-backs on X itself. Inspired by [Graham Lay's post on X](https://x.com/Graham_Lay/status/2136891888246411423) ([@Graham_Lay](https://x.com/Graham_Lay)). He had so many new followers that he hit his limit on following back, so he asked Grok Bot for a live Page of the verified accounts that follow him and that he is not following back yet, refreshed every 12 hours, grouped by topic with each bio and follower count. This example rebuilds that queue with 16 invented accounts across five craft and hobby topics, and stays strictly read-only: mark reviewed only ticks an account in this view, and the Page does not follow, unfollow, or message anyone. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/follow-back-queue-example/](https://grokbotpages.com/t/follow-back-queue-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Follow-Back Queue". List the verified accounts that follow me on X and that I do not follow back yet. Group them by topic, and show each account's display name, handle, bio, and follower count, plus when it followed me, in UTC. Add topic filter pills with counts, a search box, a "New since last refresh" filter, and sorting by most recent, highest followers, or topic. Show a short summary at the top: how many are in the queue, how many are new since the last refresh, and how many topics. Label the Page with the last update time in UTC. I will open profiles and follow back on X myself, so the Page must not follow, unfollow, or message anyone.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Follow-Back Queue" Page. Every 12 hours, at 06:00 UTC and 18:00 UTC, find the verified accounts that follow me on X and that I do not follow back yet. Redraw the same Page with the current queue, grouped by topic, with each account's bio, follower count, and the UTC time it followed me. Mark accounts that followed me since the previous refresh as new. Update the summary and the "Updated" time in UTC. Do not follow, unfollow, or message anyone.
+  ```
+
+  </details>
+
 - [2027 Goals Dashboard (example)](https://2027-goals-dashboard-example-3xmd.pages.grok.bot/) - A read-only daily goals, overnight recovery, and habit-streak dashboard with a UTC date and time and a 2027 year-pace strip, Today's Focus and a UTC schedule, wearable recovery metrics and a sleep stages breakdown, six filterable 2027 annual goal scorecards with year-pace deltas, and a 7-day habit streak matrix. Clearly labeled neutral example data (running, savings, car loan, reading, ceramics, cooking) with UTC timestamps (example data). Inspired by [Paolo Domingo's post on X](https://x.com/iampaolodomingo/status/2136478741542969760) ([@iampaolodomingo](https://x.com/iampaolodomingo)). He put a live 2027 goals dashboard on a TV, with health data, goal tracking, a daily brief and weekly targets. This example rebuilds that layout with invented goals, recovery numbers and habit streaks, and stays strictly read-only: filters change only what you see. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/2027-goals-dashboard-example/](https://grokbotpages.com/t/2027-goals-dashboard-example/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1354,6 +1371,23 @@ One screen for what your bots and projects are doing and what waits on you.
 ## Productivity
 
 Planners, trackers and task boards.
+
+- [Follow-Back Queue (example)](https://follow-back-queue-example-luzz.pages.grok.bot/) - Saves time on X: your Grok Bot refreshes a queue every 12 hours of verified followers you do not follow back yet, grouped by topic with each bio, follower count and UTC follow time, so you can clear the backlog in minutes instead of scrolling your followers list. Filter by topic or new since the last refresh, sort by most recent or highest followers, search handles and bios, and mark reviewed locally while keeping all follow-backs on X itself. Inspired by [Graham Lay's post on X](https://x.com/Graham_Lay/status/2136891888246411423) ([@Graham_Lay](https://x.com/Graham_Lay)). He had so many new followers that he hit his limit on following back, so he asked Grok Bot for a live Page of the verified accounts that follow him and that he is not following back yet, refreshed every 12 hours, grouped by topic with each bio and follower count. This example rebuilds that queue with 16 invented accounts across five craft and hobby topics, and stays strictly read-only: mark reviewed only ticks an account in this view, and the Page does not follow, unfollow, or message anyone. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/follow-back-queue-example/](https://grokbotpages.com/t/follow-back-queue-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
+
+  ```text
+  Make me a Grok Bot Page called "Follow-Back Queue". List the verified accounts that follow me on X and that I do not follow back yet. Group them by topic, and show each account's display name, handle, bio, and follower count, plus when it followed me, in UTC. Add topic filter pills with counts, a search box, a "New since last refresh" filter, and sorting by most recent, highest followers, or topic. Show a short summary at the top: how many are in the queue, how many are new since the last refresh, and how many topics. Label the Page with the last update time in UTC. I will open profiles and follow back on X myself, so the Page must not follow, unfollow, or message anyone.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a routine for my "Follow-Back Queue" Page. Every 12 hours, at 06:00 UTC and 18:00 UTC, find the verified accounts that follow me on X and that I do not follow back yet. Redraw the same Page with the current queue, grouped by topic, with each account's bio, follower count, and the UTC time it followed me. Mark accounts that followed me since the previous refresh as new. Update the summary and the "Updated" time in UTC. Do not follow, unfollow, or message anyone.
+  ```
+
+  </details>
 
 - [Multi-Bot Morning Paper (example)](https://multi-bot-morning-paper-example-asqe.pages.grok.bot/) - Six morning topic-bot briefings (Science, Energy, Health, Culture, Food and transit, Sports) merged into one daily front page with KPI cards, an items-by-bot bar chart, a filterable topic table with expandable brief notes, a pipeline flow diagram, a 7-day activity heatmap, and a Monthly Rollup tab. Strictly read-only, clearly labeled Example data, with every time in UTC (example data). Inspired by [Shinoda Yukihiro's post on X](https://x.com/yukkie1114/status/2135588634166477149) ([@yukkie1114](https://x.com/yukkie1114)) and his [Zenn article](https://zenn.dev/yukkie1114/articles/grokbot-pages-report-dashboard). He merged six morning topic-bot briefings into one daily Grok Bot Page, a morning paper, plus monthly rollups. This example rebuilds that layout with invented briefings, and stays strictly read-only: filters and tabs change only what you see. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/multi-bot-morning-paper-example/](https://grokbotpages.com/t/multi-bot-morning-paper-example/).
