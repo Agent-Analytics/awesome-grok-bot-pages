@@ -1102,5 +1102,37 @@
       390,
       8000
     ]
+  },
+  "trader-social-sentiment-tracker-example": {
+    "url": "https://trader-social-sentiment-tracker-example-ko5t.pages.grok.bot/",
+    "captured": "2026-12-29T19:48:48.172Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      2218
+    ],
+    "mobile": [
+      390,
+      3749
+    ]
+  },
+  "small-business-kpi-board-example": {
+    "url": "https://small-business-kpi-board-example-oejd.pages.grok.bot/",
+    "captured": "2026-12-29T19:49:05.057Z",
+    "thumb": [
+      960,
+      600
+    ],
+    "full": [
+      1200,
+      1723
+    ],
+    "mobile": [
+      390,
+      3737
+    ]
   }
 }

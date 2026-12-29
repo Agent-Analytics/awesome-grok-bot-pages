@@ -46,6 +46,40 @@ Grok Bot Pages are interactive pages that Grok Bot builds and hosts. This list c
 
 Newest listings, also shown in their section.
 
+- [Trader Social Sentiment Tracker (example)](https://trader-social-sentiment-tracker-example-ko5t.pages.grok.bot/) - Follow each watchlist ticker's social sentiment over 30 days, with daily refreshes, mention spikes, and sentiment compared with price (example data, not financial advice). Inspired by [Stoic Trader's post on X](https://x.com/StoicTA/status/2137978024519950590) ([@StoicTA](https://x.com/StoicTA)). The prompts are written for this example and are not quoted from his post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/trader-social-sentiment-tracker-example/](https://grokbotpages.com/t/trader-social-sentiment-tracker-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages, inspired by the post)</summary>
+
+  ```text
+  Build a Grok Bot Page called "Trader Social Sentiment Tracker" for my X watchlist. Classify posts as bullish, bearish, or neutral and keep 30 days of daily bullish share, mentions, and closing prices. Show one sortable watchlist with a 30-day sentiment heatmap, 1-day and 7-day changes, and mentions versus the 7-day average. For the selected ticker, show 7, 14, or 30 days of sentiment against price, mentions with spikes at 1.8x or more, two opposing posts, and expandable daily readings. Use UTC and mark it as research, not financial advice.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Every day at 06:00 UTC, classify the latest posts on X for each ticker on my "Trader Social Sentiment Tracker" Page. Append bullish share, mentions, and closing price to each ticker, keep 30 days, update the same Page and its posts, and stamp the refresh time in UTC. Do not post, reply, or trade.
+  ```
+
+  </details>
+
+- [Small Business KPI Board (example)](https://small-business-kpi-board-example-oejd.pages.grok.bot/) - A weekly KPI board for a fictional bakery, with seven metrics, targets, weekly changes, trends, and next steps when a number slips (example data). Inspired by [Dan Mallatt's post on X](https://x.com/dan_mallatt/status/2137939035993628812) ([@dan_mallatt](https://x.com/dan_mallatt)). The prompts are written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/small-business-kpi-board-example/](https://grokbotpages.com/t/small-business-kpi-board-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages, inspired by the post)</summary>
+
+  ```text
+  Build a Grok Bot Page called "Small Business KPI Board" for my small business. Ask me what my business does, pick 5 to 7 profit KPIs (such as weekly revenue, gross margin, cash runway, days to get paid, customer acquisition cost, repeat customer rate, and average ticket), and set weekly targets from my history. Show one card per KPI with its value, target, change from last week, sparkline, and red, amber, or green status. Add one next step to each red or amber card. Include a trend chart, week selector, 4, 8, or 12 week range, and status filter. Use USD and UTC. Flag missing numbers instead of guessing; if I have no data yet, use clearly labeled example data.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a weekly routine: every Monday at 07:00 UTC, pull last week's numbers and update my existing "Small Business KPI Board" Page, including cards, next steps, trend chart, and UTC dates. Keep my targets unless I change them.
+  ```
+
+  </details>
+
 - [Follow-Back Queue (example)](https://follow-back-queue-example-luzz.pages.grok.bot/) - Saves time on X: your Grok Bot refreshes a queue every 12 hours of verified followers you do not follow back yet, grouped by topic with each bio, follower count and UTC follow time, so you can clear the backlog in minutes instead of scrolling your followers list. Filter by topic or new since the last refresh, sort by most recent or highest followers, search handles and bios, and mark reviewed locally while keeping all follow-backs on X itself. Inspired by [Graham Lay's post on X](https://x.com/Graham_Lay/status/2136891888246411423) ([@Graham_Lay](https://x.com/Graham_Lay)). He had so many new followers that he hit his limit on following back, so he asked Grok Bot for a live Page of the verified accounts that follow him and that he is not following back yet, refreshed every 12 hours, grouped by topic with each bio and follower count. This example rebuilds that queue with 16 invented accounts across five craft and hobby topics, and stays strictly read-only: mark reviewed only ticks an account in this view, and the Page does not follow, unfollow, or message anyone. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/follow-back-queue-example/](https://grokbotpages.com/t/follow-back-queue-example/).
   <details><summary>Prompt (written by Awesome Grok Bot Pages from the post)</summary>
@@ -1736,6 +1770,23 @@ Dashboards and metrics.
 
 Maintainers' pick: dashboards pair well with [Agent Analytics](https://agentanalytics.sh), which has an MCP server (`https://mcp.agentanalytics.sh/mcp`) so Grok Bot can pull real site stats into a Page. [Setup guide](https://docs.agentanalytics.sh/installation/). Any analytics provider is welcome.
 
+- [Small Business KPI Board (example)](https://small-business-kpi-board-example-oejd.pages.grok.bot/) - A weekly KPI board for a fictional bakery, with seven metrics, targets, weekly changes, trends, and next steps when a number slips (example data). Inspired by [Dan Mallatt's post on X](https://x.com/dan_mallatt/status/2137939035993628812) ([@dan_mallatt](https://x.com/dan_mallatt)). The prompts are written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/small-business-kpi-board-example/](https://grokbotpages.com/t/small-business-kpi-board-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages, inspired by the post)</summary>
+
+  ```text
+  Build a Grok Bot Page called "Small Business KPI Board" for my small business. Ask me what my business does, pick 5 to 7 profit KPIs (such as weekly revenue, gross margin, cash runway, days to get paid, customer acquisition cost, repeat customer rate, and average ticket), and set weekly targets from my history. Show one card per KPI with its value, target, change from last week, sparkline, and red, amber, or green status. Add one next step to each red or amber card. Include a trend chart, week selector, 4, 8, or 12 week range, and status filter. Use USD and UTC. Flag missing numbers instead of guessing; if I have no data yet, use clearly labeled example data.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Create a weekly routine: every Monday at 07:00 UTC, pull last week's numbers and update my existing "Small Business KPI Board" Page, including cards, next steps, trend chart, and UTC dates. Keep my targets unless I change them.
+  ```
+
+  </details>
+
 - [Site Analytics Dashboard](https://site-analytics-dashboard-example-xahy.pages.grok.bot/) - A one-page analytics report from Agent Analytics: headline visits, signups and conversion, daily visits per site with a 7-day average and a site switch, weekly signups, a landing to signup funnel and suggested next steps with Copy yes and Copy no buttons (example data). By Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/site-analytics-dashboard/](https://grokbotpages.com/t/site-analytics-dashboard/).
   <details><summary>Prompt</summary>
@@ -2057,6 +2108,23 @@ Org charts, roles and hand-offs between your bots.
 ## Payments and Finance
 
 Spending, budgets, crypto and legal.
+
+- [Trader Social Sentiment Tracker (example)](https://trader-social-sentiment-tracker-example-ko5t.pages.grok.bot/) - Follow each watchlist ticker's social sentiment over 30 days, with daily refreshes, mention spikes, and sentiment compared with price (example data, not financial advice). Inspired by [Stoic Trader's post on X](https://x.com/StoicTA/status/2137978024519950590) ([@StoicTA](https://x.com/StoicTA)). The prompts are written for this example and are not quoted from his post. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
+  Template page: [grokbotpages.com/t/trader-social-sentiment-tracker-example/](https://grokbotpages.com/t/trader-social-sentiment-tracker-example/).
+  <details><summary>Prompt (written by Awesome Grok Bot Pages, inspired by the post)</summary>
+
+  ```text
+  Build a Grok Bot Page called "Trader Social Sentiment Tracker" for my X watchlist. Classify posts as bullish, bearish, or neutral and keep 30 days of daily bullish share, mentions, and closing prices. Show one sortable watchlist with a 30-day sentiment heatmap, 1-day and 7-day changes, and mentions versus the 7-day average. For the selected ticker, show 7, 14, or 30 days of sentiment against price, mentions with spikes at 1.8x or more, two opposing posts, and expandable daily readings. Use UTC and mark it as research, not financial advice.
+  ```
+
+  </details>
+  <details><summary>Routine prompt (optional)</summary>
+
+  ```text
+  Every day at 06:00 UTC, classify the latest posts on X for each ticker on my "Trader Social Sentiment Tracker" Page. Append bullish share, mentions, and closing price to each ticker, keep 30 days, update the same Page and its posts, and stamp the refresh time in UTC. Do not post, reply, or trade.
+  ```
+
+  </details>
 
 - [Macro & DeFi Yield Board](https://macro-and-defi-yield-board-example-vrre.pages.grok.bot/) - Saves time and helps spot yield shifts: your Grok Bot puts Bitcoin, stocks, gold, silver and the dollar next to ranked DeFi yields on one morning board, so you see what moved and where yields rose or fell without opening five charts and dashboards. A read-only cross-asset snapshot: headline figures for BTC, the S&P 500, gold and DXY plus the best stablecoin yields and the biggest weekly yield rise, a macro table with 1-day and 7-day moves and an asset-class filter, a 6-month Bitcoin chart with its 14 EMA, 50 EMA and 200 SMA, a ranked yield table for stablecoin, Ether, Bitcoin and Solana pools (protocol, APY, 7-day change, risk tier, pool, chain, TVL) with asset chips, a risk tier filter, search and sort, and a bar chart comparing the top yields (example data, not financial advice). Inspired by [Tyberious Gray's post on X](https://x.com/Tyberious_Gray/status/2133901417421078957) ([@Tyberious_Gray](https://x.com/Tyberious_Gray)). He shared a Friday market brief as a Grok Bot Page, [The Giveback](https://giveback-x6a3.pages.grok.bot/), with a Bitcoin chart, markets, DeFi yields, metals and DXY. This example uses the same mix of markets with invented numbers, and stays strictly read-only: nothing trades, connects a wallet or moves funds. He did not share a prompt, so the prompt is written for this example. Example Page by Awesome Grok Bot Pages ([@Agent-Analytics](https://github.com/Agent-Analytics/awesome-grok-bot-pages)).
   Template page: [grokbotpages.com/t/macro-and-defi-yield-board/](https://grokbotpages.com/t/macro-and-defi-yield-board/).
