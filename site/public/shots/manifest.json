@@ -1,354 +1,354 @@
 {
   "decisions-console": {
     "url": "https://decisions-console-example-cblp.pages.grok.bot/",
-    "captured": "2026-10-31T15:56:51.542Z",
+    "captured": "2026-12-29T20:28:15.101Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2089
+      1878
     ],
     "mobile": [
       390,
-      5351
+      4606
     ]
   },
   "bot-org-chart": {
     "url": "https://bot-org-chart-example-ujfc.pages.grok.bot/",
-    "captured": "2026-10-31T15:57:07.737Z",
+    "captured": "2026-12-29T20:39:53.261Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2303
+      1997
     ],
     "mobile": [
       390,
-      4377
+      3889
     ]
   },
   "mission-control": {
     "url": "https://mission-control-example-sgmr.pages.grok.bot/",
-    "captured": "2026-10-31T15:57:23.956Z",
+    "captured": "2026-12-29T20:37:18.753Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2423
+      2293
     ],
     "mobile": [
       390,
-      4674
+      4347
     ]
   },
   "site-analytics-dashboard": {
     "url": "https://site-analytics-dashboard-example-xahy.pages.grok.bot/",
-    "captured": "2026-10-31T15:57:39.988Z",
+    "captured": "2026-12-29T20:37:35.677Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2303
+      2065
     ],
     "mobile": [
       390,
-      4849
+      4404
     ]
   },
   "side-project-mission-control": {
     "url": "https://side-project-mission-control-example-zxug.pages.grok.bot/",
-    "captured": "2026-10-31T15:56:35.360Z",
+    "captured": "2026-12-29T20:39:35.739Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2978
+      2832
     ],
     "mobile": [
       390,
-      6550
+      6207
     ]
   },
   "mission-control-two-lists": {
     "url": "https://mission-control-two-lists-example-3z7u.pages.grok.bot/",
-    "captured": "2026-10-31T16:40:45.678Z",
+    "captured": "2026-12-29T20:30:37.136Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1508
+      1468
     ],
     "mobile": [
       390,
-      2897
+      2762
     ]
   },
   "command-center": {
     "url": "https://command-center-example-it3x.pages.grok.bot/",
-    "captured": "2026-10-31T16:41:02.091Z",
+    "captured": "2026-12-29T20:27:40.897Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1720
+      1644
     ],
     "mobile": [
       390,
-      4093
+      3914
     ]
   },
   "agent-status-board": {
     "url": "https://agent-status-board-example-aeo2.pages.grok.bot/",
-    "captured": "2026-10-31T16:41:19.534Z",
+    "captured": "2026-12-29T20:39:01.429Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2562
+      2296
     ],
     "mobile": [
       390,
-      4674
+      4187
     ]
   },
   "bot-fleet-ops": {
     "url": "https://bot-fleet-ops-example-udcj.pages.grok.bot/",
-    "captured": "2026-10-31T16:41:35.810Z",
+    "captured": "2026-12-29T20:35:00.398Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2079
+      1922
     ],
     "mobile": [
       390,
-      3867
+      3208
     ]
   },
   "bot-tune-up-report": {
     "url": "https://bot-tune-up-report-example-wls2.pages.grok.bot/",
-    "captured": "2026-10-31T16:41:52.738Z",
+    "captured": "2026-12-29T20:36:09.148Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1936
+      1823
     ],
     "mobile": [
       390,
-      3507
+      3308
     ]
   },
   "weekly-usage-audit": {
     "url": "https://weekly-usage-audit-example-7eoy.pages.grok.bot/",
-    "captured": "2026-10-31T16:42:08.961Z",
+    "captured": "2026-12-29T20:36:28.330Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1838
+      1738
     ],
     "mobile": [
       390,
-      3426
+      3209
     ]
   },
   "bot-activity-dashboard": {
     "url": "https://bot-activity-dashboard-example-m3yc.pages.grok.bot/",
-    "captured": "2026-10-31T16:42:25.052Z",
+    "captured": "2026-12-29T20:36:44.861Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1637
+      1409
     ],
     "mobile": [
       390,
-      2804
+      2333
     ]
   },
   "bot-crew-office": {
     "url": "https://bot-crew-office-example-pw33.pages.grok.bot/",
-    "captured": "2026-10-31T16:42:42.079Z",
+    "captured": "2026-12-29T20:37:01.768Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1683
+      1627
     ],
     "mobile": [
       390,
-      3578
+      3335
     ]
   },
   "my-bots-dashboard": {
     "url": "https://bots-dashboard-example-ctaz.pages.grok.bot/",
-    "captured": "2026-10-31T16:43:01.778Z",
+    "captured": "2026-12-29T20:39:18.759Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2548
+      2279
     ],
     "mobile": [
       390,
-      4055
+      3706
     ]
   },
   "mission-board": {
     "url": "https://mission-board-example-6745.pages.grok.bot/",
-    "captured": "2026-10-31T16:43:17.831Z",
+    "captured": "2026-12-29T20:35:17.889Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2045
+      1986
     ],
     "mobile": [
       390,
-      2766
+      2671
     ]
   },
   "routine-run-board": {
     "url": "https://routine-run-board-example-e6f6.pages.grok.bot/",
-    "captured": "2026-10-31T16:43:33.809Z",
+    "captured": "2026-12-29T20:27:57.584Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1755
+      1563
     ],
     "mobile": [
       390,
-      2809
+      2490
     ]
   },
   "revenue-last-week": {
     "url": "https://revenue-last-week-example-4v3c.pages.grok.bot/",
-    "captured": "2026-11-01T15:48:20.578Z",
+    "captured": "2026-12-29T20:32:22.106Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1921
+      1795
     ],
     "mobile": [
       390,
-      3100
+      2893
     ]
   },
   "q4-forecast-and-pipeline": {
     "url": "https://q4-forecast-and-pipeline-example-xahm.pages.grok.bot/",
-    "captured": "2026-11-01T15:48:36.558Z",
+    "captured": "2026-12-29T20:32:40.505Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2318
+      2131
     ],
     "mobile": [
       390,
-      3841
+      3376
     ]
   },
   "morning-brief": {
     "url": "https://morning-brief-example-x6tk.pages.grok.bot/",
-    "captured": "2026-11-01T15:35:27.926Z",
+    "captured": "2026-12-29T20:30:02.883Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2503
+      2124
     ],
     "mobile": [
       390,
-      4035
+      3264
     ]
   },
   "board-memo-october": {
     "url": "https://board-memo-october-example-o6rx.pages.grok.bot/",
-    "captured": "2026-11-01T15:48:53.447Z",
+    "captured": "2026-12-29T20:30:20.033Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1873
+      1688
     ],
     "mobile": [
       390,
-      3563
+      2914
     ]
   },
   "expense-policy": {
     "url": "https://expense-policy-example-ilde.pages.grok.bot/",
-    "captured": "2026-11-01T15:36:01.488Z",
+    "captured": "2026-12-29T20:32:57.857Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2020
+      1609
     ],
     "mobile": [
       390,
-      4400
+      3505
     ]
   },
   "competitor-watch": {
     "url": "https://competitor-watch-example-bvhl.pages.grok.bot/",
-    "captured": "2026-11-01T15:36:17.424Z",
+    "captured": "2026-12-29T20:27:23.994Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1617
+      1300
     ],
     "mobile": [
       390,
-      2860
+      2253
     ]
   },
   "news-pulse": {
@@ -369,146 +369,146 @@
   },
   "ship-velocity": {
     "url": "https://ship-velocity-example-jbus.pages.grok.bot/",
-    "captured": "2026-11-04T19:32:47.972Z",
+    "captured": "2026-12-29T20:38:44.815Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2345
+      1783
     ],
     "mobile": [
       390,
-      4705
+      3682
     ]
   },
   "mentions-and-app-rank": {
     "url": "https://mentions-and-app-rank-example-jsfv.pages.grok.bot/",
-    "captured": "2026-11-08T20:36:06.878Z",
+    "captured": "2026-12-29T20:38:27.986Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2149
+      1800
     ],
     "mobile": [
       390,
-      3478
+      2701
     ]
   },
   "morning-mission-control": {
     "url": "https://morning-mission-control-example-3x24.pages.grok.bot/",
-    "captured": "2026-11-09T08:19:27.012Z",
+    "captured": "2026-12-29T20:32:04.867Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      4020
+      3263
     ],
     "mobile": [
       390,
-      8661
+      7190
     ]
   },
   "agent-office": {
     "url": "https://agent-office-example-h2a2.pages.grok.bot/",
-    "captured": "2026-11-09T08:28:12.621Z",
+    "captured": "2026-12-29T20:34:43.167Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3368
+      2649
     ],
     "mobile": [
       390,
-      6739
+      5350
     ]
   },
   "bot-team-usage": {
     "url": "https://bot-team-usage-example-43kl.pages.grok.bot/",
-    "captured": "2026-11-09T08:32:50.582Z",
+    "captured": "2026-12-29T20:29:45.485Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3117
+      2498
     ],
     "mobile": [
       390,
-      5051
+      3792
     ]
   },
   "jarvis-hud": {
     "url": "https://jarvis-hud-example-ioid.pages.grok.bot/",
-    "captured": "2026-11-09T08:41:11.740Z",
+    "captured": "2026-12-29T20:34:26.343Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2428
+      1682
     ],
     "mobile": [
       390,
-      4692
+      3368
     ]
   },
   "cheapest-power-hours": {
     "url": "https://cheapest-power-hours-example-3fnc.pages.grok.bot/",
-    "captured": "2026-11-09T08:46:26.489Z",
+    "captured": "2026-12-29T20:40:45.559Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2385
+      1859
     ],
     "mobile": [
       390,
-      4098
+      3044
     ]
   },
   "teach-me-this": {
     "url": "https://teach-me-this-example-zk3u.pages.grok.bot/",
-    "captured": "2026-11-09T08:54:20.491Z",
+    "captured": "2026-12-29T20:40:28.543Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2429
+      1929
     ],
     "mobile": [
       390,
-      4419
+      3399
     ]
   },
   "grok-widgets": {
     "url": "https://grok-widgets-example-vqhv.pages.grok.bot/",
-    "captured": "2026-11-09T09:00:28.200Z",
+    "captured": "2026-12-29T20:31:46.927Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2898
+      2233
     ],
     "mobile": [
       390,
-      6085
+      4738
     ]
   },
   "job-search-bot-team": {
@@ -529,110 +529,110 @@
   },
   "ai-visibility-report": {
     "url": "https://ai-visibility-report-example-bfun.pages.grok.bot/",
-    "captured": "2026-11-09T09:38:25.880Z",
+    "captured": "2026-12-29T20:27:06.576Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3312
+      2514
     ],
     "mobile": [
       390,
-      6601
+      5084
     ]
   },
   "game-night-scoreboard": {
     "url": "https://game-night-scoreboard-example-3n4n.pages.grok.bot/",
-    "captured": "2026-11-09T10:17:15.706Z",
+    "captured": "2026-12-29T20:40:11.368Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3316
+      2501
     ],
     "mobile": [
       390,
-      6393
+      4340
     ]
   },
   "dinners-and-groceries": {
     "url": "https://dinners-and-groceries-example-ei54.pages.grok.bot/",
-    "captured": "2026-11-09T10:30:49.398Z",
+    "captured": "2026-12-29T20:38:11.272Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      1668
+      1462
     ],
     "mobile": [
       390,
-      3312
+      3025
     ]
   },
   "fight-camp-fuel": {
     "url": "https://fight-camp-fuel-example-64la.pages.grok.bot/",
-    "captured": "2026-11-09T10:34:23.089Z",
+    "captured": "2026-12-29T20:35:52.434Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2273
+      1871
     ],
     "mobile": [
       390,
-      4038
+      3261
     ]
   },
   "renewals-and-due-dates": {
     "url": "https://renewals-and-due-dates-example-yk36.pages.grok.bot/",
-    "captured": "2026-11-09T19:52:27.711Z",
+    "captured": "2026-12-29T20:29:28.357Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3033
+      2427
     ],
     "mobile": [
       390,
-      5406
+      4234
     ]
   },
   "paycheck-planner": {
     "url": "https://paycheck-planner-example-lmyd.pages.grok.bot/",
-    "captured": "2026-11-09T19:52:27.332Z",
+    "captured": "2026-12-29T20:31:30.200Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      2611
+      2263
     ],
     "mobile": [
       390,
-      4533
+      3766
     ]
   },
   "f2l-cases": {
     "url": "https://f2l-cases-example-lrbn.pages.grok.bot/",
-    "captured": "2026-11-09T19:52:27.520Z",
+    "captured": "2026-12-29T20:29:11.103Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3997
+      3634
     ],
     "mobile": [
       390,
@@ -641,14 +641,14 @@
   },
   "post-ideas-board": {
     "url": "https://post-ideas-board-example-scze.pages.grok.bot/",
-    "captured": "2026-11-11T09:53:31.202Z",
+    "captured": "2026-12-29T20:34:07.855Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      4308
+      3983
     ],
     "mobile": [
       390,
@@ -657,30 +657,30 @@
   },
   "mention-scan": {
     "url": "https://mention-scan-example-pcrq.pages.grok.bot/",
-    "captured": "2026-11-11T09:56:49.316Z",
+    "captured": "2026-12-29T20:33:50.039Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      4458
+      3546
     ],
     "mobile": [
       390,
-      8000
+      7105
     ]
   },
   "decision-timeline": {
     "url": "https://decision-timeline-example-a745.pages.grok.bot/",
-    "captured": "2026-11-11T09:59:11.068Z",
+    "captured": "2026-12-29T20:28:53.358Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      5668
+      5056
     ],
     "mobile": [
       390,
@@ -689,126 +689,126 @@
   },
   "workout-tracker": {
     "url": "https://workout-tracker-example-6fh3.pages.grok.bot/",
-    "captured": "2026-11-11T10:03:00.797Z",
+    "captured": "2026-12-29T20:31:12.825Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3122
+      2600
     ],
     "mobile": [
       390,
-      5199
+      4030
     ]
   },
   "done-tracker": {
     "url": "https://done-tracker-example-xkpj.pages.grok.bot/",
-    "captured": "2026-11-11T19:25:55.767Z",
+    "captured": "2026-12-29T20:26:49.333Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3372
+      3018
     ],
     "mobile": [
       390,
-      5612
+      4838
     ]
   },
   "follow-up-seeds": {
     "url": "https://follow-up-seeds-example-sxdr.pages.grok.bot/",
-    "captured": "2026-11-11T19:25:55.818Z",
+    "captured": "2026-12-29T20:35:35.544Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3795
+      2228
     ],
     "mobile": [
       390,
-      8000
+      4851
     ]
   },
   "school-tracker": {
     "url": "https://school-tracker-example-luej.pages.grok.bot/",
-    "captured": "2026-11-11T19:25:58.661Z",
+    "captured": "2026-12-29T20:30:55.194Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3513
+      2698
     ],
     "mobile": [
       390,
-      6415
+      5129
     ]
   },
   "bot-team-kanban": {
     "url": "https://bot-team-kanban-example-2ncd.pages.grok.bot/",
-    "captured": "2026-11-15T14:30:29.505Z",
+    "captured": "2026-12-29T20:26:32.200Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      4375
+      3288
     ],
     "mobile": [
       390,
-      7950
+      5355
     ]
   },
   "body-scan-trends": {
     "url": "https://body-scan-trends-example-ppgl.pages.grok.bot/",
-    "captured": "2026-11-15T20:14:08.394Z",
+    "captured": "2026-12-29T20:33:32.930Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3619
+      3230
     ],
     "mobile": [
       390,
-      6207
+      5397
     ]
   },
   "burndown-and-gantt": {
     "url": "https://burndown-and-gantt-example-r5ux.pages.grok.bot/",
-    "captured": "2026-11-20T08:20:56.221Z",
+    "captured": "2026-12-29T20:26:15.141Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3526
+      2625
     ],
     "mobile": [
       390,
-      5629
+      4316
     ]
   },
   "christmas-gift-list": {
     "url": "https://christmas-gift-list-example-3xed.pages.grok.bot/",
-    "captured": "2026-11-21T10:39:13.279Z",
+    "captured": "2026-12-29T20:37:54.014Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      5281
+      4744
     ],
     "mobile": [
       390,
@@ -817,18 +817,18 @@
   },
   "search-console-weekly": {
     "url": "https://search-console-weekly-example-hfnj.pages.grok.bot/",
-    "captured": "2026-11-21T10:39:13.298Z",
+    "captured": "2026-12-29T20:33:15.836Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      5298
+      3472
     ],
     "mobile": [
       390,
-      8000
+      7052
     ]
   },
   "gta-6-tips-and-tricks": {
@@ -849,18 +849,18 @@
   },
   "home-dashboard": {
     "url": "https://home-dashboard-example-2ujo.pages.grok.bot/",
-    "captured": "2026-11-21T19:36:56.662Z",
+    "captured": "2026-12-29T20:28:34.289Z",
     "thumb": [
       960,
       600
     ],
     "full": [
       1200,
-      3494
+      2743
     ],
     "mobile": [
       390,
-      6501
+      5048
     ]
   },
   "card-spending": {
