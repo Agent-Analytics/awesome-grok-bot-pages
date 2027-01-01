@@ -21,6 +21,31 @@ const person = (s) => {
   if (!m) return { name: stripMd(s), handles: [] };
   return { name: m[1].trim(), handles: mdLinks(m[2]).map(handleOf) };
 };
+const X_STATUS = /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)\/status\/(\d+)\/?$/i;
+export function xStatusUrl(url) {
+  const m = String(url || '').match(X_STATUS);
+  return m ? { handle: '@' + m[1], url: String(url) } : null;
+}
+// Pull a display name out of credit text such as "Stoic Trader's post on X".
+export function inspirationName(text) {
+  return String(text || '')
+    .trim()
+    .replace(/'s News Pulse$/i, '')
+    .replace(/'s (?:Mission Control |Optimizer |usage audit )?(?:post|video|thread)(?: on X)?$/i, '')
+    .trim();
+}
+// Structured X inspiration: name, handle, and the exact status URL already in the credit.
+export function inspirationFrom(inspired) {
+  if (!inspired || !inspired.source) return null;
+  const status = xStatusUrl(inspired.source.url);
+  if (!status) return null;
+  const profile = (inspired.handles || []).find((h) => h.platform === 'X' && /^@/.test(h.handle) && !/\/status\//i.test(h.url));
+  const handle = profile ? profile.handle : status.handle;
+  let name = inspirationName(inspired.source.text);
+  if (!name) name = handle.replace(/^@/, '');
+  else if (name.startsWith('@')) name = name.slice(1);
+  return { name, handle, url: inspired.source.url };
+}
 
 function sections(md) {
   const out = [];
@@ -69,7 +94,8 @@ function parseEntries(body) {
     // path so old /t/<slug>/ links still open. New entries use the title.
     const templateSlug = rest.match(/https:\/\/grokbotpages\.com\/t\/([a-z0-9-]+)\//);
     const slug = templateSlug ? templateSlug[1] : slugify(title);
-    entries.push({ title, slug, url, description, short, exampleData, inspired, by, pageBy, prompt, routine, promptSource });
+    const inspiration = inspirationFrom(inspired);
+    entries.push({ title, slug, url, description, short, exampleData, inspired, inspiration, by, pageBy, prompt, routine, promptSource });
   }
   return entries;
 }
