@@ -764,6 +764,60 @@ for (const e of d.entries) {
   }
   check(`detail JSON-LD ${e.slug}`, problems.length === 0, problems.join(', '));
 }
+const readmeText = fs.readFileSync(path.resolve(import.meta.dirname, '../../README.md'), 'utf8');
+const listingCredit = (slug) => {
+  const lines = readmeText.split('\n');
+  const at = lines.findIndex((l) => l.includes(`/t/${slug}/`));
+  let i = at;
+  while (i >= 0 && !lines[i].startsWith('- [')) i--;
+  return i >= 0 ? lines[i] : '';
+};
+const statusUrlsIn = (text) => [...text.matchAll(/https:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/gi)].map((m) => m[0]);
+const inspiredStatus = (text) => text.match(/Inspired by \[[^\]]+\]\((https:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+)\)/i)?.[1] || '';
+const inspiredProblems = [];
+let inspiredShown = 0;
+let inspiredAbsent = 0;
+for (const e of d.entries) {
+  const credit = listingCredit(e.slug);
+  const creditStatuses = statusUrlsIn(credit);
+  const sourceUrl = inspiredStatus(credit);
+  const html = fs.readFileSync(path.join(dist, 't', e.slug, 'index.html'), 'utf8');
+  const inspiredBlock = html.match(/<p class="inspired">[\s\S]*?<\/p>/)?.[0] || '';
+  const creditSection = html.match(/<section class="box"><h2>Credit<\/h2>[\s\S]*?<\/section>/)?.[0] || '';
+  const h1At = html.indexOf('<h1>');
+  const inspiredAt = html.indexOf('<p class="inspired">');
+  const descAt = html.indexOf('<div class="dtop">') >= 0 ? html.indexOf('<p>', html.indexOf('<h1>')) : -1;
+  let work = null;
+  try { work = ldNodes(html).find((n) => n['@type'] === 'CreativeWork'); } catch { work = null; }
+  if (creditStatuses.length) {
+    inspiredShown++;
+    const wantUrl = sourceUrl || creditStatuses[0];
+    if (!inspiredBlock) inspiredProblems.push(e.slug + ' missing top line');
+    if (!inspiredBlock.includes('Inspired by ')) inspiredProblems.push(e.slug + ' missing Inspired by');
+    if (!inspiredBlock.includes(`href="${wantUrl}"`)) inspiredProblems.push(e.slug + ' url');
+    if (!inspiredBlock.includes('rel="noopener"') || !inspiredBlock.includes('target="_blank"')) inspiredProblems.push(e.slug + ' link attrs');
+    if (!/@[A-Za-z0-9_]+/.test(inspiredBlock.replace(/<[^>]+>/g, ''))) inspiredProblems.push(e.slug + ' handle');
+    if (inspiredAt < 0 || h1At < 0 || inspiredAt < h1At || inspiredAt > html.indexOf('<h2>Credit</h2>') || (descAt >= 0 && inspiredAt > descAt)) inspiredProblems.push(e.slug + ' not near top');
+    if (!creditSection.includes('Inspired by ')) inspiredProblems.push(e.slug + ' bottom credit');
+    if (!work || work.isBasedOn !== wantUrl) inspiredProblems.push(e.slug + ' json-ld');
+    if (e.inspiration?.url !== wantUrl) inspiredProblems.push(e.slug + ' parsed url');
+    if (inspiredBlock.includes('\u2014') || inspiredBlock.includes('\u2013')) inspiredProblems.push(e.slug + ' dash');
+  } else {
+    inspiredAbsent++;
+    if (inspiredBlock || html.includes('class="inspired"')) inspiredProblems.push(e.slug + ' unexpected top line');
+    if (work && work.isBasedOn) inspiredProblems.push(e.slug + ' unexpected json-ld');
+    if (e.inspiration) inspiredProblems.push(e.slug + ' unexpected parsed inspiration');
+  }
+}
+check('inspired listings render the X post credit near the top', inspiredProblems.length === 0 && inspiredShown > 0 && inspiredAbsent > 0, `${inspiredShown} with source, ${inspiredAbsent} without ${inspiredProblems.join(' | ')}`);
+const traderHtml = fs.readFileSync(path.join(dist, 't', 'trader-social-sentiment-tracker-example', 'index.html'), 'utf8');
+const traderTop = traderHtml.match(/<p class="inspired">[\s\S]*?<\/p>/)?.[0] || '';
+check(
+  'trader listing inspired line names Stoic Trader and links the post',
+  traderTop.includes('Inspired by Stoic Trader (@StoicTA)') && traderTop.includes('href="https://x.com/StoicTA/status/2137978024519950590"') && traderTop.includes('rel="noopener"') && traderHtml.indexOf('class="inspired"') < traderHtml.indexOf('<h2>Prompt</h2>'),
+  traderTop,
+);
+
 const mdRes = await fetch(base + '/t/mission-control/prompt.md');
 check('prompt.md is served as markdown', mdRes.status === 200 && (mdRes.headers.get('content-type') || '').includes('markdown'));
 const promptsRes = await fetch(base + '/prompts.json');

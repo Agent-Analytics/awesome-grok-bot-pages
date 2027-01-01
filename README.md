@@ -2588,7 +2588,7 @@ Build me a wide Page called "Site analytics dashboard". Use the Agent Analytics 
 ## Entry format
 
 ````markdown
-- [Title](public page link) - One factual sentence. By Name ([@github](https://github.com/handle), [@x](https://x.com/handle)).
+- [Title](public page link) - One factual sentence. Inspired by [Name's post on X](https://x.com/handle/status/id) ([@handle](https://x.com/handle)). By Name ([@github](https://github.com/handle), [@x](https://x.com/handle)).
   Template page: `/t/<slug>/`.
   <details><summary>Prompt</summary>
 
@@ -2608,7 +2608,7 @@ Build me a wide Page called "Site analytics dashboard". Use the Agent Analytics 
 
 - A name is required, plus at least one of a GitHub handle or an X handle. Both are fine.
 - The prompt block is required. Keep the blank line after `<summary>` and the two-space indentation so GitHub renders the code block inside it.
-- An optional `Inspired by [source](url).` can go before `By`.
+- When the Page builds on someone's X post, include `Inspired by [Name's post on X](https://x.com/handle/status/id) ([@handle](https://x.com/handle)).` before `By`. Use the exact post URL. grokbotpages.com shows that credit at the top of the listing. Leave the line out when there is no X post to credit.
 - An optional `Routine prompt (optional)` block can follow the prompt block, in the same format, with a prompt for a routine that keeps the Page updated.
 - On a listed entry, the `Template page` line is a markdown link to that page on grokbotpages.com. The slug is the title in lowercase with hyphens, for example `side-project-mission-control`, and the path is `/t/<slug>/`. The sample above shows that path as code, not a link. The page goes live once the pull request is merged.
 - Keep the description to one factual sentence about what the Page shows or does.

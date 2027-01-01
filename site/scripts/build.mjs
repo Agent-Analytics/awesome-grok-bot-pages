@@ -94,6 +94,10 @@ const GH = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><pat
 
 const handles = (hs) => hs.map((h) => outbound(h.url, esc(h.handle), 'credit')).join(', ');
 const personInline = (p) => `${esc(p.name)}${p.handles.length ? ' ' + handles(p.handles) : ''}`;
+const inspiredLabel = (insp) => `Inspired by ${insp.name} (${insp.handle})`;
+const inspiredTop = (e) => (e.inspiration
+  ? `<p class="inspired">${outbound(e.inspiration.url, `${esc(inspiredLabel(e.inspiration))} <span aria-hidden="true">↗</span><span class="sr-only"> (opens the X post in a new tab)</span>`, 'credit')}</p>`
+  : '');
 function creditLine(e) {
   const parts = [];
   if (e.inspired) parts.push(`Inspired by ${outbound(e.inspired.source.url, esc(e.inspired.source.text), 'credit')}${e.inspired.handles.length ? ' (' + handles(e.inspired.handles) + ')' : ''}`);
@@ -267,6 +271,7 @@ function jsonLd(e) {
   if (e.pageBy) node.creator = personLd(e.pageBy);
   const credit = creditPlain(e);
   if (credit) node.creditText = credit;
+  if (e.inspiration) node.isBasedOn = e.inspiration.url;
   return ldJson(node);
 }
 function homeLd() {
@@ -413,7 +418,7 @@ function detail(e) {
   const cat = e.categories[0];
   const body = `<div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Templates</a> / <a href="/#c=${catSlug(cat)}">${esc(cat)}</a> / <span aria-current="page">${esc(e.title)}</span></nav>
-<div class="dtop"><div><div>${tags(e)}</div><h1>${esc(e.title)}</h1><p>${esc(e.description)}</p>${aaLine(e)}</div>
+<div class="dtop"><div><div>${tags(e)}</div><h1>${esc(e.title)}</h1>${inspiredTop(e)}<p>${esc(e.description)}</p>${aaLine(e)}</div>
 <div class="cta">${liveLink(e, 'Open live Page <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>', 'detail_top', 'btn pri')}${copyButton(e.slug, 'detail_top', 'Copy prompt', 'btn')}</div></div>
 <figure class="frame"><div class="chrome" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">${esc(host)}</span></div>
 <div class="viewport" tabindex="0" role="region" aria-label="Full-page screenshot of ${esc(e.title)}, scrollable"><img src="/shots/${e.slug}-full.webp" alt="Full-page screenshot of the ${esc(e.title)} Page in dark mode" loading="eager" decoding="async"></div>

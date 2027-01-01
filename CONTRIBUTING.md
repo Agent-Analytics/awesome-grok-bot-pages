@@ -18,12 +18,12 @@ Every new submission must meet these at review time:
 - **Content rules:** the Page follows the Grok Bot Pages content rules.
 - **Useful to a stranger:** real data or a working control, and no placeholder text.
 - **Credit:** a name plus a GitHub handle, an X handle, or both.
+- **Inspiration:** when the Page builds on someone's X post, the entry includes `Inspired by [Name's post on X](https://x.com/handle/status/id) ([@handle](https://x.com/handle)).` with the exact post URL.
 - **Prompt:** the prompt used to build the Page, with no private details.
 - **Star:** you starred this repository before opening the pull request.
 
 Encouraged:
 
-- An `Inspired by [source](url).` credit when the Page builds on someone else's idea.
 - The "Made with Grok Bot" footer on the Page with the line `Listed on Awesome Grok Bot Pages: https://github.com/Agent-Analytics/awesome-grok-bot-pages`. This is strongly requested but not required.
 
 Pages that go private or get deleted are removed.
@@ -41,7 +41,7 @@ Listing contributions only need to update [`README.md`](./README.md).
 ## Entry format
 
 ````markdown
-- [Title](public page link) - One factual sentence. By Name ([@github](https://github.com/handle), [@x](https://x.com/handle)).
+- [Title](public page link) - One factual sentence. Inspired by [Name's post on X](https://x.com/handle/status/id) ([@handle](https://x.com/handle)). By Name ([@github](https://github.com/handle), [@x](https://x.com/handle)).
   Template page: `/t/<slug>/`.
   <details><summary>Prompt</summary>
 
@@ -54,7 +54,7 @@ Listing contributions only need to update [`README.md`](./README.md).
 
 - A name is required, plus at least one of a GitHub handle or an X handle. Both are fine.
 - The prompt block is required and must contain no private details. The snippet in the README asks Grok Bot to write one.
-- An optional `Inspired by [source](url).` can go before `By`.
+- When the Page builds on someone's X post, include `Inspired by [Name's post on X](https://x.com/handle/status/id) ([@handle](https://x.com/handle)).` before `By`. Use the exact post URL. Leave the line out when there is no X post to credit.
 - On a listed entry, the `Template page` line is a markdown link to that page on grokbotpages.com. The slug is the title in lowercase with hyphens, for example `side-project-mission-control`, and the path is `/t/<slug>/`. The sample above shows that path as code, not a link. The page goes live once the pull request is merged.
 - Keep the blank line after `<summary>` and the two-space indentation so GitHub renders the code block inside it.
 
